@@ -1,0 +1,103 @@
+{
+  "experiment": "multi_instance_text_prompt",
+  "source": {
+    "image": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\experiments\\multiDog.png",
+    "image_size_xywh": [
+      960,
+      720
+    ],
+    "text_prompt": "dog"
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\checkpoints\\sam3.pt",
+    "loaded_from_hugging_face": false,
+    "compile": false,
+    "batch_size": 1,
+    "resolution": 1008,
+    "confidence_threshold": 0.5
+  },
+  "runtime": {
+    "device": "cuda",
+    "dtype": "bfloat16 autocast",
+    "model_load_seconds": 11.258024,
+    "image_encoding_seconds": 0.633992,
+    "text_prompt_and_grounding_seconds": 0.36974,
+    "total_inference_seconds": 1.004507,
+    "peak_allocated_gib": 4.969153,
+    "peak_reserved_gib": 5.201172,
+    "current_allocated_gib": 3.453419,
+    "current_reserved_gib": 5.201172
+  },
+  "instance_count": 3,
+  "instances": [
+    {
+      "instance_id": 0,
+      "score": 0.89453125,
+      "bbox_xyxy": [
+        606.536,
+        79.166,
+        962.501,
+        707.179
+      ],
+      "bbox_xywh": [
+        606.536,
+        79.166,
+        355.965,
+        628.013
+      ],
+      "mask_area_pixels": 115520,
+      "mask_file": "masks/text_instance_000.png",
+      "color_rgb": [
+        255,
+        64,
+        61
+      ]
+    },
+    {
+      "instance_id": 1,
+      "score": 0.89453125,
+      "bbox_xyxy": [
+        1.162,
+        45.416,
+        251.735,
+        631.24
+      ],
+      "bbox_xywh": [
+        1.162,
+        45.416,
+        250.573,
+        585.824
+      ],
+      "mask_area_pixels": 106062,
+      "mask_file": "masks/text_instance_001.png",
+      "color_rgb": [
+        42,
+        201,
+        92
+      ]
+    },
+    {
+      "instance_id": 2,
+      "score": 0.89453125,
+      "bbox_xyxy": [
+        344.478,
+        87.173,
+        634.091,
+        689.309
+      ],
+      "bbox_xywh": [
+        344.478,
+        87.173,
+        289.613,
+        602.136
+      ],
+      "mask_area_pixels": 107378,
+      "mask_file": "masks/text_instance_002.png",
+      "color_rgb": [
+        0,
+        116,
+        217
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "experiment": "exemplar_box_prompt",
+  "group": "text_positive",
+  "source": {
+    "image": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\assets\\images\\test_image.jpg",
+    "image_size_xywh": [
+      1280,
+      720
+    ],
+    "text_prompt": "player in red jersey"
+  },
+  "prompt": {
+    "positive_boxes_pixel_xywh": [
+      [
+        350.0,
+        277.0,
+        131.0,
+        383.0
+      ]
+    ],
+    "negative_boxes_pixel_xywh": [],
+    "positive_boxes_api_normalized_cxcywh": [
+      [
+        0.324609375,
+        0.6506944444444445,
+        0.10234375,
+        0.5319444444444444
+      ]
+    ],
+    "negative_boxes_api_normalized_cxcywh": [],
+    "api": "Sam3Processor.add_geometric_prompt(box, label, state)"
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\checkpoints\\sam3.pt",
+    "loaded_from_hugging_face": false,
+    "compile": false,
+    "batch_size": 1,
+    "resolution": 1008,
+    "confidence_threshold": 0.5,
+    "instance_interactivity_enabled": false
+  },
+  "runtime": {
+    "device": "cuda",
+    "dtype": "bfloat16 autocast",
+    "independent_state_per_group": true,
+    "image_encoding_seconds": 0.368678,
+    "text_prompt_and_grounding_seconds": 0.193925,
+    "geometric_prompts_and_grounding_seconds": 0.2051,
+    "total_inference_seconds": 0.768883,
+    "peak_allocated_gib": 4.970136,
+    "peak_reserved_gib": 5.207031,
+    "current_allocated_gib": 3.44805,
+    "current_reserved_gib": 5.207031
+  },
+  "instance_count": 1,
+  "instances": [
+    {
+      "instance_id": 0,
+      "score": 0.98046875,
+      "bbox_xyxy": [
+        356.196,
+        281.085,
+        491.134,
+        658.829
+      ],
+      "bbox_xywh": [
+        356.196,
+        281.085,
+        134.938,
+        377.744
+      ],
+      "mask_area_pixels": 23543,
+      "mask_file": "masks/text_positive_instance_000.png",
+      "color_rgb": [
+        255,
+        64,
+        61
+      ]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "experiment": "sam3_video_text_prompt_tracking",
+  "source": {
+    "video": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\experiments\\face-demographics-walking.mp4",
+    "input_kind": "mp4",
+    "source_start_frame": 240,
+    "frame_count": 6,
+    "frame_size_xywh": [
+      768,
+      432
+    ],
+    "short_clip_directory": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\experiments\\outputs\\video_text\\face_demographics_person_6frames_start240\\input_short_clip",
+    "text_prompt": "person",
+    "prompt_frame_index": 0
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\checkpoints\\sam3.pt",
+    "predictor_builder": "build_sam3_video_predictor",
+    "sam3_version": "SAM 3",
+    "multiplex": false,
+    "compile": false,
+    "gpus_to_use": [
+      0
+    ],
+    "video_loader_type": "cv2",
+    "async_loading_frames": false
+  },
+  "api_sequence": [
+    "start_session",
+    "add_prompt(text)",
+    "propagate_in_video",
+    "close_session",
+    "predictor.shutdown"
+  ],
+  "runtime": {
+    "device": "cuda:0",
+    "model_load_seconds": 11.453266,
+    "start_session_seconds": 0.175593,
+    "add_text_prompt_seconds": 5.647171,
+    "propagate_seconds": 4.422674,
+    "total_video_inference_seconds": 10.245447,
+    "model_load_peak_allocated_gib": 3.491073,
+    "video_peak_allocated_gib": 5.51757,
+    "video_peak_reserved_gib": 5.826172
+  },
+  "frames": [
+    {
+      "frame_index": 0,
+      "source_frame": "face-demographics-walking.mp4#240",
+      "visualization_file": "visualizations/frame_00000.png",
+      "instance_count": 2,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.61849,
+            0.375,
+            0.098958,
+            0.622685
+          ],
+          "bbox_xyxy_pixel": [
+            475.0,
+            162.0,
+            551.0,
+            431.0
+          ],
+          "mask_area_pixels": 11564,
+          "mask_file": "masks/frame_00000_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9452055096626282,
+          "bbox_xywh_normalized": [
+            0.518229,
+            0.430556,
+            0.096354,
+            0.543981
+          ],
+          "bbox_xyxy_pixel": [
+            398.0,
+            186.0,
+            472.0,
+            421.0
+          ],
+          "mask_area_pixels": 9633,
+          "mask_file": "masks/frame_00000_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 1,
+      "source_frame": "face-demographics-walking.mp4#241",
+      "visualization_file": "visualizations/frame_00001.png",
+      "instance_count": 2,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.614583,
+            0.377315,
+            0.102865,
+            0.62037
+          ],
+          "bbox_xyxy_pixel": [
+            472.0,
+            163.0,
+            551.0,
+            431.0
+          ],
+          "mask_area_pixels": 11381,
+          "mask_file": "masks/frame_00001_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9452055096626282,
+          "bbox_xywh_normalized": [
+            0.516927,
+            0.428241,
+            0.092448,
+            0.553241
+          ],
+          "bbox_xyxy_pixel": [
+            397.0,
+            185.0,
+            468.0,
+            424.0
+          ],
+          "mask_area_pixels": 10009,
+          "mask_file": "masks/frame_00001_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "source_frame": "face-demographics-walking.mp4#242",
+      "visualization_file": "visualizations/frame_00002.png",
+      "instance_count": 2,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.611979,
+            0.37963,
+            0.105469,
+            0.618056
+          ],
+          "bbox_xyxy_pixel": [
+            470.0,
+            164.0,
+            551.0,
+            431.0
+          ],
+          "mask_area_pixels": 12064,
+          "mask_file": "masks/frame_00002_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9452055096626282,
+          "bbox_xywh_normalized": [
+            0.513021,
+            0.423611,
+            0.091146,
+            0.55787
+          ],
+          "bbox_xyxy_pixel": [
+            394.0,
+            183.0,
+            464.0,
+            424.0
+          ],
+          "mask_area_pixels": 9879,
+          "mask_file": "masks/frame_00002_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 3,
+      "source_frame": "face-demographics-walking.mp4#243",
+      "visualization_file": "visualizations/frame_00003.png",
+      "instance_count": 2,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.609375,
+            0.377315,
+            0.108073,
+            0.62037
+          ],
+          "bbox_xyxy_pixel": [
+            468.0,
+            163.0,
+            551.0,
+            431.0
+          ],
+          "mask_area_pixels": 12894,
+          "mask_file": "masks/frame_00003_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9452055096626282,
+          "bbox_xywh_normalized": [
+            0.509115,
+            0.423611,
+            0.089844,
+            0.55787
+          ],
+          "bbox_xyxy_pixel": [
+            391.0,
+            183.0,
+            460.0,
+            424.0
+          ],
+          "mask_area_pixels": 9856,
+          "mask_file": "masks/frame_00003_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 4,
+      "source_frame": "face-demographics-walking.mp4#244",
+      "visualization_file": "visualizations/frame_00004.png",
+      "instance_count": 2,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.609375,
+            0.377315,
+            0.108073,
+            0.62037
+          ],
+          "bbox_xyxy_pixel": [
+            468.0,
+            163.0,
+            551.0,
+            431.0
+          ],
+          "mask_area_pixels": 13887,
+          "mask_file": "masks/frame_00004_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9452055096626282,
+          "bbox_xywh_normalized": [
+            0.5,
+            0.421296,
+            0.095052,
+            0.560185
+          ],
+          "bbox_xyxy_pixel": [
+            384.0,
+            182.0,
+            457.0,
+            424.0
+          ],
+          "mask_area_pixels": 11389,
+          "mask_file": "masks/frame_00004_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 5,
+      "source_frame": "face-demographics-walking.mp4#245",
+      "visualization_file": "visualizations/frame_00005.png",
+      "instance_count": 2,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.609375,
+            0.37037,
+            0.108073,
+            0.627315
+          ],
+          "bbox_xyxy_pixel": [
+            468.0,
+            160.0,
+            551.0,
+            431.0
+          ],
+          "mask_area_pixels": 14787,
+          "mask_file": "masks/frame_00005_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9452055096626282,
+          "bbox_xywh_normalized": [
+            0.477865,
+            0.423611,
+            0.111979,
+            0.574074
+          ],
+          "bbox_xyxy_pixel": [
+            367.0,
+            183.0,
+            453.0,
+            431.0
+          ],
+          "mask_area_pixels": 11743,
+          "mask_file": "masks/frame_00005_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        }
+      ]
+    }
+  ],
+  "object_summaries": {
+    "0": {
+      "object_id": 0,
+      "color_rgb": [
+        255,
+        64,
+        61
+      ],
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_count": 6,
+      "max_score": 0.9375000596046448,
+      "min_score": 0.9375000596046448
+    },
+    "1": {
+      "object_id": 1,
+      "color_rgb": [
+        42,
+        201,
+        92
+      ],
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_count": 6,
+      "max_score": 0.9452055096626282,
+      "min_score": 0.9452055096626282
+    }
+  }
+}

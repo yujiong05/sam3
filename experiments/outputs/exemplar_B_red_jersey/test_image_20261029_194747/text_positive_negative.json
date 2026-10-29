@@ -1,0 +1,95 @@
+{
+  "experiment": "exemplar_box_prompt",
+  "group": "text_positive_negative",
+  "source": {
+    "image": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\assets\\images\\test_image.jpg",
+    "image_size_xywh": [
+      1280,
+      720
+    ],
+    "text_prompt": "player in red jersey"
+  },
+  "prompt": {
+    "positive_boxes_pixel_xywh": [
+      [
+        350.0,
+        277.0,
+        131.0,
+        383.0
+      ]
+    ],
+    "negative_boxes_pixel_xywh": [
+      [
+        988.0,
+        305.0,
+        168.0,
+        276.0
+      ]
+    ],
+    "positive_boxes_api_normalized_cxcywh": [
+      [
+        0.324609375,
+        0.6506944444444445,
+        0.10234375,
+        0.5319444444444444
+      ]
+    ],
+    "negative_boxes_api_normalized_cxcywh": [
+      [
+        0.8375,
+        0.6152777777777778,
+        0.13125,
+        0.38333333333333336
+      ]
+    ],
+    "api": "Sam3Processor.add_geometric_prompt(box, label, state)"
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\checkpoints\\sam3.pt",
+    "loaded_from_hugging_face": false,
+    "compile": false,
+    "batch_size": 1,
+    "resolution": 1008,
+    "confidence_threshold": 0.5,
+    "instance_interactivity_enabled": false
+  },
+  "runtime": {
+    "device": "cuda",
+    "dtype": "bfloat16 autocast",
+    "independent_state_per_group": true,
+    "image_encoding_seconds": 0.369974,
+    "text_prompt_and_grounding_seconds": 0.301863,
+    "geometric_prompts_and_grounding_seconds": 0.297937,
+    "total_inference_seconds": 0.971945,
+    "peak_allocated_gib": 4.973697,
+    "peak_reserved_gib": 5.287109,
+    "current_allocated_gib": 3.44805,
+    "current_reserved_gib": 5.287109
+  },
+  "instance_count": 1,
+  "instances": [
+    {
+      "instance_id": 0,
+      "score": 0.984375,
+      "bbox_xyxy": [
+        356.149,
+        281.04,
+        491.239,
+        658.875
+      ],
+      "bbox_xywh": [
+        356.149,
+        281.04,
+        135.09,
+        377.835
+      ],
+      "mask_area_pixels": 23567,
+      "mask_file": "masks/text_positive_negative_instance_000.png",
+      "color_rgb": [
+        255,
+        64,
+        61
+      ]
+    }
+  ]
+}

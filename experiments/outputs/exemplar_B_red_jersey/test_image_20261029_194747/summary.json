@@ -1,0 +1,140 @@
+{
+  "experiment": "exemplar_box_prompt_comparison",
+  "source": {
+    "image": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\assets\\images\\test_image.jpg",
+    "image_size_xywh": [
+      1280,
+      720
+    ],
+    "expected_size_xywh": [
+      1280,
+      720
+    ],
+    "text_prompt": "player in red jersey"
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\checkpoints\\sam3.pt",
+    "loaded_from_hugging_face": false,
+    "batch_size": 1,
+    "resolution": 1008,
+    "model_load_seconds": 15.472269
+  },
+  "group_summaries": {
+    "text_only": {
+      "count": 0,
+      "score_mean": null,
+      "score_min": null,
+      "score_max": null,
+      "visualization": "text_only.png",
+      "json": "text_only.json"
+    },
+    "text_positive": {
+      "count": 1,
+      "score_mean": 0.980469,
+      "score_min": 0.980469,
+      "score_max": 0.980469,
+      "visualization": "text_positive.png",
+      "json": "text_positive.json"
+    },
+    "text_positive_negative": {
+      "count": 1,
+      "score_mean": 0.984375,
+      "score_min": 0.984375,
+      "score_max": 0.984375,
+      "visualization": "text_positive_negative.png",
+      "json": "text_positive_negative.json"
+    }
+  },
+  "object_set_analysis": {
+    "matching_method": "greedy bbox XYXY IoU matching; descriptive only, not an official ID",
+    "iou_threshold": 0.5,
+    "text_only_to_text_positive": {
+      "iou_threshold": 0.5,
+      "matched": [],
+      "added_instance_ids": [
+        0
+      ],
+      "removed_instance_ids": [],
+      "added_instances": [
+        {
+          "instance_id": 0,
+          "score": 0.98046875,
+          "bbox_xyxy": [
+            356.196,
+            281.085,
+            491.134,
+            658.829
+          ],
+          "bbox_xywh": [
+            356.196,
+            281.085,
+            134.938,
+            377.744
+          ],
+          "mask_area_pixels": 23543,
+          "mask_file": "masks/text_positive_instance_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        }
+      ],
+      "removed_instances": [],
+      "added_count": 1,
+      "removed_count": 0
+    },
+    "text_positive_to_text_positive_negative": {
+      "iou_threshold": 0.5,
+      "matched": [
+        {
+          "previous_instance_id": 0,
+          "current_instance_id": 0,
+          "iou": 0.998634,
+          "previous_score": 0.98046875,
+          "current_score": 0.984375,
+          "score_delta": 0.003906
+        }
+      ],
+      "added_instance_ids": [],
+      "removed_instance_ids": [],
+      "added_instances": [],
+      "removed_instances": [],
+      "added_count": 0,
+      "removed_count": 0
+    },
+    "interpretation": {
+      "added_by_positive": [
+        {
+          "instance_id": 0,
+          "score": 0.98046875,
+          "bbox_xyxy": [
+            356.196,
+            281.085,
+            491.134,
+            658.829
+          ],
+          "bbox_xywh": [
+            356.196,
+            281.085,
+            134.938,
+            377.744
+          ],
+          "mask_area_pixels": 23543,
+          "mask_file": "masks/text_positive_instance_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        }
+      ],
+      "removed_by_positive": [],
+      "added_by_negative": [],
+      "removed_by_negative": []
+    }
+  },
+  "artifacts": {
+    "prompt_boxes_preview": "prompt_boxes.png"
+  }
+}

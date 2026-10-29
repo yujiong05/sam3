@@ -1,0 +1,726 @@
+{
+  "experiment": "sam3_video_text_prompt_tracking",
+  "source": {
+    "video": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\assets\\videos\\0001",
+    "input_kind": "jpeg_directory",
+    "source_start_frame": 0,
+    "frame_count": 6,
+    "frame_size_xywh": [
+      1280,
+      720
+    ],
+    "short_clip_directory": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\experiments\\outputs\\video_text\\person_6frames_initial\\input_short_clip",
+    "text_prompt": "person",
+    "prompt_frame_index": 0
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\yujiong\\Desktop\\论文复现\\sam3\\checkpoints\\sam3.pt",
+    "predictor_builder": "build_sam3_video_predictor",
+    "sam3_version": "SAM 3",
+    "multiplex": false,
+    "compile": false,
+    "gpus_to_use": [
+      0
+    ],
+    "video_loader_type": "cv2",
+    "async_loading_frames": false
+  },
+  "api_sequence": [
+    "start_session",
+    "add_prompt(text)",
+    "propagate_in_video",
+    "close_session",
+    "predictor.shutdown"
+  ],
+  "runtime": {
+    "device": "cuda:0",
+    "model_load_seconds": 14.072001,
+    "start_session_seconds": 0.1978,
+    "add_text_prompt_seconds": 19.254428,
+    "propagate_seconds": 8.818181,
+    "total_video_inference_seconds": 28.270415,
+    "model_load_peak_allocated_gib": 3.491073,
+    "video_peak_allocated_gib": 5.564125,
+    "video_peak_reserved_gib": 5.820312
+  },
+  "frames": [
+    {
+      "frame_index": 0,
+      "source_frame": "0.jpg",
+      "visualization_file": "visualizations/frame_00000.png",
+      "instance_count": 4,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.776563,
+            0.1375,
+            0.222656,
+            0.786111
+          ],
+          "bbox_xyxy_pixel": [
+            994.0,
+            99.0,
+            1279.0,
+            665.0
+          ],
+          "mask_area_pixels": 72071,
+          "mask_file": "masks/frame_00000_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9609756469726562,
+          "bbox_xywh_normalized": [
+            0.396094,
+            0.266667,
+            0.1125,
+            0.573611
+          ],
+          "bbox_xyxy_pixel": [
+            507.0,
+            192.0,
+            651.0,
+            605.0
+          ],
+          "mask_area_pixels": 33182,
+          "mask_file": "masks/frame_00000_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        },
+        {
+          "object_id": 2,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.492188,
+            0.381944,
+            0.252344,
+            0.616667
+          ],
+          "bbox_xyxy_pixel": [
+            630.0,
+            275.0,
+            953.0,
+            719.0
+          ],
+          "mask_area_pixels": 94547,
+          "mask_file": "masks/frame_00000_obj_002.png",
+          "color_rgb": [
+            0,
+            116,
+            217
+          ]
+        },
+        {
+          "object_id": 3,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.553906,
+            0.1375,
+            0.117969,
+            0.390278
+          ],
+          "bbox_xyxy_pixel": [
+            709.0,
+            99.0,
+            860.0,
+            380.0
+          ],
+          "mask_area_pixels": 20746,
+          "mask_file": "masks/frame_00000_obj_003.png",
+          "color_rgb": [
+            174,
+            42,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 1,
+      "source_frame": "1.jpg",
+      "visualization_file": "visualizations/frame_00001.png",
+      "instance_count": 4,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.776563,
+            0.131944,
+            0.222656,
+            0.791667
+          ],
+          "bbox_xyxy_pixel": [
+            994.0,
+            95.0,
+            1279.0,
+            665.0
+          ],
+          "mask_area_pixels": 72914,
+          "mask_file": "masks/frame_00001_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9609756469726562,
+          "bbox_xywh_normalized": [
+            0.392969,
+            0.268056,
+            0.1125,
+            0.572222
+          ],
+          "bbox_xyxy_pixel": [
+            503.0,
+            193.0,
+            647.0,
+            605.0
+          ],
+          "mask_area_pixels": 33552,
+          "mask_file": "masks/frame_00001_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        },
+        {
+          "object_id": 2,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.492188,
+            0.393056,
+            0.25625,
+            0.605556
+          ],
+          "bbox_xyxy_pixel": [
+            630.0,
+            283.0,
+            958.0,
+            719.0
+          ],
+          "mask_area_pixels": 91888,
+          "mask_file": "masks/frame_00001_obj_002.png",
+          "color_rgb": [
+            0,
+            116,
+            217
+          ]
+        },
+        {
+          "object_id": 3,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.55625,
+            0.1375,
+            0.115625,
+            0.4
+          ],
+          "bbox_xyxy_pixel": [
+            712.0,
+            99.0,
+            860.0,
+            387.0
+          ],
+          "mask_area_pixels": 21912,
+          "mask_file": "masks/frame_00001_obj_003.png",
+          "color_rgb": [
+            174,
+            42,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 2,
+      "source_frame": "2.jpg",
+      "visualization_file": "visualizations/frame_00002.png",
+      "instance_count": 4,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.776563,
+            0.126389,
+            0.222656,
+            0.798611
+          ],
+          "bbox_xyxy_pixel": [
+            994.0,
+            91.0,
+            1279.0,
+            666.0
+          ],
+          "mask_area_pixels": 73660,
+          "mask_file": "masks/frame_00002_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9609756469726562,
+          "bbox_xywh_normalized": [
+            0.386719,
+            0.268056,
+            0.117188,
+            0.573611
+          ],
+          "bbox_xyxy_pixel": [
+            495.0,
+            193.0,
+            645.0,
+            606.0
+          ],
+          "mask_area_pixels": 33756,
+          "mask_file": "masks/frame_00002_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        },
+        {
+          "object_id": 2,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.489063,
+            0.393056,
+            0.260938,
+            0.605556
+          ],
+          "bbox_xyxy_pixel": [
+            626.0,
+            283.0,
+            960.0,
+            719.0
+          ],
+          "mask_area_pixels": 89515,
+          "mask_file": "masks/frame_00002_obj_002.png",
+          "color_rgb": [
+            0,
+            116,
+            217
+          ]
+        },
+        {
+          "object_id": 3,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.554688,
+            0.1375,
+            0.11875,
+            0.398611
+          ],
+          "bbox_xyxy_pixel": [
+            710.0,
+            99.0,
+            862.0,
+            386.0
+          ],
+          "mask_area_pixels": 22734,
+          "mask_file": "masks/frame_00002_obj_003.png",
+          "color_rgb": [
+            174,
+            42,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 3,
+      "source_frame": "3.jpg",
+      "visualization_file": "visualizations/frame_00003.png",
+      "instance_count": 4,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.778125,
+            0.122222,
+            0.221094,
+            0.804167
+          ],
+          "bbox_xyxy_pixel": [
+            996.0,
+            88.0,
+            1279.0,
+            667.0
+          ],
+          "mask_area_pixels": 72836,
+          "mask_file": "masks/frame_00003_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9609756469726562,
+          "bbox_xywh_normalized": [
+            0.379688,
+            0.270833,
+            0.119531,
+            0.570833
+          ],
+          "bbox_xyxy_pixel": [
+            486.0,
+            195.0,
+            639.0,
+            606.0
+          ],
+          "mask_area_pixels": 33371,
+          "mask_file": "masks/frame_00003_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        },
+        {
+          "object_id": 2,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.485156,
+            0.384722,
+            0.264844,
+            0.613889
+          ],
+          "bbox_xyxy_pixel": [
+            621.0,
+            277.0,
+            960.0,
+            719.0
+          ],
+          "mask_area_pixels": 89702,
+          "mask_file": "masks/frame_00003_obj_002.png",
+          "color_rgb": [
+            0,
+            116,
+            217
+          ]
+        },
+        {
+          "object_id": 3,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.553906,
+            0.133333,
+            0.123438,
+            0.434722
+          ],
+          "bbox_xyxy_pixel": [
+            709.0,
+            96.0,
+            867.0,
+            409.0
+          ],
+          "mask_area_pixels": 23444,
+          "mask_file": "masks/frame_00003_obj_003.png",
+          "color_rgb": [
+            174,
+            42,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 4,
+      "source_frame": "4.jpg",
+      "visualization_file": "visualizations/frame_00004.png",
+      "instance_count": 4,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.779688,
+            0.118056,
+            0.219531,
+            0.809722
+          ],
+          "bbox_xyxy_pixel": [
+            998.0,
+            85.0,
+            1279.0,
+            668.0
+          ],
+          "mask_area_pixels": 73304,
+          "mask_file": "masks/frame_00004_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9609756469726562,
+          "bbox_xywh_normalized": [
+            0.371875,
+            0.272222,
+            0.128125,
+            0.569444
+          ],
+          "bbox_xyxy_pixel": [
+            476.0,
+            196.0,
+            640.0,
+            606.0
+          ],
+          "mask_area_pixels": 33945,
+          "mask_file": "masks/frame_00004_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        },
+        {
+          "object_id": 2,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.482031,
+            0.365278,
+            0.264062,
+            0.633333
+          ],
+          "bbox_xyxy_pixel": [
+            617.0,
+            263.0,
+            955.0,
+            719.0
+          ],
+          "mask_area_pixels": 91511,
+          "mask_file": "masks/frame_00004_obj_002.png",
+          "color_rgb": [
+            0,
+            116,
+            217
+          ]
+        },
+        {
+          "object_id": 3,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.55625,
+            0.130556,
+            0.123438,
+            0.401389
+          ],
+          "bbox_xyxy_pixel": [
+            712.0,
+            94.0,
+            870.0,
+            383.0
+          ],
+          "mask_area_pixels": 22262,
+          "mask_file": "masks/frame_00004_obj_003.png",
+          "color_rgb": [
+            174,
+            42,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "frame_index": 5,
+      "source_frame": "5.jpg",
+      "visualization_file": "visualizations/frame_00005.png",
+      "instance_count": 4,
+      "instances": [
+        {
+          "object_id": 0,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.78125,
+            0.113889,
+            0.217969,
+            0.813889
+          ],
+          "bbox_xyxy_pixel": [
+            1000.0,
+            82.0,
+            1279.0,
+            668.0
+          ],
+          "mask_area_pixels": 74475,
+          "mask_file": "masks/frame_00005_obj_000.png",
+          "color_rgb": [
+            255,
+            64,
+            61
+          ]
+        },
+        {
+          "object_id": 1,
+          "score": 0.9609756469726562,
+          "bbox_xywh_normalized": [
+            0.364844,
+            0.272222,
+            0.141406,
+            0.569444
+          ],
+          "bbox_xyxy_pixel": [
+            467.0,
+            196.0,
+            648.0,
+            606.0
+          ],
+          "mask_area_pixels": 34843,
+          "mask_file": "masks/frame_00005_obj_001.png",
+          "color_rgb": [
+            42,
+            201,
+            92
+          ]
+        },
+        {
+          "object_id": 2,
+          "score": 0.96875,
+          "bbox_xywh_normalized": [
+            0.478906,
+            0.343056,
+            0.260938,
+            0.655556
+          ],
+          "bbox_xyxy_pixel": [
+            613.0,
+            247.0,
+            947.0,
+            719.0
+          ],
+          "mask_area_pixels": 95678,
+          "mask_file": "masks/frame_00005_obj_002.png",
+          "color_rgb": [
+            0,
+            116,
+            217
+          ]
+        },
+        {
+          "object_id": 3,
+          "score": 0.9375000596046448,
+          "bbox_xywh_normalized": [
+            0.55625,
+            0.129167,
+            0.128125,
+            0.7375
+          ],
+          "bbox_xyxy_pixel": [
+            712.0,
+            93.0,
+            876.0,
+            624.0
+          ],
+          "mask_area_pixels": 23232,
+          "mask_file": "masks/frame_00005_obj_003.png",
+          "color_rgb": [
+            174,
+            42,
+            208
+          ]
+        }
+      ]
+    }
+  ],
+  "object_summaries": {
+    "0": {
+      "object_id": 0,
+      "color_rgb": [
+        255,
+        64,
+        61
+      ],
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_count": 6,
+      "max_score": 0.96875,
+      "min_score": 0.96875
+    },
+    "1": {
+      "object_id": 1,
+      "color_rgb": [
+        42,
+        201,
+        92
+      ],
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_count": 6,
+      "max_score": 0.9609756469726562,
+      "min_score": 0.9609756469726562
+    },
+    "2": {
+      "object_id": 2,
+      "color_rgb": [
+        0,
+        116,
+        217
+      ],
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_count": 6,
+      "max_score": 0.96875,
+      "min_score": 0.96875
+    },
+    "3": {
+      "object_id": 3,
+      "color_rgb": [
+        174,
+        42,
+        208
+      ],
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_count": 6,
+      "max_score": 0.9375000596046448,
+      "min_score": 0.9375000596046448
+    }
+  }
+}
