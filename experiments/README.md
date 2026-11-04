@@ -152,6 +152,45 @@ experiments/outputs/video_text/person_6frames_initial/
 
 本次 `person` 提示在 6 帧中均跟踪到 4 个实例，ID 保持为 `0, 1, 2, 3`。同一 ID 在所有帧使用同一颜色，便于观察跨帧跟踪。
 
+## 4. 完整视频标注演示（render_video_demo）
+
+### 输入与命令
+
+- 视频：`experiments/face-demographics-walking.mp4`（768×432 @ 12 fps，732 帧，61 s，含音轨）
+- 文本提示：`person`，阈值 0.5
+
+```powershell
+.\.venv\python.exe experiments\render_video_demo.py
+```
+
+### 资源决策（自动）
+
+脚本先探测视频元数据、系统可用内存与 GPU 空闲显存：运行时系统可用 RAM 仅
+约 8–10 GiB（< 18 GiB 阈值），按规则自动改用原视频 34–43 s 片段（108 帧，
+12 fps）而非全片，未做任何 6–8 帧式人为截断。
+
+### 流程与显存优化
+
+严格使用官方视频 Predictor：`build_sam3_video_predictor → start_session
+（offload_video_to_cpu=True, offload_state_to_cpu=True）→ add_prompt(text)
+→ propagate_in_video（流式）→ close_session → shutdown`。tracker 的
+`offload_output_to_cpu_for_eval` 属性经 `hasattr` 实测不存在于该 predictor
+对象，故未启用（不猜测 API）。未修改模型架构、权重、分辨率、FPS 或跟踪算法。
+
+### 输出（`experiments/outputs/video_demo/`）
+
+- `annotated_video.mp4`：768×432 @ 12 fps、108 帧、9.0 s；每个 Object ID 固定
+  颜色，半透明 Mask + BBox + ID + Score；保留原音轨（AAC 48 kHz 立体声，
+  PyAV 无流复制支持，采用解码后重编码）
+- `results.json`：每帧实例 ID/Score/BBox、资源决策、内存配置与运行统计
+- `keyframes/`：6 张关键帧；`input_clip_34_43s/`：实际送入 Predictor 的独立片段
+
+本次跟踪到 3 个 person 实例（ID 0/1/2），每帧 0–3 个实例。运行统计：模型加载
+13.2 s、session 4.4 s、文本提示 8.4 s、传播+渲染 574.3 s（均值 5.32 s/帧，
+编码仅 1.0 s）；GPU 峰值 allocated/reserved = 6.21/6.62 GiB（超过 6 GB 物理显存
+的部分由 Windows WDDM 共享内存回退承担，未发生 OOM）；系统内存峰值使用
+28.5/31.6 GiB。流式写入，输出帧不驻留内存。
+
 ## 后续
 
 图片和短视频文本推理均已跑通。后续如继续视频实验，优先改变输入片段或提示词并保持 4–8 帧规模，避免立即加载长视频。
