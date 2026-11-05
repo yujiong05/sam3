@@ -1,0 +1,323 @@
+{
+  "info": {
+    "description": "CholecSeg8k grasper box-only adaptation",
+    "method": "components",
+    "split": "train_fewshot_seed300",
+    "min_component_area": 32,
+    "status": "PROVISIONAL - pending manual bbox-strategy confirmation"
+  },
+  "licenses": [],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "video20/video20_03260/frame_3286_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 2,
+      "file_name": "video37/video37_00688/frame_740_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 3,
+      "file_name": "video48/video48_00561/frame_581_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 4,
+      "file_name": "video35/video35_00780/frame_852_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 5,
+      "file_name": "video26/video26_01935/frame_2007_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 6,
+      "file_name": "video24/video24_09676/frame_9713_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 7,
+      "file_name": "video25/video25_00162/frame_219_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 8,
+      "file_name": "video01/video01_14859/frame_14894_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 9,
+      "file_name": "video55/video55_00508/frame_569_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 10,
+      "file_name": "video27/video27_00240/frame_312_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 11,
+      "file_name": "video09/video09_00832/frame_861_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 12,
+      "file_name": "video24/video24_00080/frame_126_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 13,
+      "file_name": "video27/video27_00160/frame_165_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 14,
+      "file_name": "video01/video01_00080/frame_143_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 15,
+      "file_name": "video26/video26_01855/frame_1879_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 16,
+      "file_name": "video09/video09_00832/frame_889_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 17,
+      "file_name": "video24/video24_00160/frame_160_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 18,
+      "file_name": "video27/video27_00160/frame_191_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 19,
+      "file_name": "video01/video01_28580/frame_28642_endo.png",
+      "width": 854,
+      "height": 480
+    },
+    {
+      "id": 20,
+      "file_name": "video26/video26_01855/frame_1905_endo.png",
+      "width": 854,
+      "height": 480
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        6,
+        21,
+        520,
+        258
+      ],
+      "area": 45054,
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        157,
+        94,
+        180,
+        161
+      ],
+      "area": 14577,
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        483,
+        25,
+        164,
+        104
+      ],
+      "area": 14577,
+      "iscrowd": 0
+    },
+    {
+      "id": 4,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        405,
+        224,
+        212,
+        115
+      ],
+      "area": 5079,
+      "iscrowd": 0
+    },
+    {
+      "id": 5,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        20,
+        1,
+        574,
+        316
+      ],
+      "area": 50965,
+      "iscrowd": 0
+    },
+    {
+      "id": 6,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        183,
+        13,
+        487,
+        351
+      ],
+      "area": 19064,
+      "iscrowd": 0
+    },
+    {
+      "id": 7,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        391,
+        1,
+        112,
+        197
+      ],
+      "area": 8114,
+      "iscrowd": 0
+    },
+    {
+      "id": 8,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        168,
+        69,
+        200,
+        69
+      ],
+      "area": 8114,
+      "iscrowd": 0
+    },
+    {
+      "id": 9,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        407,
+        1,
+        132,
+        302
+      ],
+      "area": 8612,
+      "iscrowd": 0
+    },
+    {
+      "id": 10,
+      "image_id": 8,
+      "category_id": 1,
+      "bbox": [
+        412,
+        11,
+        325,
+        109
+      ],
+      "area": 15470,
+      "iscrowd": 0
+    },
+    {
+      "id": 11,
+      "image_id": 8,
+      "category_id": 1,
+      "bbox": [
+        43,
+        300,
+        132,
+        70
+      ],
+      "area": 15470,
+      "iscrowd": 0
+    },
+    {
+      "id": 12,
+      "image_id": 8,
+      "category_id": 1,
+      "bbox": [
+        51,
+        344,
+        77,
+        28
+      ],
+      "area": 15470,
+      "iscrowd": 0
+    },
+    {
+      "id": 13,
+      "image_id": 9,
+      "category_id": 1,
+      "bbox": [
+        92,
+        151,
+        402,
+        138
+      ],
+      "area": 27107,
+      "iscrowd": 0
+    },
+    {
+      "id": 14,
+      "image_id": 10,
+      "category_id": 1,
+      "bbox": [
+        85,
+        330,
+        219,
+        65
+      ],
+      "area": 5145,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "grasper",
+      "supercategory": "surgical_instrument"
+    }
+  ]
+}

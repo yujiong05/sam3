@@ -1,0 +1,191 @@
+{
+  "seed": 300,
+  "unit": "video",
+  "videos": {
+    "train": [
+      "video01",
+      "video09",
+      "video20",
+      "video24",
+      "video25",
+      "video26",
+      "video27",
+      "video35",
+      "video37",
+      "video48",
+      "video52",
+      "video55"
+    ],
+    "val": [
+      "video18",
+      "video43"
+    ],
+    "test": [
+      "video12",
+      "video17",
+      "video28"
+    ]
+  },
+  "per_video_metrics": {
+    "video01": {
+      "frames": 1280,
+      "positives": 849,
+      "negatives": 431,
+      "pos_rate": 0.66328125,
+      "log_median_area": 9.442166123673227,
+      "multi_component_frames": 336
+    },
+    "video09": {
+      "frames": 240,
+      "positives": 0,
+      "negatives": 240,
+      "pos_rate": 0.0,
+      "log_median_area": null,
+      "multi_component_frames": 0
+    },
+    "video12": {
+      "frames": 640,
+      "positives": 577,
+      "negatives": 63,
+      "pos_rate": 0.9015625,
+      "log_median_area": 8.996404301412886,
+      "multi_component_frames": 330
+    },
+    "video17": {
+      "frames": 320,
+      "positives": 240,
+      "negatives": 80,
+      "pos_rate": 0.75,
+      "log_median_area": 8.35054811400729,
+      "multi_component_frames": 6
+    },
+    "video18": {
+      "frames": 160,
+      "positives": 160,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 9.900909231521327,
+      "multi_component_frames": 0
+    },
+    "video20": {
+      "frames": 160,
+      "positives": 160,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 10.522813258359585,
+      "multi_component_frames": 0
+    },
+    "video24": {
+      "frames": 960,
+      "positives": 400,
+      "negatives": 560,
+      "pos_rate": 0.4166666666666667,
+      "log_median_area": 9.102810839033516,
+      "multi_component_frames": 290
+    },
+    "video25": {
+      "frames": 320,
+      "positives": 320,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 10.00299346339216,
+      "multi_component_frames": 88
+    },
+    "video26": {
+      "frames": 320,
+      "positives": 182,
+      "negatives": 138,
+      "pos_rate": 0.56875,
+      "log_median_area": 8.595357212385592,
+      "multi_component_frames": 1
+    },
+    "video27": {
+      "frames": 400,
+      "positives": 304,
+      "negatives": 96,
+      "pos_rate": 0.76,
+      "log_median_area": 8.949235314374855,
+      "multi_component_frames": 129
+    },
+    "video28": {
+      "frames": 560,
+      "positives": 326,
+      "negatives": 234,
+      "pos_rate": 0.5821428571428572,
+      "log_median_area": 10.62557441168128,
+      "multi_component_frames": 164
+    },
+    "video35": {
+      "frames": 240,
+      "positives": 240,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 9.90780322660373,
+      "multi_component_frames": 0
+    },
+    "video37": {
+      "frames": 480,
+      "positives": 480,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 9.222861652529854,
+      "multi_component_frames": 358
+    },
+    "video43": {
+      "frames": 720,
+      "positives": 502,
+      "negatives": 218,
+      "pos_rate": 0.6972222222222222,
+      "log_median_area": 9.220241196653445,
+      "multi_component_frames": 0
+    },
+    "video48": {
+      "frames": 240,
+      "positives": 240,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 8.50157181051328,
+      "multi_component_frames": 48
+    },
+    "video52": {
+      "frames": 800,
+      "positives": 800,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 8.775626663508895,
+      "multi_component_frames": 207
+    },
+    "video55": {
+      "frames": 240,
+      "positives": 240,
+      "negatives": 0,
+      "pos_rate": 1.0,
+      "log_median_area": 10.2576769099625,
+      "multi_component_frames": 211
+    }
+  },
+  "objective": {
+    "score": 0.2677013533010574,
+    "global_pos_rate": 0.745049504950495,
+    "global_log_mean_median_area": 9.398412108100839,
+    "test": {
+      "frames": 1520,
+      "positives": 1143,
+      "negatives": 377,
+      "pos_rate": 0.7519736842105263,
+      "log_mean_area": 9.324175609033817
+    },
+    "val": {
+      "frames": 880,
+      "positives": 662,
+      "negatives": 218,
+      "pos_rate": 0.7522727272727273,
+      "log_mean_area": 9.560575214087386
+    }
+  },
+  "notes": [
+    "Adjacent CholecSeg8k frames are highly correlated; splitting by frame would leak temporal information, so videos never overlap.",
+    "Test rows join 1:1 with cholecseg8k_reproduction/outputs/full_evaluation/by_video.csv for zero-shot comparison.",
+    "The 10-shot positives and auxiliary negatives are drawn ONLY from train videos; val/test frames never enter training."
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "human_decisions": {
+    "video01/frame_14894": "top-right alone; two bottom-left merged (2 boxes)",
+    "video24/frame_9713": "left horizontal + upper-middle vertical, separate (2 boxes)",
+    "video37/frame_740": "left + upper-right, separate (2 boxes)",
+    "other_7_positives": "single component -> unchanged joint box (1 box each)"
+  },
+  "expected_counts": {
+    "positive_images": 10,
+    "negative_images": 10,
+    "positive_boxes": 13
+  },
+  "samples": [
+    {
+      "video": "video20",
+      "frame_id": "frame_3286",
+      "image_rel": "video20/video20_03260/frame_3286_endo.png",
+      "watershed_rel": "video20/video20_03260/frame_3286_endo_watershed_mask.png",
+      "gt_area_pixels": 45054,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 45054,
+          "bbox_xyxy": [
+            6,
+            21,
+            526,
+            279
+          ],
+          "bbox_wh": [
+            520,
+            258
+          ],
+          "centroid_xy": [
+            229.51,
+            153.6
+          ],
+          "centroid_relative": [
+            0.2687,
+            0.32
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            6,
+            21,
+            526,
+            279
+          ],
+          "bbox_xywh_coco": [
+            6,
+            21,
+            520,
+            258
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video37",
+      "frame_id": "frame_740",
+      "image_rel": "video37/video37_00688/frame_740_endo.png",
+      "watershed_rel": "video37/video37_00688/frame_740_endo_watershed_mask.png",
+      "gt_area_pixels": 14577,
+      "rule": "group_video37",
+      "components": [
+        {
+          "component_id": 2,
+          "area": 9574,
+          "bbox_xyxy": [
+            157,
+            94,
+            337,
+            255
+          ],
+          "bbox_wh": [
+            180,
+            161
+          ],
+          "centroid_xy": [
+            229.15,
+            189.12
+          ],
+          "centroid_relative": [
+            0.2683,
+            0.394
+          ]
+        },
+        {
+          "component_id": 1,
+          "area": 5003,
+          "bbox_xyxy": [
+            483,
+            25,
+            647,
+            129
+          ],
+          "bbox_wh": [
+            164,
+            104
+          ],
+          "centroid_xy": [
+            566.57,
+            70.3
+          ],
+          "centroid_relative": [
+            0.6634,
+            0.1465
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            2
+          ],
+          "bbox_xyxy": [
+            157,
+            94,
+            337,
+            255
+          ],
+          "bbox_xywh_coco": [
+            157,
+            94,
+            180,
+            161
+          ]
+        },
+        {
+          "target_id": 2,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            483,
+            25,
+            647,
+            129
+          ],
+          "bbox_xywh_coco": [
+            483,
+            25,
+            164,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video48",
+      "frame_id": "frame_581",
+      "image_rel": "video48/video48_00561/frame_581_endo.png",
+      "watershed_rel": "video48/video48_00561/frame_581_endo_watershed_mask.png",
+      "gt_area_pixels": 5079,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 5079,
+          "bbox_xyxy": [
+            405,
+            224,
+            617,
+            339
+          ],
+          "bbox_wh": [
+            212,
+            115
+          ],
+          "centroid_xy": [
+            512.71,
+            274.31
+          ],
+          "centroid_relative": [
+            0.6004,
+            0.5715
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            405,
+            224,
+            617,
+            339
+          ],
+          "bbox_xywh_coco": [
+            405,
+            224,
+            212,
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video35",
+      "frame_id": "frame_852",
+      "image_rel": "video35/video35_00780/frame_852_endo.png",
+      "watershed_rel": "video35/video35_00780/frame_852_endo_watershed_mask.png",
+      "gt_area_pixels": 50965,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 50965,
+          "bbox_xyxy": [
+            20,
+            1,
+            594,
+            317
+          ],
+          "bbox_wh": [
+            574,
+            316
+          ],
+          "centroid_xy": [
+            287.94,
+            126.47
+          ],
+          "centroid_relative": [
+            0.3372,
+            0.2635
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            20,
+            1,
+            594,
+            317
+          ],
+          "bbox_xywh_coco": [
+            20,
+            1,
+            574,
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video26",
+      "frame_id": "frame_2007",
+      "image_rel": "video26/video26_01935/frame_2007_endo.png",
+      "watershed_rel": "video26/video26_01935/frame_2007_endo_watershed_mask.png",
+      "gt_area_pixels": 19064,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 19064,
+          "bbox_xyxy": [
+            183,
+            13,
+            670,
+            364
+          ],
+          "bbox_wh": [
+            487,
+            351
+          ],
+          "centroid_xy": [
+            450.0,
+            179.75
+          ],
+          "centroid_relative": [
+            0.5269,
+            0.3745
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            183,
+            13,
+            670,
+            364
+          ],
+          "bbox_xywh_coco": [
+            183,
+            13,
+            487,
+            351
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video24",
+      "frame_id": "frame_9713",
+      "image_rel": "video24/video24_09676/frame_9713_endo.png",
+      "watershed_rel": "video24/video24_09676/frame_9713_endo_watershed_mask.png",
+      "gt_area_pixels": 8114,
+      "rule": "group_video24",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 4113,
+          "bbox_xyxy": [
+            391,
+            1,
+            503,
+            198
+          ],
+          "bbox_wh": [
+            112,
+            197
+          ],
+          "centroid_xy": [
+            446.37,
+            93.44
+          ],
+          "centroid_relative": [
+            0.5227,
+            0.1947
+          ]
+        },
+        {
+          "component_id": 2,
+          "area": 4001,
+          "bbox_xyxy": [
+            168,
+            69,
+            368,
+            138
+          ],
+          "bbox_wh": [
+            200,
+            69
+          ],
+          "centroid_xy": [
+            259.71,
+            101.48
+          ],
+          "centroid_relative": [
+            0.3041,
+            0.2114
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            2
+          ],
+          "bbox_xyxy": [
+            168,
+            69,
+            368,
+            138
+          ],
+          "bbox_xywh_coco": [
+            168,
+            69,
+            200,
+            69
+          ]
+        },
+        {
+          "target_id": 2,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            391,
+            1,
+            503,
+            198
+          ],
+          "bbox_xywh_coco": [
+            391,
+            1,
+            112,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video25",
+      "frame_id": "frame_219",
+      "image_rel": "video25/video25_00162/frame_219_endo.png",
+      "watershed_rel": "video25/video25_00162/frame_219_endo_watershed_mask.png",
+      "gt_area_pixels": 8612,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 8612,
+          "bbox_xyxy": [
+            407,
+            1,
+            539,
+            303
+          ],
+          "bbox_wh": [
+            132,
+            302
+          ],
+          "centroid_xy": [
+            477.78,
+            143.96
+          ],
+          "centroid_relative": [
+            0.5595,
+            0.2999
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            407,
+            1,
+            539,
+            303
+          ],
+          "bbox_xywh_coco": [
+            407,
+            1,
+            132,
+            302
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video01",
+      "frame_id": "frame_14894",
+      "image_rel": "video01/video01_14859/frame_14894_endo.png",
+      "watershed_rel": "video01/video01_14859/frame_14894_endo_watershed_mask.png",
+      "gt_area_pixels": 15470,
+      "rule": "group_video01",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 12178,
+          "bbox_xyxy": [
+            412,
+            11,
+            737,
+            120
+          ],
+          "bbox_wh": [
+            325,
+            109
+          ],
+          "centroid_xy": [
+            592.46,
+            64.16
+          ],
+          "centroid_relative": [
+            0.6937,
+            0.1337
+          ]
+        },
+        {
+          "component_id": 2,
+          "area": 2528,
+          "bbox_xyxy": [
+            43,
+            300,
+            175,
+            370
+          ],
+          "bbox_wh": [
+            132,
+            70
+          ],
+          "centroid_xy": [
+            103.5,
+            333.48
+          ],
+          "centroid_relative": [
+            0.1212,
+            0.6948
+          ]
+        },
+        {
+          "component_id": 3,
+          "area": 764,
+          "bbox_xyxy": [
+            51,
+            344,
+            128,
+            372
+          ],
+          "bbox_wh": [
+            77,
+            28
+          ],
+          "centroid_xy": [
+            84.25,
+            358.54
+          ],
+          "centroid_relative": [
+            0.0987,
+            0.747
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            412,
+            11,
+            737,
+            120
+          ],
+          "bbox_xywh_coco": [
+            412,
+            11,
+            325,
+            109
+          ]
+        },
+        {
+          "target_id": 2,
+          "component_ids": [
+            3,
+            2
+          ],
+          "bbox_xyxy": [
+            43,
+            300,
+            175,
+            372
+          ],
+          "bbox_xywh_coco": [
+            43,
+            300,
+            132,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video55",
+      "frame_id": "frame_569",
+      "image_rel": "video55/video55_00508/frame_569_endo.png",
+      "watershed_rel": "video55/video55_00508/frame_569_endo_watershed_mask.png",
+      "gt_area_pixels": 27107,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 27107,
+          "bbox_xyxy": [
+            92,
+            151,
+            494,
+            289
+          ],
+          "bbox_wh": [
+            402,
+            138
+          ],
+          "centroid_xy": [
+            248.83,
+            223.65
+          ],
+          "centroid_relative": [
+            0.2914,
+            0.4659
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            92,
+            151,
+            494,
+            289
+          ],
+          "bbox_xywh_coco": [
+            92,
+            151,
+            402,
+            138
+          ]
+        }
+      ]
+    },
+    {
+      "video": "video27",
+      "frame_id": "frame_312",
+      "image_rel": "video27/video27_00240/frame_312_endo.png",
+      "watershed_rel": "video27/video27_00240/frame_312_endo_watershed_mask.png",
+      "gt_area_pixels": 5145,
+      "rule": "single_component_joint",
+      "components": [
+        {
+          "component_id": 1,
+          "area": 5145,
+          "bbox_xyxy": [
+            85,
+            330,
+            304,
+            395
+          ],
+          "bbox_wh": [
+            219,
+            65
+          ],
+          "centroid_xy": [
+            186.46,
+            363.35
+          ],
+          "centroid_relative": [
+            0.2183,
+            0.757
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "target_id": 1,
+          "component_ids": [
+            1
+          ],
+          "bbox_xyxy": [
+            85,
+            330,
+            304,
+            395
+          ],
+          "bbox_xywh_coco": [
+            85,
+            330,
+            219,
+            65
+          ]
+        }
+      ]
+    }
+  ],
+  "coco_file": "data_manifest\\manual_review\\train_fewshot_seed300_manual.json"
+}
