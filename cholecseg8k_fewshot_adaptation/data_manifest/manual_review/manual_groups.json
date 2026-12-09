@@ -675,5 +675,5 @@
       ]
     }
   ],
-  "coco_file": "data_manifest\\manual_review\\train_fewshot_seed300_manual.json"
+  "coco_file": "data_manifest/manual_review/train_fewshot_seed300_manual.json"
 }

@@ -68,6 +68,17 @@ def test_index_boxes_equal_training_coco_exactly():
         assert sample["matches_coco"] == {"A_joint": True, "B_components": True}
 
 
+def test_index_paths_are_posix_portable():
+    """No Windows separators may leak into shipped artifacts (Linux fix)."""
+    index = json.loads((REVIEW_DIR / "index.json").read_text(encoding="utf-8"))
+    assert "\\" not in index["manifest"]
+    assert all("\\" not in src for src in index["coco_sources"].values())
+    for sample in index["samples"]:
+        assert "\\" not in sample["preview_file"]
+        assert "\\" not in sample["image_rel"]
+        assert "\\" not in sample["watershed_rel"]
+
+
 if __name__ == "__main__":
     for name, fn in sorted(list(globals().items())):
         if name.startswith("test_") and callable(fn):

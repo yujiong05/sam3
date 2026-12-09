@@ -1,11 +1,11 @@
 {
-  "manifest": "data_manifest\\fewshot_seed300.csv",
+  "manifest": "data_manifest/fewshot_seed300.csv",
   "min_area_method_b": 32,
   "positive_count": 10,
   "all_boxes_match_training_coco": true,
   "coco_sources": {
-    "A_joint": "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\joint\\train_fewshot_seed300.json",
-    "B_components": "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\components_min32\\train_fewshot_seed300.json"
+    "A_joint": "cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/train_fewshot_seed300.json",
+    "B_components": "cholecseg8k_fewshot_adaptation/data_manifest/coco/components_min32/train_fewshot_seed300.json"
   },
   "samples": [
     {
@@ -16,7 +16,7 @@
       "image_rel": "video20/video20_03260/frame_3286_endo.png",
       "watershed_rel": "video20/video20_03260/frame_3286_endo_watershed_mask.png",
       "gt_area_pixels": 45054,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video20_frame_3286.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video20_frame_3286.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [
@@ -47,7 +47,7 @@
       "image_rel": "video37/video37_00688/frame_740_endo.png",
       "watershed_rel": "video37/video37_00688/frame_740_endo_watershed_mask.png",
       "gt_area_pixels": 14577,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video37_frame_740.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video37_frame_740.png",
       "raw_components": 2,
       "A_joint_boxes_xyxy": [
         [
@@ -84,7 +84,7 @@
       "image_rel": "video48/video48_00561/frame_581_endo.png",
       "watershed_rel": "video48/video48_00561/frame_581_endo_watershed_mask.png",
       "gt_area_pixels": 5079,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video48_frame_581.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video48_frame_581.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [
@@ -115,7 +115,7 @@
       "image_rel": "video35/video35_00780/frame_852_endo.png",
       "watershed_rel": "video35/video35_00780/frame_852_endo_watershed_mask.png",
       "gt_area_pixels": 50965,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video35_frame_852.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video35_frame_852.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [
@@ -146,7 +146,7 @@
       "image_rel": "video26/video26_01935/frame_2007_endo.png",
       "watershed_rel": "video26/video26_01935/frame_2007_endo_watershed_mask.png",
       "gt_area_pixels": 19064,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video26_frame_2007.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video26_frame_2007.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [
@@ -177,7 +177,7 @@
       "image_rel": "video24/video24_09676/frame_9713_endo.png",
       "watershed_rel": "video24/video24_09676/frame_9713_endo_watershed_mask.png",
       "gt_area_pixels": 8114,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video24_frame_9713.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video24_frame_9713.png",
       "raw_components": 2,
       "A_joint_boxes_xyxy": [
         [
@@ -214,7 +214,7 @@
       "image_rel": "video25/video25_00162/frame_219_endo.png",
       "watershed_rel": "video25/video25_00162/frame_219_endo_watershed_mask.png",
       "gt_area_pixels": 8612,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video25_frame_219.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video25_frame_219.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [
@@ -245,7 +245,7 @@
       "image_rel": "video01/video01_14859/frame_14894_endo.png",
       "watershed_rel": "video01/video01_14859/frame_14894_endo_watershed_mask.png",
       "gt_area_pixels": 15470,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video01_frame_14894.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video01_frame_14894.png",
       "raw_components": 3,
       "A_joint_boxes_xyxy": [
         [
@@ -288,7 +288,7 @@
       "image_rel": "video55/video55_00508/frame_569_endo.png",
       "watershed_rel": "video55/video55_00508/frame_569_endo_watershed_mask.png",
       "gt_area_pixels": 27107,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video55_frame_569.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video55_frame_569.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [
@@ -319,7 +319,7 @@
       "image_rel": "video27/video27_00240/frame_312_endo.png",
       "watershed_rel": "video27/video27_00240/frame_312_endo_watershed_mask.png",
       "gt_area_pixels": 5145,
-      "preview_file": "data_audit\\fewshot_positive_bbox_review\\review_video27_frame_312.png",
+      "preview_file": "data_audit/fewshot_positive_bbox_review/review_video27_frame_312.png",
       "raw_components": 1,
       "A_joint_boxes_xyxy": [
         [

@@ -1,13 +1,13 @@
 {
   "note": "A/B COCO JSONs and zero-shot result files are read-only; hashes recorded before and verified after manual-review generation.",
   "sha256": {
-    "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\joint\\train_fewshot_seed300.json": "e52bd96334c734f91c8edb6d4208571c94de1d17ce7e1283720069f2928e581f",
-    "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\joint\\val.json": "2a89be649f33684e02a51f2bae2f56f0a4ccf6aa08d8ed6aa7626815414be8d4",
-    "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\joint\\test.json": "6f05a63357dea8c45a1c98c35c7cd2971fd0c3955ad9dc277ef50e986cc222a1",
-    "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\components_min32\\train_fewshot_seed300.json": "6ab46b4538e764ed4caef65b37f9ec662a4dc3f16f6e7ed88e6a059290ec1d0a",
-    "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\components_min32\\val.json": "af860476d37faf46dbd35dc18aa7450973f63e79b1809bf51eb6fb086fade594",
-    "cholecseg8k_fewshot_adaptation\\data_manifest\\coco\\components_min32\\test.json": "c5234c0da8c37a6dc53d32699fcb2db506da41b66c75d62e550033edb16a3ab8",
-    "cholecseg8k_reproduction\\outputs\\full_evaluation\\metrics.csv": "cfe1c581092cfd3cbdf97453dbe142f0bd000235bdd35178cc1148b04165c1ea",
-    "cholecseg8k_reproduction\\outputs\\full_evaluation\\summary.json": "2849e9d33f5b2b56ec18bfe9e9b9f54eef71f5f6484353091fa0df3df067b88e"
+    "cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/train_fewshot_seed300.json": "e52bd96334c734f91c8edb6d4208571c94de1d17ce7e1283720069f2928e581f",
+    "cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/val.json": "2a89be649f33684e02a51f2bae2f56f0a4ccf6aa08d8ed6aa7626815414be8d4",
+    "cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/test.json": "6f05a63357dea8c45a1c98c35c7cd2971fd0c3955ad9dc277ef50e986cc222a1",
+    "cholecseg8k_fewshot_adaptation/data_manifest/coco/components_min32/train_fewshot_seed300.json": "6ab46b4538e764ed4caef65b37f9ec662a4dc3f16f6e7ed88e6a059290ec1d0a",
+    "cholecseg8k_fewshot_adaptation/data_manifest/coco/components_min32/val.json": "af860476d37faf46dbd35dc18aa7450973f63e79b1809bf51eb6fb086fade594",
+    "cholecseg8k_fewshot_adaptation/data_manifest/coco/components_min32/test.json": "c5234c0da8c37a6dc53d32699fcb2db506da41b66c75d62e550033edb16a3ab8",
+    "cholecseg8k_reproduction/outputs/full_evaluation/metrics.csv": "cfe1c581092cfd3cbdf97453dbe142f0bd000235bdd35178cc1148b04165c1ea",
+    "cholecseg8k_reproduction/outputs/full_evaluation/summary.json": "2849e9d33f5b2b56ec18bfe9e9b9f54eef71f5f6484353091fa0df3df067b88e"
   }
 }

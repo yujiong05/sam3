@@ -160,7 +160,8 @@ def main() -> int:
             "image_rel": rel,
             "watershed_rel": row["watershed_rel"],
             "gt_area_pixels": int(row["gt_area"]),
-            "preview_file": str(preview.relative_to(fc.FEWSHOT_DIR)),
+            # POSIX separators so the index stays portable to Linux/AutoDL.
+            "preview_file": preview.relative_to(fc.FEWSHOT_DIR).as_posix(),
             "raw_components": info["raw_components"],
             "A_joint_boxes_xyxy": info["A_joint_boxes_xyxy"],
             "B_components_boxes_xyxy": info["B_components_boxes_xyxy"],
@@ -176,11 +177,14 @@ def main() -> int:
                          f"{args.output_dir / 'bbox_mismatches.json'}")
 
     fc.write_json(args.output_dir / "index.json", {
-        "manifest": str(args.manifest.relative_to(fc.FEWSHOT_DIR)),
+        "manifest": args.manifest.relative_to(fc.FEWSHOT_DIR).as_posix(),
         "min_area_method_b": MIN_AREA,
         "positive_count": len(index_entries),
         "all_boxes_match_training_coco": True,
-        "coco_sources": {k: str(v.relative_to(fc.PROJECT_ROOT)) for k, v in COCO_METHODS.items()},
+        "coco_sources": {
+            k: v.relative_to(fc.PROJECT_ROOT).as_posix()
+            for k, v in COCO_METHODS.items()
+        },
         "samples": index_entries,
     })
     print(f"All {len(index_entries)} previews match both training COCO JSONs exactly.")

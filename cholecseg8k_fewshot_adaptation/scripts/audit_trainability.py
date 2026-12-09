@@ -71,7 +71,8 @@ def main() -> int:
     summary = {
         "model": "build_sam3_image_model(eval_mode=False, enable_segmentation=False)",
         "pretrained_load": {
-            "loaded_from": None if args.skip_pretrained_load else str(args.reference),
+            "loaded_from": None if args.skip_pretrained_load
+            else args.reference.as_posix(),
             "missing_keys": len(load_info["missing"]) if load_info else None,
             "unused_reference_keys": len(load_info["unexpected"]) if load_info else None,
             "unused_reference_note": (

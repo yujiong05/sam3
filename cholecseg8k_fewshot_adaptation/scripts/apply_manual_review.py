@@ -308,7 +308,10 @@ def main() -> int:
         ZERO_SHOT_DIR / "metrics.csv",
         ZERO_SHOT_DIR / "summary.json",
     ]
-    hashes_before = {str(p.relative_to(fc.PROJECT_ROOT)): sha256(p) for p in protected}
+    # POSIX keys so the hash registry is portable to Linux/AutoDL.
+    hashes_before = {
+        p.relative_to(fc.PROJECT_ROOT).as_posix(): sha256(p) for p in protected
+    }
 
     rows = fc.read_csv_rows(fc.MANIFEST_DIR / "fewshot_seed300.csv")
     positives = [r for r in rows if r["role"] == "positive"]
@@ -422,7 +425,7 @@ def main() -> int:
             "positive_boxes": expected_boxes,
         },
         "samples": samples,
-        "coco_file": str(coco_path.relative_to(fc.FEWSHOT_DIR)),
+        "coco_file": coco_path.relative_to(fc.FEWSHOT_DIR).as_posix(),
     })
     fc.write_csv(
         MANUAL_DIR / "manual_bboxes.csv",
@@ -480,7 +483,9 @@ def main() -> int:
     assert loader_stats == expected_loader, (loader_stats, expected_loader)
 
     # Protected files must be bit-identical after everything we did.
-    hashes_after = {str(p.relative_to(fc.PROJECT_ROOT)): sha256(p) for p in protected}
+    hashes_after = {
+        p.relative_to(fc.PROJECT_ROOT).as_posix(): sha256(p) for p in protected
+    }
     changed = [k for k in hashes_before if hashes_before[k] != hashes_after[k]]
     assert not changed, f"protected files changed: {changed}"
     fc.write_json(MANUAL_DIR / "existing_coco_sha256.json", {
@@ -490,7 +495,7 @@ def main() -> int:
     })
 
     print(json.dumps({
-        "manual_coco": str(coco_path.relative_to(fc.PROJECT_ROOT)),
+        "manual_coco": coco_path.relative_to(fc.PROJECT_ROOT).as_posix(),
         "images": len(coco["images"]),
         "annotations": len(coco["annotations"]),
         "loader_smoke": loader_stats,

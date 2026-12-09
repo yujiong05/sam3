@@ -108,6 +108,76 @@ def merge_transfer(base: dict, fine_tuned: dict) -> dict[str, torch.Tensor]:
     return merged
 
 
+def scan_finiteness(state_dict: dict) -> dict:
+    """Count NaN/Inf tensors/elements in a state dict."""
+    bad_keys: list[str] = []
+    bad_elements = 0
+    tensors = 0
+    for key, tensor in state_dict.items():
+        tensors += 1
+        if not torch.isfinite(tensor.float()).all():
+            bad_keys.append(key)
+            bad_elements += int((~torch.isfinite(tensor.float())).sum())
+    return {
+        "tensors": tensors,
+        "non_finite_tensors": len(bad_keys),
+        "non_finite_elements": bad_elements,
+        "bad_keys": bad_keys[:20],
+    }
+
+
+def transfer_finetuned_weights(
+    model: torch.nn.Module,
+    reference_path: Path,
+    fine_tuned_path: Path,
+) -> dict:
+    """Full transfer + accounting for a fine-tuned checkpoint.
+
+    The model must already be the COMPLETE segmentation model initialised
+    from ``reference_path`` (sam3.pt).  Fine-tuned tensors are overlaid only
+    on exact name+shape matches; everything else keeps its pretrained value.
+    Returns the report dict and loads the merged weights STRICTLY.
+    """
+    detector = detector_state_from_sam3(load_state_dict_mmap(reference_path))
+    model_keys = set(model.state_dict())
+    base = {k: v for k, v in detector.items() if k in model_keys}
+    fine_tuned = load_state_dict_mmap(fine_tuned_path)
+    accounting = compare_state_dicts(base, fine_tuned)
+    merged = merge_transfer(base, fine_tuned)
+    result = model.load_state_dict(merged, strict=True)
+    checkpoint = torch.load(
+        str(fine_tuned_path), map_location="cpu", weights_only=True, mmap=True
+    )
+    train_meta = {
+        "epoch": checkpoint.get("epoch") if isinstance(checkpoint, dict) else None,
+        "steps": checkpoint.get("steps") if isinstance(checkpoint, dict) else None,
+    }
+    return {
+        "reference_checkpoint": reference_path.as_posix(),
+        "fine_tuned_checkpoint": fine_tuned_path.as_posix(),
+        "accounting": accounting,
+        "strict_load": {
+            "missing_keys": result.missing_keys,
+            "unexpected_keys": result.unexpected_keys,
+            "ok": not result.missing_keys and not result.unexpected_keys,
+        },
+        "finetuned_state_finiteness": scan_finiteness(
+            {k: v for k, v in fine_tuned.items()}
+        ),
+        "model_finiteness_after_transfer": scan_finiteness(model.state_dict()),
+        "training_metadata": train_meta,
+        "interpretation": {
+            "matched": "transferred from the fine-tuned checkpoint",
+            "missing_in_fine_tuned": (
+                "parameters never trained in the BBox-only run - they keep "
+                "their original sam3.pt weights (by design: segmentation head)"
+            ),
+            "unexpected": "must be 0",
+            "shape_mismatched": "must be 0",
+        },
+    }
+
+
 # ---------------------------------------------------------------------------
 # Model-level verification
 # ---------------------------------------------------------------------------
@@ -185,8 +255,8 @@ def cmd_report(args) -> int:
     fine_tuned = load_state_dict_mmap(args.fine_tuned)
     report = compare_state_dicts(reference_full, fine_tuned)
     report.update({
-        "reference_checkpoint": str(args.reference),
-        "fine_tuned_checkpoint": str(args.fine_tuned),
+        "reference_checkpoint": args.reference.as_posix(),
+        "fine_tuned_checkpoint": args.fine_tuned.as_posix(),
         "interpretation": {
             "matched": "transferred from the fine-tuned model",
             "missing_in_fine_tuned": (

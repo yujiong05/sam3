@@ -74,6 +74,8 @@ train = [
     "torchmetrics",
     "fvcore",
     "fairscale",
+    "einops",
+    "pycocotools",
     "scikit-image",
     "scikit-learn",
 ]

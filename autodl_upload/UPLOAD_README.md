@@ -1,11 +1,19 @@
-# CholecSeg8k 10-shot AutoDL 上传包
+# CholecSeg8k 10-shot AutoDL 上传包（v1 全量包 + Linux 兼容补丁）
 
 ## 用途
 
-`cholecseg8k_fewshot_autodl_bundle.zip` 是 SAM 3 × CholecSeg8k Grasper
-10-shot BBox+Presence 微调（seed 300，人工修正版 13 框标注）在 AutoDL
-RTX 3090/4090（24GB）上训练所需的完整精简包。ZIP 内部为**相对路径**，
-无嵌套根目录、无 Windows 绝对路径。
+**当前状态**：v1 全量包已上传并解压；随后发现 Windows 反斜杠路径的
+Linux 兼容问题与两个缺失依赖，修复内容已制成小补丁包
+`linux_compat_patch_20261105.zip`（12 个文件，33KB）。在服务器上直接
+覆盖解压即可，无需重传 6GB：
+
+```bash
+unzip -o linux_compat_patch_20261105.zip -d /root/autodl-tmp/sam3
+pip install -e ".[train]"   # 使 pyproject 新增的 einops/pycocotools 生效
+```
+
+补丁内容清单与逐文件 SHA256 见 `PATCH_MANIFEST.csv`。原 v1 全量 ZIP
+构建脚本保留（`build_upload_bundle.py`，一条命令可随时重建全量包）。
 
 ## 包含内容（32,581 个文件，约 6.13 GiB）
 
@@ -47,6 +55,16 @@ conda create -n sam3 python=3.12 -y && conda activate sam3
 pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -e ".[train]" opencv-python-headless==4.10.0.84
 ```
+
+`pyproject.toml` 的 `train` extras 已包含 `einops` 与 `pycocotools`
+（模型导入与官方 COCO Dataset 实际必需；本版新增声明）。
+
+> 若使用 v1 ZIP 解压后已装好环境：只需把本仓库中
+> `cholecseg8k_fewshot_adaptation/scripts/`、`tests/`、
+> `data_audit/fewshot_positive_bbox_review/index.json`、
+> `data_manifest/manual_review/{manual_groups,existing_coco_sha256}.json`
+> 与根目录 `pyproject.toml` 覆盖到服务器同名路径，再执行
+> `pip install -e ".[train]"` 即可，无需重新上传 6GB 包。
 
 ## 训练前自检（CPU，不启动训练）
 

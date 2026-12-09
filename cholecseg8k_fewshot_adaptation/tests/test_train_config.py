@@ -168,7 +168,8 @@ def test_compose_only_resolves_and_validates():
         "paths.val_json=cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/val.json",
     ]
     cfg = train_launcher.compose_config(overrides)
-    assert train_launcher.validate_composed(cfg) == []
+    errors = train_launcher.validate_composed(cfg)
+    assert not errors, "validate_composed errors:\n  " + "\n  ".join(errors)
     assert cfg["scratch"]["gradient_accumulation_steps"] == 1
     assert cfg["trainer"]["gradient_accumulation_steps"] == 1
     assert cfg["trainer"]["max_epochs"] == 40
@@ -182,7 +183,8 @@ def test_compose_only_manual_variant_uses_manual_train_and_joint_val():
         "paths.val_json=cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/val.json",
     ]
     cfg = train_launcher.compose_config(overrides)
-    assert train_launcher.validate_composed(cfg) == []
+    errors = train_launcher.validate_composed(cfg)
+    assert not errors, "validate_composed errors:\n  " + "\n  ".join(errors)
     assert str(cfg["trainer"]["data"]["train"]["dataset"]["ann_file"]).endswith(
         "manual_review/train_fewshot_seed300_manual.json"
     )
@@ -201,6 +203,32 @@ def test_compose_only_rejects_missing_override_path():
     cfg = train_launcher.compose_config(overrides)
     errors = train_launcher.validate_composed(cfg)
     assert any("composed dataset_root does not exist" in e for e in errors)
+
+
+def test_compose_only_is_cwd_independent():
+    """Regression (Linux failure): validation must not depend on the CWD.
+
+    Compose + validate from an unrelated working directory; repo-relative
+    paths must still resolve against PROJECT_ROOT.
+    """
+    import os
+
+    overrides = [
+        "paths.train_json=cholecseg8k_fewshot_adaptation/data_manifest/"
+        "manual_review/train_fewshot_seed300_manual.json",
+        "paths.val_json=cholecseg8k_fewshot_adaptation/data_manifest/coco/joint/val.json",
+    ]
+    previous = os.getcwd()
+    try:
+        os.chdir(tempfile.gettempdir())
+        cfg = train_launcher.compose_config(overrides)
+        errors = train_launcher.validate_composed(cfg)
+        assert not errors, "validate_composed errors:\n  " + "\n  ".join(errors)
+        assert str(cfg["trainer"]["data"]["train"]["dataset"]["ann_file"]).endswith(
+            "manual_review/train_fewshot_seed300_manual.json"
+        )
+    finally:
+        os.chdir(previous)
 
 
 if __name__ == "__main__":

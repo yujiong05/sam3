@@ -137,6 +137,24 @@ def test_previews_generated():
     assert len(final_previews) == 10
 
 
+def test_artifacts_contain_no_windows_path_separators():
+    """Regression (Linux failure): every shipped manifest path must be POSIX.
+
+    Scans every JSON/CSV under data_manifest/ plus the review index for
+    backslash characters, which break Path resolution on Linux.
+    """
+    checked = 0
+    for path in sorted(fc.MANIFEST_DIR.rglob("*")) + [fc.DATA_AUDIT_DIR
+                                                      / "fewshot_positive_bbox_review"
+                                                      / "index.json"]:
+        if not path.is_file() or path.suffix not in {".json", ".csv"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert "\\" not in text, f"Windows separator leaked into {path}"
+        checked += 1
+    assert checked >= 12, f"scan covered too few files: {checked}"
+
+
 if __name__ == "__main__":
     for name, fn in sorted(list(globals().items())):
         if name.startswith("test_") and callable(fn):

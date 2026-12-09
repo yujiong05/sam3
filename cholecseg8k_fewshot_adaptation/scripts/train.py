@@ -261,9 +261,16 @@ def validate_composed(cfg) -> list[str]:
     """Check the RESOLVED values (post-interpolation) against the frozen plan."""
     errors: list[str] = []
     paths = cfg["paths"]
+    # Resolved config values may be repo-relative; resolve them against the
+    # PROJECT ROOT (not the current working directory!) so validation works
+    # identically on Windows, Linux, and regardless of where tests run from.
+    def resolved_path(value) -> Path:
+        path = Path(str(value))
+        return path if path.is_absolute() else fc.PROJECT_ROOT / path
+
     for name in ("dataset_root", "sam3_checkpoint", "bpe_path",
                  "train_json", "val_json"):
-        path = Path(str(paths[name]))
+        path = resolved_path(paths[name])
         check(path.exists(), f"composed {name} does not exist: {path}", errors)
 
     trainer = cfg["trainer"]
@@ -295,7 +302,7 @@ def validate_composed(cfg) -> list[str]:
     check(cfg.submitit.use_cluster is False, "composed use_cluster != False", errors)
     check(40 in list(trainer.checkpoint.save_list),
           "composed checkpoint.save_list must contain 40", errors)
-    save_dir = Path(str(trainer.checkpoint.save_dir))
+    save_dir = resolved_path(trainer.checkpoint.save_dir)
     check(save_dir.parent.exists() or save_dir.exists(),
           f"composed checkpoint save_dir parent missing: {save_dir}", errors)
     return errors
