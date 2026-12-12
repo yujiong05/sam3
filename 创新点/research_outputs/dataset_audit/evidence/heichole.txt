@@ -1,0 +1,416 @@
+<!doctype html>
+<html id="synapse.org" dir="ltr" lang="en-US">
+  <head>
+    <title>Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)</title>
+    <meta name="description" content="&#39;Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)&#39; (Synapse ID: syn18824884) is a project on Synapse.  Synapse is a platform for supporting scientific collaborations centered around shared biomedical data sets." />
+    <meta property="og:title" content="Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)" />
+    <meta property="og:description" content="&#39;Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)&#39; (Synapse ID: syn18824884) is a project on Synapse.  Synapse is a platform for supporting scientific collaborations centered aro..." />
+    <meta name="author" content="Sage Bionetworks, info@sagebase.org" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <meta
+      name="google-site-verification"
+      content="KIO5H8Bg3i0oAEAzTEMK5qIlYJLbd2zogLs_-im4rI0"
+    />
+    <meta name="msvalidate.01" content="E37AC1589F823723B64275D4BC890B1A" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      property="og:logo"
+      content="https://www.synapse.org/images/synapselogo.png"
+    />
+
+    <!-- Facebook Meta Tags -->
+    <meta property="og:url" content="https://www.synapse.org/Synapse:syn18824884/wiki" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://www.synapse.org/images/ogimage.png"
+    />
+
+    <!-- Twitter Meta Tags -->
+    <meta
+      property="twitter:image"
+      content="https://www.synapse.org/images/ogimage.png"
+    />
+    <meta name="twitter:title" content="Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)" />
+    <meta name="twitter:description" content="&#39;Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)&#39; (Synapse ID: syn18824884) is a project on Synapse.  Synapse is a platform for supporting scientific collaborations centered aro..." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Sagebio" />
+    <meta name="twitter:creator" content="@Sagebio" />
+
+    
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 10]>
+      <div class="alert alert-warning" role="alert">
+        <a
+          class="alert-link"
+          href="http://windows.microsoft.com/en-us/internet-explorer/download-ie"
+          target="_blank"
+        >
+          You are using an outdated browser. For a faster, safer browsing
+          experience, click here to upgrade today.</a
+        >
+      </div>
+    <![endif]-->
+    <!--[if lt IE 9]>
+      <script src="bootstrap-3.0/assets/js/html5shiv.js"></script>
+      <script src="bootstrap-3.0/assets/js/respond.min.js"></script>
+    <![endif]-->
+    <meta http-equiv="x-dns-prefetch-control" content="off" />
+
+    <!-- meta to instruct browser not to cache portal.html -->
+    <!-- http://stackoverflow.com/questions/1341089/using-meta-tags-to-turn-off-caching-in-all-browsers -->
+    <meta http-equiv="cache-control" content="max-age=0" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <!-- end cache control -->
+    <link rel="icon" href="/favicon.png?v=4" />
+    <link
+      href="/opensearch.xml"
+      rel="search"
+      title="Synapse"
+      type="application/opensearchdescription+xml"
+    />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Modern browsers natively support this function.
+      if (typeof Object.assign !== 'function') {
+        document.write(
+          '<div class="alert alert-danger" role="alert" style="margin:0px">Unsupported browser: A modern browser is required for security, reliability, and performance.</div>',
+        )
+      }
+    </script>
+    <script>
+      // SWC-5959: Before loading the SRC library, set value so actual column names are shown in Synapse.org
+      window.localStorage.setItem('force-display-original-column-names', 'true')
+    </script>
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/loadinglogo.css"
+      type="text/css"
+    />
+    <script src="//cdn-www.synapse.org/Portal/Portal.nocache.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      type="text/css"
+    />
+    <script src="//cdn-www.synapse.org/generated/jquery.min.js"></script>
+    <script src="//cdn-www.synapse.org/generated/jquery-ui.min.js"></script>
+
+    <link rel="stylesheet" href="//cdn-www.synapse.org/generated/vite/assets/main-Dk9bT1LR.css" />
+<link rel="stylesheet" href="//cdn-www.synapse.org/generated/vite/assets/FullWidthAlert-CccBg3YT.css" />
+<link rel="stylesheet" href="//cdn-www.synapse.org/generated/vite/assets/synapse-queries-DzW1zZwQ.css" />
+<script type="module" src="//cdn-www.synapse.org/generated/vite/assets/main-BHfsXzlA.js"></script>
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/rolldown-runtime-BCiCTKAo.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/dist-CzjzTGOP.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/jsx-runtime-C6c4OAn8.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/isFocusVisible-Dft_unfw.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/RtlProvider-93UYVZl1.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Tooltip-DVrofDhV.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/spreadSx-DGmuJm4S.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/createSimplePaletteValueFilter-D9z-crsc.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Button-D7d49TR4.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/ClickAwayListener-atjZkpzK.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Box-DQj9rqPO.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Typography-D6MRjxqq.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/FullWidthAlert-Cs_UgN8S.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/useMediaQuery-CEtauecm.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/dist-CKVDFBLN.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/toString-B2eZNNCX.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/ToastMessage-Bfxz-ZD2.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Skeleton-BRTO7gW_.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/ownerWindow-CzSZv6Yy.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/js.cookie-C3rGjeWB.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Link-BLsaZmlT.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/EntityTypeUtils-DCY4IUPA.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/StringUtils-cGh58U6F.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/SynapseContext-cEz10gjy.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/LinearProgress-C_tPMAFj.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/useCookiePreferences-DRXI9cMO.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/CheckCircleTwoTone-6rr_ZPCL.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/synapse-queries-BBv8Q1Jg.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/preload-helper-CRzLMJPS.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/prop-types-oqrMGvqW.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/isMuiElement-BlgSjvHA.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Grid-BW1axYl_.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/Container-BCa6LExz.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/dist-BfGpCBRf.js" />
+<link rel="modulepreload" href="//cdn-www.synapse.org/generated/vite/assets/react-D-HeKPbm.js" />
+
+
+    <!--
+    Load latest version of Bootstrap 3 to override the version bundled by GWTBootstrap3
+    The Bootstrap 3 custom theme CSS is loaded through swc.scss
+    -->
+    <script src="//cdn-www.synapse.org/generated/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="//cdn-www.synapse.org/js/back-forward-nav-handler.js"></script>
+    <script src="//cdn-www.synapse.org/generated/moment.min.js"></script>
+    <script src="//cdn-www.synapse.org/js/jquery.tablesorter.min.js"></script>
+    <script src="//cdn-www.synapse.org/js/jquery.tablesorter.scinot.js"></script>
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/icons/font/synapseicons.css?v=1"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/generated/font-awesome.css"
+      type="text/css"
+    />
+    <script src="//cdn-www.synapse.org/generated/highlight.min.js"></script>
+    <script src="//cdn-www.synapse.org/generated/katex/katex.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/generated/katex/katex.min.css"
+      type="text/css"
+    />
+    <script src="//cdn-www.synapse.org/js/polyfill-2.js"></script>
+    <script src="//cdn-www.synapse.org/generated/xss.min.js"></script>
+    <script src="//cdn-www.synapse.org/generated/pica.min.js"></script>
+    <script src="//cdn-www.synapse.org/generated/plotly.min.js"></script>
+    <!-- We don't load SRC's scss because we include it in our own compiled scss -->
+    <script src="//cdn-www.synapse.org/generated/croppie.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/generated/croppie.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/css/highlight-js-default.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="//cdn-www.synapse.org/generated/jquery-ui.min.css"
+      type="text/css"
+    />
+    <script src="//cdn-www.synapse.org/js/linkify.min.js"></script>
+    <script src="//cdn-www.synapse.org/js/linkify-string.min.js"></script>
+    <script src="//cdn.statuspage.io/se-v2.js"></script>
+    <!-- script src="//kh896k90gyvg.statuspage.io/embed/script.js"></script -->
+    <script src="//cdn-www.synapse.org/generated/papaparse.min.js"></script>
+  </head>
+  <body id="body">
+    
+    <div>
+      <!-- GWT history support -->
+      <iframe
+        src="javascript:''"
+        id="__gwt_historyFrame"
+        tabindex="-1"
+        style="position: absolute; width: 0; height: 0; border: 0"
+      ></iframe>
+      <div id="dropzone" class="dropzone" style="display: none">
+        <h2 class="center" style="color: white; padding-top: 180px">
+          <span class="fa fa-cloud-upload"></span>
+          Drop files to upload
+        </h2>
+      </div>
+      <noscript>
+        <style>
+          .sg-noscript {
+            font-family:
+              -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+              Arial, sans-serif;
+            max-width: 860px;
+            margin: 40px auto;
+            padding: 0 24px;
+            color: #141414;
+            line-height: 1.6;
+          }
+          .sg-noscript h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.25rem;
+          }
+          .sg-noscript h2 {
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.25rem;
+          }
+          .sg-noscript ul {
+            padding-left: 1.5rem;
+          }
+          .sg-noscript li {
+            margin-bottom: 0.4rem;
+          }
+          .sg-noscript a {
+            color: #1a6fa8;
+          }
+          .sg-noscript address {
+            font-style: normal;
+          }
+          .sg-noscript .note {
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.85rem;
+          }
+        </style>
+
+        <div class="sg-noscript">
+          <h1>
+            Synapse — A Collaborative Platform for Open Biomedical Science
+          </h1>
+          <p>
+            <strong>Synapse</strong> is a collaborative data-sharing and
+            analysis platform built and operated by
+            <strong>Sage Bionetworks</strong>, a 501(c)(3) nonprofit biomedical
+            research organization based in Seattle, Washington.
+          </p>
+
+          <h2>About Sage Bionetworks</h2>
+          <p>
+            Sage Bionetworks is a nonprofit research organization whose mission
+            is
+            <em
+              >to drive a new age of discovery through truly open science and
+              radical collaboration.</em
+            >
+          </p>
+          <p>
+            Our vision is
+            <em
+              >to create a world where silos within and across science and
+              technology no longer exist, forging a path to optimal human
+              health.</em
+            >
+          </p>
+          <p>
+            We are a trusted leader in data sharing and reuse, enabling a rapid
+            acceleration in biomedical discoveries and the transformation of
+            medicine. <em>Better Science Together</em> is the principle that
+            guides our work with researchers, clinicians, patient communities,
+            and funders worldwide.
+          </p>
+
+          <h2>What Synapse Does</h2>
+          <p>
+            Synapse is the platform Sage Bionetworks uses to make biomedical
+            research data findable, accessible, interoperable, and reusable
+            (FAIR). Researchers, clinicians, and data scientists use Synapse to:
+          </p>
+          <ul>
+            <li>
+              Share large biomedical datasets across institutions, with
+              appropriate access controls, data-use agreements, and governance.
+            </li>
+            <li>
+              Run reproducible analyses on shared data with documented
+              provenance.
+            </li>
+            <li>
+              Coordinate consortium science across disease areas including
+              Alzheimer's disease, neurofibromatosis, ALS, rare cancers, and
+              others.
+            </li>
+            <li>
+              Power public-facing knowledge portals such as the AD Knowledge
+              Portal, the NF Data Portal, and the ALS Knowledge Portal.
+            </li>
+          </ul>
+
+          <h2>Nonprofit Identity</h2>
+          <address>
+            <strong>Sage Bionetworks</strong><br />
+            A 501(c)(3) nonprofit research organization<br />
+            EIN: 26-4489946<br />
+            Seattle, Washington, USA<br />
+            <a href="https://sagebionetworks.org">sagebionetworks.org</a><br />
+            <a href="https://sagebionetworks.org/trust-center"
+              >Trust Center — Terms of Service, Privacy Policy, financial
+              statements, and governance documents</a
+            >
+          </address>
+
+          <h2>Learn More</h2>
+          <ul>
+            <li>
+              <a href="https://sagebionetworks.org/trust-center"
+                >Sage Bionetworks Trust Center — financial statements, policies,
+                and governance documents</a
+              >
+            </li>
+            <li>
+              <a href="https://sagebionetworks.org"
+                >Sage Bionetworks — Mission, vision, and current work</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://projects.propublica.org/nonprofits/organizations/264489946"
+                >IRS Form 990 filings (via ProPublica Nonprofit Explorer)</a
+              >
+            </li>
+            <li>
+              <a href="https://help.synapse.org"
+                >Synapse documentation and help</a
+              >
+            </li>
+            <li>
+              <a href="https://www.synapse.org/Home:0"
+                >Synapse Home crawl link</a
+              >
+            </li>
+          </ul>
+          <p class="note">
+            This static content is provided for search engines and users with
+            JavaScript disabled. For the full Synapse experience, please enable
+            JavaScript in your browser.
+          </p>
+        </div>
+      </noscript>
+      <!-- Google Tag Manager (noscript) -->
+      <noscript>
+        <iframe
+          src="https://www.googletagmanager.com/ns.html?id=GTM-KPW4KS62"
+          height="0"
+          width="0"
+          style="display: none; visibility: hidden"
+        ></iframe>
+      </noscript>
+      <!-- End Google Tag Manager (noscript) -->
+      <!-- This is the GWT-generated body -->
+      <div id="alertWrapper">
+        <div id="alertContainer"></div>
+      </div>
+      <div id="initialLoadingUI" style="padding-top: 180px">
+        <div
+          class="spinner"
+          style="
+            width: 80px;
+            height: 80px;
+            background-size: 80px 80px;
+            display: block;
+            margin: auto;
+          "
+        ></div>
+        <h4
+          style="
+            color: #1e7098;
+            margin-top: 10px;
+            font-family: Sans-serif;
+            text-align: center;
+          "
+        >
+          <q>Surgical Workflow and Skill Analysis Challenge (HeiChole Benchmark)</q> page is loading&hellip;
+        </h4>
+      </div>
+      <div id="headerPanel" class="zeroOpacity"></div>
+      <div id="rootPanel" class="zeroOpacity"></div>
+      <div id="toastContainer"></div>
+      <div id="footerPanel"></div>
+    </div>
+    <div class="clear"></div>
+  </body>
+</html>

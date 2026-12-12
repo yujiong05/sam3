@@ -1,0 +1,3859 @@
+{
+  "url": "https://huggingface.co/datasets/HeverLaw/SurgSLOT-demo/resolve/main/VOS-Endovis_demo.zip",
+  "full_download": false,
+  "sample_files": [
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00000.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "RGB",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\images\\seq_5\\00000.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00150.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "RGB",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\images\\seq_5\\00150.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00299.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "RGB",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\images\\seq_5\\00299.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00000.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\masks\\seq_5\\00000.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00150.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\masks\\seq_5\\00150.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00299.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\masks\\seq_5\\00299.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/00000.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\vos\\Annotations\\seq_5\\00000.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/00003.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\vos\\Annotations\\seq_5\\00003.png"
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/00081.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis17_demo\\test\\vos\\Annotations\\seq_5\\00081.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00000.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "RGB",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\images\\seq_2\\00000.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00074.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "RGB",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\images\\seq_2\\00074.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00148.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "RGB",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\images\\seq_2\\00148.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00000.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\masks\\seq_2\\00000.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00074.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\masks\\seq_2\\00074.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00148.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\masks\\seq_2\\00148.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/00000.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\vos\\Annotations\\seq_2\\00000.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/00103.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\vos\\Annotations\\seq_2\\00103.png"
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/00129.png",
+      "size": [
+        1280,
+        1024
+      ],
+      "mode": "P",
+      "local": "samples\\SurgSLOT-demo\\VOS-Endovis18_demo\\test\\vos\\Annotations\\seq_2\\00129.png"
+    }
+  ],
+  "members": [
+    {
+      "name": "VOS-Endovis17_demo/test/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00000.png",
+      "size": 1103629
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00001.png",
+      "size": 1157691
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00002.png",
+      "size": 1220290
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00003.png",
+      "size": 1230867
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00004.png",
+      "size": 1194090
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00005.png",
+      "size": 1305188
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00006.png",
+      "size": 1386255
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00007.png",
+      "size": 1367825
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00008.png",
+      "size": 1337472
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00009.png",
+      "size": 1240914
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00010.png",
+      "size": 1015710
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00011.png",
+      "size": 1304986
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00012.png",
+      "size": 1327674
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00013.png",
+      "size": 1269400
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00014.png",
+      "size": 1361162
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00015.png",
+      "size": 1251585
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00016.png",
+      "size": 1270426
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00017.png",
+      "size": 1266632
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00018.png",
+      "size": 1276693
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00019.png",
+      "size": 1274074
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00020.png",
+      "size": 1315940
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00021.png",
+      "size": 1258526
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00022.png",
+      "size": 1366258
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00023.png",
+      "size": 1299456
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00024.png",
+      "size": 1302808
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00025.png",
+      "size": 1275640
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00026.png",
+      "size": 1324622
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00027.png",
+      "size": 1207872
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00028.png",
+      "size": 1299557
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00029.png",
+      "size": 1246584
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00030.png",
+      "size": 1321593
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00031.png",
+      "size": 1230216
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00032.png",
+      "size": 1357483
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00033.png",
+      "size": 1119307
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00034.png",
+      "size": 1170727
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00035.png",
+      "size": 1185402
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00036.png",
+      "size": 1202780
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00037.png",
+      "size": 1237045
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00038.png",
+      "size": 1298520
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00039.png",
+      "size": 1209510
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00040.png",
+      "size": 1300098
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00041.png",
+      "size": 1216974
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00042.png",
+      "size": 1136325
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00043.png",
+      "size": 1221972
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00044.png",
+      "size": 1181264
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00045.png",
+      "size": 1241547
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00046.png",
+      "size": 1237116
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00047.png",
+      "size": 1225253
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00048.png",
+      "size": 1199061
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00049.png",
+      "size": 1185430
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00050.png",
+      "size": 1136255
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00051.png",
+      "size": 1220271
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00052.png",
+      "size": 1324073
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00053.png",
+      "size": 1237646
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00054.png",
+      "size": 1358680
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00055.png",
+      "size": 1277900
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00056.png",
+      "size": 1298046
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00057.png",
+      "size": 1237299
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00058.png",
+      "size": 1293081
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00059.png",
+      "size": 1242825
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00060.png",
+      "size": 1276886
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00061.png",
+      "size": 1285108
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00062.png",
+      "size": 1432910
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00063.png",
+      "size": 1211455
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00064.png",
+      "size": 1370514
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00065.png",
+      "size": 1155640
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00066.png",
+      "size": 1112989
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00067.png",
+      "size": 1087020
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00068.png",
+      "size": 1032579
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00069.png",
+      "size": 1358910
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00070.png",
+      "size": 1089970
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00071.png",
+      "size": 1165386
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00072.png",
+      "size": 1104685
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00073.png",
+      "size": 1252905
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00074.png",
+      "size": 1292513
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00075.png",
+      "size": 1214568
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00076.png",
+      "size": 1046064
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00077.png",
+      "size": 1160419
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00078.png",
+      "size": 1248306
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00079.png",
+      "size": 1222307
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00080.png",
+      "size": 1245172
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00081.png",
+      "size": 1390305
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00082.png",
+      "size": 1266027
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00083.png",
+      "size": 1091327
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00084.png",
+      "size": 1152678
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00085.png",
+      "size": 1110512
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00086.png",
+      "size": 1138672
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00087.png",
+      "size": 1117030
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00088.png",
+      "size": 1158745
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00089.png",
+      "size": 1104828
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00090.png",
+      "size": 1117868
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00091.png",
+      "size": 1145576
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00092.png",
+      "size": 1065799
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00093.png",
+      "size": 1154446
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00094.png",
+      "size": 1148198
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00095.png",
+      "size": 1247194
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00096.png",
+      "size": 1150994
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00097.png",
+      "size": 1237106
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00098.png",
+      "size": 1148976
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00099.png",
+      "size": 1307681
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00100.png",
+      "size": 1448459
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00101.png",
+      "size": 1214189
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00102.png",
+      "size": 1228785
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00103.png",
+      "size": 1269643
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00104.png",
+      "size": 1154898
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00105.png",
+      "size": 994356
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00106.png",
+      "size": 960997
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00107.png",
+      "size": 924419
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00108.png",
+      "size": 1165283
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00109.png",
+      "size": 1116504
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00110.png",
+      "size": 1168840
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00111.png",
+      "size": 1165019
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00112.png",
+      "size": 1210113
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00113.png",
+      "size": 1242466
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00114.png",
+      "size": 1122066
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00115.png",
+      "size": 1211406
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00116.png",
+      "size": 1107510
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00117.png",
+      "size": 1135014
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00118.png",
+      "size": 1143747
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00119.png",
+      "size": 1211748
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00120.png",
+      "size": 1110430
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00121.png",
+      "size": 1087892
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00122.png",
+      "size": 1130453
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00123.png",
+      "size": 1263306
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00124.png",
+      "size": 1248349
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00125.png",
+      "size": 1314867
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00126.png",
+      "size": 1277399
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00127.png",
+      "size": 1326485
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00128.png",
+      "size": 1201588
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00129.png",
+      "size": 1318225
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00130.png",
+      "size": 1129979
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00131.png",
+      "size": 1184715
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00132.png",
+      "size": 1069321
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00133.png",
+      "size": 1229462
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00134.png",
+      "size": 1217353
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00135.png",
+      "size": 1263568
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00136.png",
+      "size": 1245076
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00137.png",
+      "size": 1285571
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00138.png",
+      "size": 1176521
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00139.png",
+      "size": 1258750
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00140.png",
+      "size": 1161066
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00141.png",
+      "size": 1244080
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00142.png",
+      "size": 1218726
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00143.png",
+      "size": 1180586
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00144.png",
+      "size": 1134768
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00145.png",
+      "size": 1167239
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00146.png",
+      "size": 1220108
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00147.png",
+      "size": 1168823
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00148.png",
+      "size": 1104836
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00149.png",
+      "size": 1344215
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00150.png",
+      "size": 1227460
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00151.png",
+      "size": 1241197
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00152.png",
+      "size": 1447360
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00153.png",
+      "size": 1264699
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00154.png",
+      "size": 1236264
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00155.png",
+      "size": 1272805
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00156.png",
+      "size": 1192252
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00157.png",
+      "size": 1366895
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00158.png",
+      "size": 1187219
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00159.png",
+      "size": 1400493
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00160.png",
+      "size": 1183664
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00161.png",
+      "size": 1240558
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00162.png",
+      "size": 1171890
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00163.png",
+      "size": 1366855
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00164.png",
+      "size": 1156201
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00165.png",
+      "size": 1327258
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00166.png",
+      "size": 1189831
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00167.png",
+      "size": 1312245
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00168.png",
+      "size": 1317786
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00169.png",
+      "size": 1281842
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00170.png",
+      "size": 1288164
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00171.png",
+      "size": 1317183
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00172.png",
+      "size": 1460489
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00173.png",
+      "size": 1326074
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00174.png",
+      "size": 1327489
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00175.png",
+      "size": 1244504
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00176.png",
+      "size": 1287184
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00177.png",
+      "size": 1295074
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00178.png",
+      "size": 1384721
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00179.png",
+      "size": 1312170
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00180.png",
+      "size": 1426502
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00181.png",
+      "size": 1290966
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00182.png",
+      "size": 1297424
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00183.png",
+      "size": 1330072
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00184.png",
+      "size": 1290831
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00185.png",
+      "size": 1271420
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00186.png",
+      "size": 1398095
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00187.png",
+      "size": 1368470
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00188.png",
+      "size": 1380511
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00189.png",
+      "size": 1263752
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00190.png",
+      "size": 1252078
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00191.png",
+      "size": 1198572
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00192.png",
+      "size": 1390771
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00193.png",
+      "size": 1245660
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00194.png",
+      "size": 1178586
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00195.png",
+      "size": 1289154
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00196.png",
+      "size": 1224998
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00197.png",
+      "size": 1289010
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00198.png",
+      "size": 1240490
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00199.png",
+      "size": 1266715
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00200.png",
+      "size": 1112351
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00201.png",
+      "size": 1255615
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00202.png",
+      "size": 1277510
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00203.png",
+      "size": 1318009
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00204.png",
+      "size": 1252802
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00205.png",
+      "size": 1285768
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00206.png",
+      "size": 1175012
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00207.png",
+      "size": 1329177
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00208.png",
+      "size": 1255714
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00209.png",
+      "size": 1222782
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00210.png",
+      "size": 1228793
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00211.png",
+      "size": 1344918
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00212.png",
+      "size": 1131974
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00213.png",
+      "size": 1321575
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00214.png",
+      "size": 1188193
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00215.png",
+      "size": 1200724
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00216.png",
+      "size": 1257106
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00217.png",
+      "size": 1269653
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00218.png",
+      "size": 1182981
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00219.png",
+      "size": 1274388
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00220.png",
+      "size": 1344645
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00221.png",
+      "size": 1256005
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00222.png",
+      "size": 1270822
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00223.png",
+      "size": 1349471
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00224.png",
+      "size": 1246758
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00225.png",
+      "size": 1291316
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00226.png",
+      "size": 1231782
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00227.png",
+      "size": 1303027
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00228.png",
+      "size": 1284248
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00229.png",
+      "size": 1363969
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00230.png",
+      "size": 1384043
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00231.png",
+      "size": 1341386
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00232.png",
+      "size": 1355846
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00233.png",
+      "size": 1240496
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00234.png",
+      "size": 1281578
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00235.png",
+      "size": 1286191
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00236.png",
+      "size": 1306824
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00237.png",
+      "size": 1376003
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00238.png",
+      "size": 1321286
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00239.png",
+      "size": 1287776
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00240.png",
+      "size": 1353890
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00241.png",
+      "size": 1315157
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00242.png",
+      "size": 1214976
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00243.png",
+      "size": 1329210
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00244.png",
+      "size": 1186394
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00245.png",
+      "size": 1339592
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00246.png",
+      "size": 1226123
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00247.png",
+      "size": 1328238
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00248.png",
+      "size": 1207609
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00249.png",
+      "size": 1259201
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00250.png",
+      "size": 1179172
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00251.png",
+      "size": 1263831
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00252.png",
+      "size": 1248723
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00253.png",
+      "size": 1365154
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00254.png",
+      "size": 1384288
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00255.png",
+      "size": 1225204
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00256.png",
+      "size": 1210782
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00257.png",
+      "size": 1329979
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00258.png",
+      "size": 1364560
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00259.png",
+      "size": 1295198
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00260.png",
+      "size": 1452580
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00261.png",
+      "size": 1270890
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00262.png",
+      "size": 1393705
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00263.png",
+      "size": 1234076
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00264.png",
+      "size": 1220498
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00265.png",
+      "size": 1330176
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00266.png",
+      "size": 1378102
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00267.png",
+      "size": 1298244
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00268.png",
+      "size": 1229432
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00269.png",
+      "size": 1270099
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00270.png",
+      "size": 1173621
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00271.png",
+      "size": 1223044
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00272.png",
+      "size": 1138165
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00273.png",
+      "size": 1119483
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00274.png",
+      "size": 1020481
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00275.png",
+      "size": 1132315
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00276.png",
+      "size": 1085539
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00277.png",
+      "size": 1170568
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00278.png",
+      "size": 1197245
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00279.png",
+      "size": 1206199
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00280.png",
+      "size": 1242525
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00281.png",
+      "size": 1284672
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00282.png",
+      "size": 1193794
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00283.png",
+      "size": 1413871
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00284.png",
+      "size": 1370564
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00285.png",
+      "size": 1444418
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00286.png",
+      "size": 1205093
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00287.png",
+      "size": 1268974
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00288.png",
+      "size": 1273721
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00289.png",
+      "size": 1317370
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00290.png",
+      "size": 1232918
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00291.png",
+      "size": 1343973
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00292.png",
+      "size": 1173585
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00293.png",
+      "size": 1260105
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00294.png",
+      "size": 1219473
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00295.png",
+      "size": 1282364
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00296.png",
+      "size": 1230505
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00297.png",
+      "size": 1327909
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00298.png",
+      "size": 1159052
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/images/seq_5/00299.png",
+      "size": 1291825
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00000.png",
+      "size": 4689
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00001.png",
+      "size": 4800
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00002.png",
+      "size": 5816
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00003.png",
+      "size": 7773
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00004.png",
+      "size": 6622
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00005.png",
+      "size": 7563
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00006.png",
+      "size": 7213
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00007.png",
+      "size": 7006
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00008.png",
+      "size": 8665
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00009.png",
+      "size": 9643
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00010.png",
+      "size": 9614
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00011.png",
+      "size": 8989
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00012.png",
+      "size": 9038
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00013.png",
+      "size": 9040
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00014.png",
+      "size": 8921
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00015.png",
+      "size": 8448
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00016.png",
+      "size": 6693
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00017.png",
+      "size": 7834
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00018.png",
+      "size": 8860
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00019.png",
+      "size": 8808
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00020.png",
+      "size": 8529
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00021.png",
+      "size": 9109
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00022.png",
+      "size": 9507
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00023.png",
+      "size": 8203
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00024.png",
+      "size": 8562
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00025.png",
+      "size": 9404
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00026.png",
+      "size": 7749
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00027.png",
+      "size": 8258
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00028.png",
+      "size": 9345
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00029.png",
+      "size": 9297
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00030.png",
+      "size": 9838
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00031.png",
+      "size": 9987
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00032.png",
+      "size": 9020
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00033.png",
+      "size": 8503
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00034.png",
+      "size": 8632
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00035.png",
+      "size": 8639
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00036.png",
+      "size": 8384
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00037.png",
+      "size": 8057
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00038.png",
+      "size": 9862
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00039.png",
+      "size": 7412
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00040.png",
+      "size": 8859
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00041.png",
+      "size": 7815
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00042.png",
+      "size": 7458
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00043.png",
+      "size": 7866
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00044.png",
+      "size": 8248
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00045.png",
+      "size": 8369
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00046.png",
+      "size": 8078
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00047.png",
+      "size": 9037
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00048.png",
+      "size": 9164
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00049.png",
+      "size": 7306
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00050.png",
+      "size": 7422
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00051.png",
+      "size": 7638
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00052.png",
+      "size": 10018
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00053.png",
+      "size": 8797
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00054.png",
+      "size": 7692
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00055.png",
+      "size": 10232
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00056.png",
+      "size": 7677
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00057.png",
+      "size": 7743
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00058.png",
+      "size": 6792
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00059.png",
+      "size": 5521
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00060.png",
+      "size": 3039
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00061.png",
+      "size": 6862
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00062.png",
+      "size": 5151
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00063.png",
+      "size": 7298
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00064.png",
+      "size": 6904
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00065.png",
+      "size": 7202
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00066.png",
+      "size": 4987
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00067.png",
+      "size": 4880
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00068.png",
+      "size": 4791
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00069.png",
+      "size": 4748
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00070.png",
+      "size": 5005
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00071.png",
+      "size": 6668
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00072.png",
+      "size": 3730
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00073.png",
+      "size": 4036
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00074.png",
+      "size": 5705
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00075.png",
+      "size": 6325
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00076.png",
+      "size": 6283
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00077.png",
+      "size": 6145
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00078.png",
+      "size": 5197
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00079.png",
+      "size": 5575
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00080.png",
+      "size": 4863
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00081.png",
+      "size": 7878
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00082.png",
+      "size": 7276
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00083.png",
+      "size": 6319
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00084.png",
+      "size": 7990
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00085.png",
+      "size": 8094
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00086.png",
+      "size": 8044
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00087.png",
+      "size": 8195
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00088.png",
+      "size": 5859
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00089.png",
+      "size": 5657
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00090.png",
+      "size": 5761
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00091.png",
+      "size": 2131
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00092.png",
+      "size": 2131
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00093.png",
+      "size": 2131
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00094.png",
+      "size": 6388
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00095.png",
+      "size": 6250
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00096.png",
+      "size": 6235
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00097.png",
+      "size": 6287
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00098.png",
+      "size": 6312
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00099.png",
+      "size": 6351
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00100.png",
+      "size": 3737
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00101.png",
+      "size": 3731
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00102.png",
+      "size": 4939
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00103.png",
+      "size": 6188
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00104.png",
+      "size": 5657
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00105.png",
+      "size": 10889
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00106.png",
+      "size": 10838
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00107.png",
+      "size": 9749
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00108.png",
+      "size": 9349
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00109.png",
+      "size": 7611
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00110.png",
+      "size": 9184
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00111.png",
+      "size": 9501
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00112.png",
+      "size": 7510
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00113.png",
+      "size": 8862
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00114.png",
+      "size": 10497
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00115.png",
+      "size": 9006
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00116.png",
+      "size": 9507
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00117.png",
+      "size": 8106
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00118.png",
+      "size": 9449
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00119.png",
+      "size": 9240
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00120.png",
+      "size": 10561
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00121.png",
+      "size": 9520
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00122.png",
+      "size": 8723
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00123.png",
+      "size": 8195
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00124.png",
+      "size": 5610
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00125.png",
+      "size": 5968
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00126.png",
+      "size": 8364
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00127.png",
+      "size": 8895
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00128.png",
+      "size": 8952
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00129.png",
+      "size": 4731
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00130.png",
+      "size": 4953
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00131.png",
+      "size": 6364
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00132.png",
+      "size": 7428
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00133.png",
+      "size": 8534
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00134.png",
+      "size": 4750
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00135.png",
+      "size": 6653
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00136.png",
+      "size": 7322
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00137.png",
+      "size": 7204
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00138.png",
+      "size": 6099
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00139.png",
+      "size": 4479
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00140.png",
+      "size": 4660
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00141.png",
+      "size": 4129
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00142.png",
+      "size": 4337
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00143.png",
+      "size": 4420
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00144.png",
+      "size": 4522
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00145.png",
+      "size": 3497
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00146.png",
+      "size": 3547
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00147.png",
+      "size": 4564
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00148.png",
+      "size": 4812
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00149.png",
+      "size": 7496
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00150.png",
+      "size": 7622
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00151.png",
+      "size": 7738
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00152.png",
+      "size": 7399
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00153.png",
+      "size": 7210
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00154.png",
+      "size": 6526
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00155.png",
+      "size": 5600
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00156.png",
+      "size": 5584
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00157.png",
+      "size": 6040
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00158.png",
+      "size": 5718
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00159.png",
+      "size": 6266
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00160.png",
+      "size": 5510
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00161.png",
+      "size": 5887
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00162.png",
+      "size": 7138
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00163.png",
+      "size": 5793
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00164.png",
+      "size": 6217
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00165.png",
+      "size": 6488
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00166.png",
+      "size": 6346
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00167.png",
+      "size": 6986
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00168.png",
+      "size": 4833
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00169.png",
+      "size": 6928
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00170.png",
+      "size": 5816
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00171.png",
+      "size": 5471
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00172.png",
+      "size": 5259
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00173.png",
+      "size": 5452
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00174.png",
+      "size": 5091
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00175.png",
+      "size": 7519
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00176.png",
+      "size": 6947
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00177.png",
+      "size": 6327
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00178.png",
+      "size": 5403
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00179.png",
+      "size": 5832
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00180.png",
+      "size": 5200
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00181.png",
+      "size": 5683
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00182.png",
+      "size": 5001
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00183.png",
+      "size": 5078
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00184.png",
+      "size": 7212
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00185.png",
+      "size": 7232
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00186.png",
+      "size": 5936
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00187.png",
+      "size": 6969
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00188.png",
+      "size": 6713
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00189.png",
+      "size": 6649
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00190.png",
+      "size": 8984
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00191.png",
+      "size": 7817
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00192.png",
+      "size": 6815
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00193.png",
+      "size": 7579
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00194.png",
+      "size": 7718
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00195.png",
+      "size": 7125
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00196.png",
+      "size": 7602
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00197.png",
+      "size": 5793
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00198.png",
+      "size": 8285
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00199.png",
+      "size": 8327
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00200.png",
+      "size": 5155
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00201.png",
+      "size": 4996
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00202.png",
+      "size": 7017
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00203.png",
+      "size": 7497
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00204.png",
+      "size": 6231
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00205.png",
+      "size": 6341
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00206.png",
+      "size": 5877
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00207.png",
+      "size": 5831
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00208.png",
+      "size": 4646
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00209.png",
+      "size": 5903
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00210.png",
+      "size": 5824
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00211.png",
+      "size": 5084
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00212.png",
+      "size": 7198
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00213.png",
+      "size": 4964
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00214.png",
+      "size": 5300
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00215.png",
+      "size": 4220
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00216.png",
+      "size": 7441
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00217.png",
+      "size": 5916
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00218.png",
+      "size": 6557
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00219.png",
+      "size": 5965
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00220.png",
+      "size": 5604
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00221.png",
+      "size": 5664
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00222.png",
+      "size": 5619
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00223.png",
+      "size": 5124
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00224.png",
+      "size": 4868
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00225.png",
+      "size": 4822
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00226.png",
+      "size": 4817
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00227.png",
+      "size": 4636
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00228.png",
+      "size": 6233
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00229.png",
+      "size": 4238
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00230.png",
+      "size": 4183
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00231.png",
+      "size": 3672
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00232.png",
+      "size": 3492
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00233.png",
+      "size": 3454
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00234.png",
+      "size": 6906
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00235.png",
+      "size": 5289
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00236.png",
+      "size": 5298
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00237.png",
+      "size": 3805
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00238.png",
+      "size": 4237
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00239.png",
+      "size": 4920
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00240.png",
+      "size": 6062
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00241.png",
+      "size": 5772
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00242.png",
+      "size": 3895
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00243.png",
+      "size": 6256
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00244.png",
+      "size": 5672
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00245.png",
+      "size": 6564
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00246.png",
+      "size": 5768
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00247.png",
+      "size": 6509
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00248.png",
+      "size": 5522
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00249.png",
+      "size": 4247
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00250.png",
+      "size": 6853
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00251.png",
+      "size": 6986
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00252.png",
+      "size": 7076
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00253.png",
+      "size": 9150
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00254.png",
+      "size": 5381
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00255.png",
+      "size": 4748
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00256.png",
+      "size": 5065
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00257.png",
+      "size": 8800
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00258.png",
+      "size": 5888
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00259.png",
+      "size": 6582
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00260.png",
+      "size": 3882
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00261.png",
+      "size": 5420
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00262.png",
+      "size": 4595
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00263.png",
+      "size": 4733
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00264.png",
+      "size": 3908
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00265.png",
+      "size": 5143
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00266.png",
+      "size": 6157
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00267.png",
+      "size": 4445
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00268.png",
+      "size": 4612
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00269.png",
+      "size": 6298
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00270.png",
+      "size": 5652
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00271.png",
+      "size": 4993
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00272.png",
+      "size": 5350
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00273.png",
+      "size": 5516
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00274.png",
+      "size": 5000
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00275.png",
+      "size": 3553
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00276.png",
+      "size": 5393
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00277.png",
+      "size": 4987
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00278.png",
+      "size": 8137
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00279.png",
+      "size": 7411
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00280.png",
+      "size": 6659
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00281.png",
+      "size": 4553
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00282.png",
+      "size": 5811
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00283.png",
+      "size": 6964
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00284.png",
+      "size": 6336
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00285.png",
+      "size": 7603
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00286.png",
+      "size": 7243
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00287.png",
+      "size": 7568
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00288.png",
+      "size": 6616
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00289.png",
+      "size": 3251
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00290.png",
+      "size": 2995
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00291.png",
+      "size": 3003
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00292.png",
+      "size": 3238
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00293.png",
+      "size": 3945
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00294.png",
+      "size": 3294
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00295.png",
+      "size": 3540
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00296.png",
+      "size": 3601
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00297.png",
+      "size": 5217
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00298.png",
+      "size": 4969
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/masks/seq_5/00299.png",
+      "size": 3763
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/00000.png",
+      "size": 4689
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/00003.png",
+      "size": 3429
+    },
+    {
+      "name": "VOS-Endovis17_demo/test/vos/Annotations/seq_5/00081.png",
+      "size": 3927
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00000.png",
+      "size": 1625352
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00001.png",
+      "size": 1621531
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00002.png",
+      "size": 1731386
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00003.png",
+      "size": 1653226
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00004.png",
+      "size": 1620298
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00005.png",
+      "size": 1528611
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00006.png",
+      "size": 1624773
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00007.png",
+      "size": 1537583
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00008.png",
+      "size": 1624151
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00009.png",
+      "size": 1645395
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00010.png",
+      "size": 1741616
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00011.png",
+      "size": 1625681
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00012.png",
+      "size": 1688229
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00013.png",
+      "size": 1614033
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00014.png",
+      "size": 1625494
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00015.png",
+      "size": 1618344
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00016.png",
+      "size": 1646901
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00017.png",
+      "size": 1658899
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00018.png",
+      "size": 1646921
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00019.png",
+      "size": 1610927
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00020.png",
+      "size": 1716736
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00021.png",
+      "size": 1693885
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00022.png",
+      "size": 1607677
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00023.png",
+      "size": 1688167
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00024.png",
+      "size": 1615038
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00025.png",
+      "size": 1666924
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00026.png",
+      "size": 1631657
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00027.png",
+      "size": 1612988
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00028.png",
+      "size": 1700279
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00029.png",
+      "size": 1671551
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00030.png",
+      "size": 1485007
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00031.png",
+      "size": 1560852
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00032.png",
+      "size": 1550252
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00033.png",
+      "size": 1583998
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00034.png",
+      "size": 1585307
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00035.png",
+      "size": 1572343
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00036.png",
+      "size": 1594129
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00037.png",
+      "size": 1523344
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00038.png",
+      "size": 1617174
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00039.png",
+      "size": 1561224
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00040.png",
+      "size": 1590570
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00041.png",
+      "size": 1603247
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00042.png",
+      "size": 1591754
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00043.png",
+      "size": 1668327
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00044.png",
+      "size": 1624550
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00045.png",
+      "size": 1584680
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00046.png",
+      "size": 1645671
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00047.png",
+      "size": 1506241
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00048.png",
+      "size": 1555246
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00049.png",
+      "size": 1558664
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00050.png",
+      "size": 1538193
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00051.png",
+      "size": 1562533
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00052.png",
+      "size": 1561365
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00053.png",
+      "size": 1673492
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00054.png",
+      "size": 1604762
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00055.png",
+      "size": 1579933
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00056.png",
+      "size": 1531915
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00057.png",
+      "size": 1567255
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00058.png",
+      "size": 1564504
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00059.png",
+      "size": 1574097
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00060.png",
+      "size": 1556546
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00061.png",
+      "size": 1521504
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00062.png",
+      "size": 1537000
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00063.png",
+      "size": 1536043
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00064.png",
+      "size": 1619671
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00065.png",
+      "size": 1640265
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00066.png",
+      "size": 1638972
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00067.png",
+      "size": 1647095
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00068.png",
+      "size": 1596796
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00069.png",
+      "size": 1596722
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00070.png",
+      "size": 1446867
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00071.png",
+      "size": 1463995
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00072.png",
+      "size": 1574373
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00073.png",
+      "size": 1585528
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00074.png",
+      "size": 1602804
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00075.png",
+      "size": 1574098
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00076.png",
+      "size": 1629188
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00077.png",
+      "size": 1553734
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00078.png",
+      "size": 1623550
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00079.png",
+      "size": 1558257
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00080.png",
+      "size": 1580958
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00081.png",
+      "size": 1527622
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00082.png",
+      "size": 1576986
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00083.png",
+      "size": 1610663
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00084.png",
+      "size": 1589113
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00085.png",
+      "size": 1662263
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00086.png",
+      "size": 1644256
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00087.png",
+      "size": 1709375
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00088.png",
+      "size": 1640779
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00089.png",
+      "size": 1673711
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00090.png",
+      "size": 1620378
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00091.png",
+      "size": 1616759
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00092.png",
+      "size": 1547932
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00093.png",
+      "size": 1607909
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00094.png",
+      "size": 1583774
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00095.png",
+      "size": 1624630
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00096.png",
+      "size": 1604137
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00097.png",
+      "size": 1592812
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00098.png",
+      "size": 1518548
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00099.png",
+      "size": 1511222
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00100.png",
+      "size": 1478827
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00101.png",
+      "size": 1513317
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00102.png",
+      "size": 1484844
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00103.png",
+      "size": 1378878
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00104.png",
+      "size": 1365265
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00105.png",
+      "size": 1350544
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00106.png",
+      "size": 1277397
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00107.png",
+      "size": 1412933
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00108.png",
+      "size": 1313865
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00109.png",
+      "size": 1587722
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00110.png",
+      "size": 1347201
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00111.png",
+      "size": 1366444
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00112.png",
+      "size": 1357800
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00113.png",
+      "size": 1362986
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00114.png",
+      "size": 1317245
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00115.png",
+      "size": 1361922
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00116.png",
+      "size": 1308417
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00117.png",
+      "size": 1339388
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00118.png",
+      "size": 1296347
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00119.png",
+      "size": 1445011
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00120.png",
+      "size": 1411680
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00121.png",
+      "size": 1395985
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00122.png",
+      "size": 1470654
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00123.png",
+      "size": 1451732
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00124.png",
+      "size": 1390678
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00125.png",
+      "size": 1336813
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00126.png",
+      "size": 1344287
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00127.png",
+      "size": 1365184
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00128.png",
+      "size": 1313397
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00129.png",
+      "size": 1379443
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00130.png",
+      "size": 1298739
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00131.png",
+      "size": 1383710
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00132.png",
+      "size": 1306866
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00133.png",
+      "size": 1352199
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00134.png",
+      "size": 1347679
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00135.png",
+      "size": 1338426
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00136.png",
+      "size": 1358709
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00137.png",
+      "size": 1368905
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00138.png",
+      "size": 1339237
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00139.png",
+      "size": 1389449
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00140.png",
+      "size": 1306321
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00141.png",
+      "size": 1497351
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00142.png",
+      "size": 1431827
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00143.png",
+      "size": 1433782
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00144.png",
+      "size": 1407417
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00145.png",
+      "size": 1658033
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00146.png",
+      "size": 1373747
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00147.png",
+      "size": 1747857
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/images/seq_2/00148.png",
+      "size": 1360759
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00000.png",
+      "size": 18760
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00001.png",
+      "size": 18820
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00002.png",
+      "size": 19487
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00003.png",
+      "size": 14755
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00004.png",
+      "size": 17229
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00005.png",
+      "size": 15741
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00006.png",
+      "size": 17942
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00007.png",
+      "size": 18597
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00008.png",
+      "size": 17951
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00009.png",
+      "size": 16830
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00010.png",
+      "size": 19457
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00011.png",
+      "size": 19939
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00012.png",
+      "size": 19699
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00013.png",
+      "size": 20344
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00014.png",
+      "size": 17922
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00015.png",
+      "size": 17407
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00016.png",
+      "size": 17827
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00017.png",
+      "size": 17916
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00018.png",
+      "size": 18551
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00019.png",
+      "size": 17260
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00020.png",
+      "size": 18449
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00021.png",
+      "size": 17492
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00022.png",
+      "size": 18261
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00023.png",
+      "size": 17558
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00024.png",
+      "size": 16223
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00025.png",
+      "size": 17668
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00026.png",
+      "size": 16560
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00027.png",
+      "size": 18505
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00028.png",
+      "size": 18324
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00029.png",
+      "size": 19118
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00030.png",
+      "size": 17292
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00031.png",
+      "size": 19422
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00032.png",
+      "size": 16125
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00033.png",
+      "size": 13891
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00034.png",
+      "size": 14161
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00035.png",
+      "size": 17174
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00036.png",
+      "size": 16475
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00037.png",
+      "size": 18320
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00038.png",
+      "size": 17583
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00039.png",
+      "size": 14725
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00040.png",
+      "size": 14929
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00041.png",
+      "size": 13761
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00042.png",
+      "size": 14074
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00043.png",
+      "size": 16666
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00044.png",
+      "size": 15167
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00045.png",
+      "size": 13742
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00046.png",
+      "size": 13945
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00047.png",
+      "size": 14785
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00048.png",
+      "size": 16906
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00049.png",
+      "size": 14682
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00050.png",
+      "size": 13975
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00051.png",
+      "size": 14713
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00052.png",
+      "size": 13639
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00053.png",
+      "size": 16229
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00054.png",
+      "size": 15745
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00055.png",
+      "size": 13913
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00056.png",
+      "size": 14965
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00057.png",
+      "size": 13225
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00058.png",
+      "size": 14229
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00059.png",
+      "size": 14239
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00060.png",
+      "size": 14288
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00061.png",
+      "size": 11554
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00062.png",
+      "size": 13965
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00063.png",
+      "size": 13065
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00064.png",
+      "size": 16654
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00065.png",
+      "size": 16205
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00066.png",
+      "size": 16361
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00067.png",
+      "size": 16945
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00068.png",
+      "size": 16585
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00069.png",
+      "size": 12583
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00070.png",
+      "size": 14541
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00071.png",
+      "size": 13493
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00072.png",
+      "size": 13991
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00073.png",
+      "size": 15493
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00074.png",
+      "size": 16249
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00075.png",
+      "size": 15709
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00076.png",
+      "size": 19138
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00077.png",
+      "size": 18756
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00078.png",
+      "size": 18239
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00079.png",
+      "size": 21619
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00080.png",
+      "size": 20642
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00081.png",
+      "size": 20965
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00082.png",
+      "size": 20061
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00083.png",
+      "size": 20867
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00084.png",
+      "size": 20967
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00085.png",
+      "size": 18662
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00086.png",
+      "size": 19594
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00087.png",
+      "size": 18559
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00088.png",
+      "size": 17813
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00089.png",
+      "size": 17933
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00090.png",
+      "size": 18212
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00091.png",
+      "size": 16251
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00092.png",
+      "size": 17873
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00093.png",
+      "size": 16382
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00094.png",
+      "size": 17126
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00095.png",
+      "size": 17151
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00096.png",
+      "size": 13539
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00097.png",
+      "size": 13392
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00098.png",
+      "size": 12828
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00099.png",
+      "size": 12647
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00100.png",
+      "size": 12586
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00101.png",
+      "size": 12503
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00102.png",
+      "size": 12296
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00103.png",
+      "size": 14825
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00104.png",
+      "size": 14541
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00105.png",
+      "size": 11859
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00106.png",
+      "size": 11505
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00107.png",
+      "size": 10625
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00108.png",
+      "size": 7924
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00109.png",
+      "size": 8732
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00110.png",
+      "size": 10224
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00111.png",
+      "size": 10132
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00112.png",
+      "size": 9322
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00113.png",
+      "size": 9553
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00114.png",
+      "size": 9752
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00115.png",
+      "size": 9684
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00116.png",
+      "size": 9714
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00117.png",
+      "size": 9610
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00118.png",
+      "size": 9572
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00119.png",
+      "size": 8384
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00120.png",
+      "size": 8691
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00121.png",
+      "size": 10624
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00122.png",
+      "size": 10645
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00123.png",
+      "size": 9766
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00124.png",
+      "size": 9112
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00125.png",
+      "size": 9155
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00126.png",
+      "size": 8985
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00127.png",
+      "size": 8966
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00128.png",
+      "size": 9287
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00129.png",
+      "size": 9472
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00130.png",
+      "size": 10058
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00131.png",
+      "size": 10017
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00132.png",
+      "size": 10016
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00133.png",
+      "size": 9887
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00134.png",
+      "size": 9938
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00135.png",
+      "size": 9617
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00136.png",
+      "size": 9708
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00137.png",
+      "size": 9559
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00138.png",
+      "size": 9582
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00139.png",
+      "size": 9529
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00140.png",
+      "size": 9492
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00141.png",
+      "size": 7971
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00142.png",
+      "size": 8219
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00143.png",
+      "size": 9763
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00144.png",
+      "size": 9849
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00145.png",
+      "size": 9644
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00146.png",
+      "size": 9643
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00147.png",
+      "size": 8648
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/masks/seq_2/00148.png",
+      "size": 11192
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/",
+      "size": 0
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/00000.png",
+      "size": 15210
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/00103.png",
+      "size": 5655
+    },
+    {
+      "name": "VOS-Endovis18_demo/test/vos/Annotations/seq_2/00129.png",
+      "size": 3228
+    }
+  ],
+  "image_groups": {
+    "VOS-Endovis17_demo\\test\\images\\seq_5": 300,
+    "VOS-Endovis17_demo\\test\\masks\\seq_5": 300,
+    "VOS-Endovis17_demo\\test\\vos\\Annotations\\seq_5": 3,
+    "VOS-Endovis18_demo\\test\\images\\seq_2": 149,
+    "VOS-Endovis18_demo\\test\\masks\\seq_2": 149,
+    "VOS-Endovis18_demo\\test\\vos\\Annotations\\seq_2": 3
+  },
+  "transferred_bytes": 8112932
+}

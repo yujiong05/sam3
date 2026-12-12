@@ -1,0 +1,29 @@
+[
+  {
+    "name": "endoscapes_zip",
+    "url": "https://s3.unistra.fr/camma_public/datasets/endoscapes/endoscapes.zip",
+    "status": 206,
+    "content_range": "bytes 0-63/6285499749",
+    "content_type": "application/zip",
+    "content_length": "64",
+    "first64_hex": "504b03040a00000000004d628e5700000000000000000000000011001c00656e646f7363617065732f747261696e2f555409000381e47a6586e47a6575780b00"
+  },
+  {
+    "name": "cholect50_challenge_val",
+    "url": "https://s3.unistra.fr/camma_public/datasets/cholect50/CholecT50-Challenge-Validation.zip",
+    "status": 206,
+    "content_range": "bytes 0-63/322635563",
+    "content_type": "application/zip",
+    "content_length": "64",
+    "first64_hex": "504b0304140300000000ef6d54560000000000000000000000001800000063686f6c65637435302d6368616c6c656e67652d76616c2f504b0304140300000800"
+  },
+  {
+    "name": "cholecseg8k_zip",
+    "url": "https://www.kaggle.com/api/v1/datasets/download/newslab/cholecseg8k",
+    "status": 206,
+    "content_range": "bytes 0-63/3106240233",
+    "content_type": "application/zip",
+    "content_length": "64",
+    "first64_hex": "504b03042d0000000800597c2253f1690a9cffffffffffffffff28001400766964656f30312f766964656f30315f30303038302f6672616d655f3130305f656e"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "parent_report_sha256": {
+    "01_Literature_Review.md": "f1d3f753bcea1a91848f8a202e01d24a6efc92d358d61ebaa997ab66b32eb7d7",
+    "02_Research_Gaps.md": "3e9881b621717b2f083130f4fd9286886b2118d9a73d4159122c6cee4afface6",
+    "03_Candidate_Proposals.md": "d073490c521a0498f387e3ac78be96207fb710d49b7dc3feb14be217d3f537d4",
+    "04_Datasets_and_Baselines.md": "2483e058e60e85868a8c507cc7d31e683d58f0bb9801dae93ae18cb9569f8606",
+    "05_Novelty_and_Feasibility_Audit.md": "6f7d86019aa80d15f7248c04dd354070453de2ff9f5747195cc3c73e35ee01eb",
+    "06_Final_Recommendations.md": "68c61bbdbccb137ae0b611a2f2c2cfd00cc7a53feff8e0989f7c727fdbf678f9",
+    "07_References.md": "904653bb366f2edac8b6c41433186c1d8db63118417d581e73754f83a9a9a189"
+  },
+  "checks": {
+    "reports": 6,
+    "ref_masks_decoded": 5235,
+    "sar_video_frames_decoded": 6047,
+    "sar_masks_read": 101,
+    "demo_pairs_pixel_exact": 6
+  },
+  "script_names": [
+    "check_cross_package_pairs.py",
+    "collect_access.py",
+    "download_public.py",
+    "inspect_annotations.py",
+    "inspect_sar_sample.py",
+    "probe_archives.py",
+    "probe_cholec80.py",
+    "probe_public_links.py",
+    "sample_cholecseg8k.py",
+    "sample_demo.py",
+    "supplemental_access.py"
+  ]
+}

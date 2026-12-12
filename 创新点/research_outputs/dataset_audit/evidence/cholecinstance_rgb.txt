@@ -1,0 +1,1 @@
+{"name":"CholecInstanceSeg_Reference_Image_Set","id":"syn64826192","etag":"0b64361e-b426-48a0-9fc1-05bb3f56a0cb","createdOn":"2025-02-18T18:06:40.257Z","modifiedOn":"2025-04-04T14:32:27.495Z","createdBy":"3466116","modifiedBy":"3466116","parentId":"syn4489","concreteType":"org.sagebionetworks.repo.model.Project"}

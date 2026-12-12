@@ -1,0 +1,1317 @@
+{
+  "url": "https://s3.unistra.fr/camma_public/datasets/cholec80/cholec80.zip",
+  "published_bytes": 74916858781,
+  "sample_files": [
+    {
+      "name": "README.txt",
+      "bytes": 4637
+    },
+    {
+      "name": "tool_annotations/video01-tool.txt",
+      "bytes": 34281
+    },
+    {
+      "name": "tool_annotations/video02-tool.txt",
+      "bytes": 56401
+    }
+  ],
+  "members": [
+    {
+      "name": "README.txt",
+      "size": 4637
+    },
+    {
+      "name": "videos/video36.mp4",
+      "size": 914430693
+    },
+    {
+      "name": "videos/video37.mp4",
+      "size": 307868101
+    },
+    {
+      "name": "videos/video52.mp4",
+      "size": 662926327
+    },
+    {
+      "name": "videos/video38.mp4",
+      "size": 1290689663
+    },
+    {
+      "name": "videos/video53.mp4",
+      "size": 1003852284
+    },
+    {
+      "name": "videos/video54.mp4",
+      "size": 1306009749
+    },
+    {
+      "name": "videos/video39.mp4",
+      "size": 507549324
+    },
+    {
+      "name": "videos/video55.mp4",
+      "size": 293506837
+    },
+    {
+      "name": "videos/video56.mp4",
+      "size": 495625320
+    },
+    {
+      "name": "videos/video57.mp4",
+      "size": 1117450162
+    },
+    {
+      "name": "videos/video40.mp4",
+      "size": 622555875
+    },
+    {
+      "name": "videos/video58.mp4",
+      "size": 2657951746
+    },
+    {
+      "name": "videos/video59.mp4",
+      "size": 365589909
+    },
+    {
+      "name": "videos/video60.mp4",
+      "size": 1012010311
+    },
+    {
+      "name": "videos/video61.mp4",
+      "size": 1525145089
+    },
+    {
+      "name": "videos/video62.mp4",
+      "size": 1051820785
+    },
+    {
+      "name": "videos/video63.mp4",
+      "size": 1328370905
+    },
+    {
+      "name": "videos/video64.mp4",
+      "size": 863191679
+    },
+    {
+      "name": "videos/video65.mp4",
+      "size": 671158650
+    },
+    {
+      "name": "videos/video66.mp4",
+      "size": 595502941
+    },
+    {
+      "name": "videos/video67.mp4",
+      "size": 874418170
+    },
+    {
+      "name": "videos/video68.mp4",
+      "size": 568520540
+    },
+    {
+      "name": "videos/video69.mp4",
+      "size": 1276028548
+    },
+    {
+      "name": "videos/video70.mp4",
+      "size": 293072594
+    },
+    {
+      "name": "videos/video71.mp4",
+      "size": 785123733
+    },
+    {
+      "name": "videos/video72.mp4",
+      "size": 1043587361
+    },
+    {
+      "name": "videos/video73.mp4",
+      "size": 437398743
+    },
+    {
+      "name": "videos/video74.mp4",
+      "size": 661617639
+    },
+    {
+      "name": "videos/video75.mp4",
+      "size": 526289054
+    },
+    {
+      "name": "videos/video12-timestamp.txt",
+      "size": 885694
+    },
+    {
+      "name": "videos/video12.mp4",
+      "size": 453467964
+    },
+    {
+      "name": "videos/video79.mp4",
+      "size": 5625888179
+    },
+    {
+      "name": "videos/video76.mp4",
+      "size": 735782388
+    },
+    {
+      "name": "videos/video77.mp4",
+      "size": 996671332
+    },
+    {
+      "name": "videos/video78.mp4",
+      "size": 989597280
+    },
+    {
+      "name": "videos/video80.mp4",
+      "size": 2418467023
+    },
+    {
+      "name": "videos/video01.mp4",
+      "size": 692670114
+    },
+    {
+      "name": "videos/video76-timestamp.txt",
+      "size": 2215021
+    },
+    {
+      "name": "videos/video75-timestamp.txt",
+      "size": 1611346
+    },
+    {
+      "name": "videos/video74-timestamp.txt",
+      "size": 1361496
+    },
+    {
+      "name": "videos/video73-timestamp.txt",
+      "size": 1137171
+    },
+    {
+      "name": "videos/video72-timestamp.txt",
+      "size": 2631496
+    },
+    {
+      "name": "videos/video71-timestamp.txt",
+      "size": 2172821
+    },
+    {
+      "name": "videos/video70-timestamp.txt",
+      "size": 1009971
+    },
+    {
+      "name": "videos/video69-timestamp.txt",
+      "size": 3874221
+    },
+    {
+      "name": "videos/video68-timestamp.txt",
+      "size": 1656321
+    },
+    {
+      "name": "videos/video67-timestamp.txt",
+      "size": 1973921
+    },
+    {
+      "name": "videos/video66-timestamp.txt",
+      "size": 1546371
+    },
+    {
+      "name": "videos/video65-timestamp.txt",
+      "size": 1556446
+    },
+    {
+      "name": "videos/video64-timestamp.txt",
+      "size": 2048946
+    },
+    {
+      "name": "videos/video63-timestamp.txt",
+      "size": 2899296
+    },
+    {
+      "name": "videos/video62-timestamp.txt",
+      "size": 1759046
+    },
+    {
+      "name": "videos/video61-timestamp.txt",
+      "size": 3649783
+    },
+    {
+      "name": "videos/video60-timestamp.txt",
+      "size": 2140396
+    },
+    {
+      "name": "videos/video59-timestamp.txt",
+      "size": 886646
+    },
+    {
+      "name": "videos/video58-timestamp.txt",
+      "size": 5127321
+    },
+    {
+      "name": "videos/video40-timestamp.txt",
+      "size": 1843871
+    },
+    {
+      "name": "videos/video57-timestamp.txt",
+      "size": 2211271
+    },
+    {
+      "name": "videos/video56-timestamp.txt",
+      "size": 1561896
+    },
+    {
+      "name": "videos/video55-timestamp.txt",
+      "size": 883796
+    },
+    {
+      "name": "videos/video39-timestamp.txt",
+      "size": 1399896
+    },
+    {
+      "name": "videos/video54-timestamp.txt",
+      "size": 2607221
+    },
+    {
+      "name": "videos/video53-timestamp.txt",
+      "size": 2784596
+    },
+    {
+      "name": "videos/video38-timestamp.txt",
+      "size": 2663396
+    },
+    {
+      "name": "videos/video52-timestamp.txt",
+      "size": 1589121
+    },
+    {
+      "name": "videos/video37-timestamp.txt",
+      "size": 1048645
+    },
+    {
+      "name": "videos/video36-timestamp.txt",
+      "size": 1989271
+    },
+    {
+      "name": "videos/video35-timestamp.txt",
+      "size": 1784996
+    },
+    {
+      "name": "videos/video51-timestamp.txt",
+      "size": 2392921
+    },
+    {
+      "name": "videos/video50-timestamp.txt",
+      "size": 934971
+    },
+    {
+      "name": "videos/video34-timestamp.txt",
+      "size": 1114296
+    },
+    {
+      "name": "videos/video33-timestamp.txt",
+      "size": 1102521
+    },
+    {
+      "name": "videos/video49-timestamp.txt",
+      "size": 1385871
+    },
+    {
+      "name": "videos/video48-timestamp.txt",
+      "size": 1549021
+    },
+    {
+      "name": "videos/video32-timestamp.txt",
+      "size": 1822169
+    },
+    {
+      "name": "videos/video31-timestamp.txt",
+      "size": 3388421
+    },
+    {
+      "name": "videos/video30-timestamp.txt",
+      "size": 2398446
+    },
+    {
+      "name": "videos/video29-timestamp.txt",
+      "size": 1969596
+    },
+    {
+      "name": "videos/video28-timestamp.txt",
+      "size": 1019846
+    },
+    {
+      "name": "videos/video27-timestamp.txt",
+      "size": 1734996
+    },
+    {
+      "name": "videos/video26-timestamp.txt",
+      "size": 1476521
+    },
+    {
+      "name": "videos/video47-timestamp.txt",
+      "size": 1862996
+    },
+    {
+      "name": "videos/video25-timestamp.txt",
+      "size": 1802321
+    },
+    {
+      "name": "videos/video24-timestamp.txt",
+      "size": 1556821
+    },
+    {
+      "name": "videos/video23-timestamp.txt",
+      "size": 1386796
+    },
+    {
+      "name": "videos/video22-timestamp.txt",
+      "size": 1281371
+    },
+    {
+      "name": "videos/video21-timestamp.txt",
+      "size": 1000021
+    },
+    {
+      "name": "videos/video46-timestamp.txt",
+      "size": 1375671
+    },
+    {
+      "name": "videos/video45-timestamp.txt",
+      "size": 2859671
+    },
+    {
+      "name": "videos/video44-timestamp.txt",
+      "size": 2641696
+    },
+    {
+      "name": "videos/video20-timestamp.txt",
+      "size": 1198721
+    },
+    {
+      "name": "videos/video19-timestamp.txt",
+      "size": 2106971
+    },
+    {
+      "name": "videos/video18-timestamp.txt",
+      "size": 1633621
+    },
+    {
+      "name": "videos/video43-timestamp.txt",
+      "size": 1986871
+    },
+    {
+      "name": "videos/video17-timestamp.txt",
+      "size": 1072446
+    },
+    {
+      "name": "videos/video16-timestamp.txt",
+      "size": 2513596
+    },
+    {
+      "name": "videos/video15-timestamp.txt",
+      "size": 1677470
+    },
+    {
+      "name": "videos/video14-timestamp.txt",
+      "size": 1454819
+    },
+    {
+      "name": "videos/video42-timestamp.txt",
+      "size": 3123971
+    },
+    {
+      "name": "videos/video13-timestamp.txt",
+      "size": 836796
+    },
+    {
+      "name": "videos/video41-timestamp.txt",
+      "size": 2583021
+    },
+    {
+      "name": "videos/video11-timestamp.txt",
+      "size": 2765921
+    },
+    {
+      "name": "videos/video10-timestamp.txt",
+      "size": 1505196
+    },
+    {
+      "name": "videos/video09-timestamp.txt",
+      "size": 2281846
+    },
+    {
+      "name": "videos/video08-timestamp.txt",
+      "size": 1280046
+    },
+    {
+      "name": "videos/video07-timestamp.txt",
+      "size": 3822046
+    },
+    {
+      "name": "videos/video06-timestamp.txt",
+      "size": 1835121
+    },
+    {
+      "name": "videos/video05-timestamp.txt",
+      "size": 1972121
+    },
+    {
+      "name": "videos/video04-timestamp.txt",
+      "size": 1235746
+    },
+    {
+      "name": "videos/video03-timestamp.txt",
+      "size": 5115971
+    },
+    {
+      "name": "videos/video02-timestamp.txt",
+      "size": 2271771
+    },
+    {
+      "name": "videos/video01-timestamp.txt",
+      "size": 1462246
+    },
+    {
+      "name": "videos/video80-timestamp.txt",
+      "size": 1483096
+    },
+    {
+      "name": "videos/video79-timestamp.txt",
+      "size": 2928646
+    },
+    {
+      "name": "videos/video78-timestamp.txt",
+      "size": 616771
+    },
+    {
+      "name": "videos/video77-timestamp.txt",
+      "size": 2072771
+    },
+    {
+      "name": "videos/video02.mp4",
+      "size": 1140346583
+    },
+    {
+      "name": "videos/video03.mp4",
+      "size": 4089518148
+    },
+    {
+      "name": "videos/video04.mp4",
+      "size": 552762465
+    },
+    {
+      "name": "videos/video05.mp4",
+      "size": 855618558
+    },
+    {
+      "name": "videos/video06.mp4",
+      "size": 867758568
+    },
+    {
+      "name": "videos/video07.mp4",
+      "size": 2144408642
+    },
+    {
+      "name": "videos/video08.mp4",
+      "size": 428105695
+    },
+    {
+      "name": "videos/video09.mp4",
+      "size": 1078321451
+    },
+    {
+      "name": "videos/video10.mp4",
+      "size": 597483244
+    },
+    {
+      "name": "videos/video11.mp4",
+      "size": 1282046333
+    },
+    {
+      "name": "videos/video41.mp4",
+      "size": 816658771
+    },
+    {
+      "name": "videos/video13.mp4",
+      "size": 249698363
+    },
+    {
+      "name": "videos/video42.mp4",
+      "size": 1046123361
+    },
+    {
+      "name": "videos/video14.mp4",
+      "size": 696480568
+    },
+    {
+      "name": "videos/video15.mp4",
+      "size": 894419926
+    },
+    {
+      "name": "videos/video16.mp4",
+      "size": 1027789647
+    },
+    {
+      "name": "videos/video17.mp4",
+      "size": 579265250
+    },
+    {
+      "name": "videos/video43.mp4",
+      "size": 961749671
+    },
+    {
+      "name": "videos/video18.mp4",
+      "size": 692878694
+    },
+    {
+      "name": "videos/video19.mp4",
+      "size": 892859860
+    },
+    {
+      "name": "videos/video20.mp4",
+      "size": 567812350
+    },
+    {
+      "name": "videos/video44.mp4",
+      "size": 1280230879
+    },
+    {
+      "name": "videos/video45.mp4",
+      "size": 802728824
+    },
+    {
+      "name": "videos/video46.mp4",
+      "size": 500915692
+    },
+    {
+      "name": "videos/video21.mp4",
+      "size": 472019951
+    },
+    {
+      "name": "videos/video22.mp4",
+      "size": 607512315
+    },
+    {
+      "name": "videos/video23.mp4",
+      "size": 445340429
+    },
+    {
+      "name": "videos/video24.mp4",
+      "size": 619382061
+    },
+    {
+      "name": "videos/video25.mp4",
+      "size": 694357609
+    },
+    {
+      "name": "videos/video47.mp4",
+      "size": 596664474
+    },
+    {
+      "name": "videos/video26.mp4",
+      "size": 808142182
+    },
+    {
+      "name": "videos/video27.mp4",
+      "size": 652027421
+    },
+    {
+      "name": "videos/video28.mp4",
+      "size": 427563480
+    },
+    {
+      "name": "videos/video29.mp4",
+      "size": 896502757
+    },
+    {
+      "name": "videos/video30.mp4",
+      "size": 1010848235
+    },
+    {
+      "name": "videos/video31.mp4",
+      "size": 1601274683
+    },
+    {
+      "name": "videos/video32.mp4",
+      "size": 817421476
+    },
+    {
+      "name": "videos/video48.mp4",
+      "size": 605133488
+    },
+    {
+      "name": "videos/video49.mp4",
+      "size": 579099152
+    },
+    {
+      "name": "videos/video33.mp4",
+      "size": 434356666
+    },
+    {
+      "name": "videos/video34.mp4",
+      "size": 639067820
+    },
+    {
+      "name": "videos/video50.mp4",
+      "size": 333925950
+    },
+    {
+      "name": "videos/video51.mp4",
+      "size": 789947414
+    },
+    {
+      "name": "videos/video35.mp4",
+      "size": 874359051
+    },
+    {
+      "name": "tool_annotations/video01-tool.txt",
+      "size": 34281
+    },
+    {
+      "name": "tool_annotations/video02-tool.txt",
+      "size": 56401
+    },
+    {
+      "name": "tool_annotations/video03-tool.txt",
+      "size": 118009
+    },
+    {
+      "name": "tool_annotations/video04-tool.txt",
+      "size": 30061
+    },
+    {
+      "name": "tool_annotations/video05-tool.txt",
+      "size": 46501
+    },
+    {
+      "name": "tool_annotations/video06-tool.txt",
+      "size": 42681
+    },
+    {
+      "name": "tool_annotations/video07-tool.txt",
+      "size": 91318
+    },
+    {
+      "name": "tool_annotations/video08-tool.txt",
+      "size": 30001
+    },
+    {
+      "name": "tool_annotations/video09-tool.txt",
+      "size": 53661
+    },
+    {
+      "name": "tool_annotations/video10-tool.txt",
+      "size": 34601
+    },
+    {
+      "name": "tool_annotations/video11-tool.txt",
+      "size": 64021
+    },
+    {
+      "name": "tool_annotations/video41-tool.txt",
+      "size": 61681
+    },
+    {
+      "name": "tool_annotations/video12-tool.txt",
+      "size": 21421
+    },
+    {
+      "name": "tool_annotations/video13-tool.txt",
+      "size": 19241
+    },
+    {
+      "name": "tool_annotations/video42-tool.txt",
+      "size": 73861
+    },
+    {
+      "name": "tool_annotations/video14-tool.txt",
+      "size": 33781
+    },
+    {
+      "name": "tool_annotations/video15-tool.txt",
+      "size": 40781
+    },
+    {
+      "name": "tool_annotations/video16-tool.txt",
+      "size": 58761
+    },
+    {
+      "name": "tool_annotations/video17-tool.txt",
+      "size": 25701
+    },
+    {
+      "name": "tool_annotations/video43-tool.txt",
+      "size": 46861
+    },
+    {
+      "name": "tool_annotations/video18-tool.txt",
+      "size": 38461
+    },
+    {
+      "name": "tool_annotations/video19-tool.txt",
+      "size": 48101
+    },
+    {
+      "name": "tool_annotations/video20-tool.txt",
+      "size": 28601
+    },
+    {
+      "name": "tool_annotations/video44-tool.txt",
+      "size": 62161
+    },
+    {
+      "name": "tool_annotations/video45-tool.txt",
+      "size": 67361
+    },
+    {
+      "name": "tool_annotations/video46-tool.txt",
+      "size": 32681
+    },
+    {
+      "name": "tool_annotations/video21-tool.txt",
+      "size": 24781
+    },
+    {
+      "name": "tool_annotations/video22-tool.txt",
+      "size": 30261
+    },
+    {
+      "name": "tool_annotations/video23-tool.txt",
+      "size": 32321
+    },
+    {
+      "name": "tool_annotations/video24-tool.txt",
+      "size": 39121
+    },
+    {
+      "name": "tool_annotations/video25-tool.txt",
+      "size": 42201
+    },
+    {
+      "name": "tool_annotations/video47-tool.txt",
+      "size": 44801
+    },
+    {
+      "name": "tool_annotations/video26-tool.txt",
+      "size": 35081
+    },
+    {
+      "name": "tool_annotations/video27-tool.txt",
+      "size": 41301
+    },
+    {
+      "name": "tool_annotations/video28-tool.txt",
+      "size": 23601
+    },
+    {
+      "name": "tool_annotations/video29-tool.txt",
+      "size": 46621
+    },
+    {
+      "name": "tool_annotations/video30-tool.txt",
+      "size": 58121
+    },
+    {
+      "name": "tool_annotations/video31-tool.txt",
+      "size": 78521
+    },
+    {
+      "name": "tool_annotations/video32-tool.txt",
+      "size": 41941
+    },
+    {
+      "name": "tool_annotations/video48-tool.txt",
+      "size": 36301
+    },
+    {
+      "name": "tool_annotations/video49-tool.txt",
+      "size": 33041
+    },
+    {
+      "name": "tool_annotations/video33-tool.txt",
+      "size": 25761
+    },
+    {
+      "name": "tool_annotations/video34-tool.txt",
+      "size": 26081
+    },
+    {
+      "name": "tool_annotations/video50-tool.txt",
+      "size": 21501
+    },
+    {
+      "name": "tool_annotations/video51-tool.txt",
+      "size": 58501
+    },
+    {
+      "name": "tool_annotations/video35-tool.txt",
+      "size": 41741
+    },
+    {
+      "name": "tool_annotations/video36-tool.txt",
+      "size": 47361
+    },
+    {
+      "name": "tool_annotations/video37-tool.txt",
+      "size": 24261
+    },
+    {
+      "name": "tool_annotations/video52-tool.txt",
+      "size": 38941
+    },
+    {
+      "name": "tool_annotations/video38-tool.txt",
+      "size": 61221
+    },
+    {
+      "name": "tool_annotations/video53-tool.txt",
+      "size": 65281
+    },
+    {
+      "name": "tool_annotations/video54-tool.txt",
+      "size": 61621
+    },
+    {
+      "name": "tool_annotations/video39-tool.txt",
+      "size": 32561
+    },
+    {
+      "name": "tool_annotations/video55-tool.txt",
+      "size": 20361
+    },
+    {
+      "name": "tool_annotations/video56-tool.txt",
+      "size": 36301
+    },
+    {
+      "name": "tool_annotations/video57-tool.txt",
+      "size": 52261
+    },
+    {
+      "name": "tool_annotations/video40-tool.txt",
+      "size": 44061
+    },
+    {
+      "name": "tool_annotations/video58-tool.txt",
+      "size": 121474
+    },
+    {
+      "name": "tool_annotations/video59-tool.txt",
+      "size": 20541
+    },
+    {
+      "name": "tool_annotations/video60-tool.txt",
+      "size": 50261
+    },
+    {
+      "name": "tool_annotations/video61-tool.txt",
+      "size": 88210
+    },
+    {
+      "name": "tool_annotations/video62-tool.txt",
+      "size": 40261
+    },
+    {
+      "name": "tool_annotations/video63-tool.txt",
+      "size": 68281
+    },
+    {
+      "name": "tool_annotations/video64-tool.txt",
+      "size": 47581
+    },
+    {
+      "name": "tool_annotations/video65-tool.txt",
+      "size": 37081
+    },
+    {
+      "name": "tool_annotations/video66-tool.txt",
+      "size": 36101
+    },
+    {
+      "name": "tool_annotations/video67-tool.txt",
+      "size": 46681
+    },
+    {
+      "name": "tool_annotations/video68-tool.txt",
+      "size": 39061
+    },
+    {
+      "name": "tool_annotations/video69-tool.txt",
+      "size": 91696
+    },
+    {
+      "name": "tool_annotations/video70-tool.txt",
+      "size": 23501
+    },
+    {
+      "name": "tool_annotations/video71-tool.txt",
+      "size": 49921
+    },
+    {
+      "name": "tool_annotations/video72-tool.txt",
+      "size": 61741
+    },
+    {
+      "name": "tool_annotations/video73-tool.txt",
+      "size": 26741
+    },
+    {
+      "name": "tool_annotations/video74-tool.txt",
+      "size": 32301
+    },
+    {
+      "name": "tool_annotations/video75-tool.txt",
+      "size": 38081
+    },
+    {
+      "name": "tool_annotations/video76-tool.txt",
+      "size": 52601
+    },
+    {
+      "name": "tool_annotations/video77-tool.txt",
+      "size": 49661
+    },
+    {
+      "name": "tool_annotations/video78-tool.txt",
+      "size": 14401
+    },
+    {
+      "name": "tool_annotations/video79-tool.txt",
+      "size": 67901
+    },
+    {
+      "name": "tool_annotations/video80-tool.txt",
+      "size": 34101
+    },
+    {
+      "name": "phase_annotations/video01-phase.txt",
+      "size": 1191180
+    },
+    {
+      "name": "phase_annotations/video02-phase.txt",
+      "size": 1834805
+    },
+    {
+      "name": "phase_annotations/video03-phase.txt",
+      "size": 4276356
+    },
+    {
+      "name": "phase_annotations/video04-phase.txt",
+      "size": 996330
+    },
+    {
+      "name": "phase_annotations/video05-phase.txt",
+      "size": 1609405
+    },
+    {
+      "name": "phase_annotations/video06-phase.txt",
+      "size": 1501055
+    },
+    {
+      "name": "phase_annotations/video07-phase.txt",
+      "size": 3141306
+    },
+    {
+      "name": "phase_annotations/video08-phase.txt",
+      "size": 1041080
+    },
+    {
+      "name": "phase_annotations/video09-phase.txt",
+      "size": 1865430
+    },
+    {
+      "name": "phase_annotations/video10-phase.txt",
+      "size": 1231730
+    },
+    {
+      "name": "phase_annotations/video11-phase.txt",
+      "size": 2271805
+    },
+    {
+      "name": "phase_annotations/video41-phase.txt",
+      "size": 2106455
+    },
+    {
+      "name": "phase_annotations/video12-phase.txt",
+      "size": 711078
+    },
+    {
+      "name": "phase_annotations/video13-phase.txt",
+      "size": 678530
+    },
+    {
+      "name": "phase_annotations/video42-phase.txt",
+      "size": 2556055
+    },
+    {
+      "name": "phase_annotations/video14-phase.txt",
+      "size": 1187503
+    },
+    {
+      "name": "phase_annotations/video15-phase.txt",
+      "size": 1357648
+    },
+    {
+      "name": "phase_annotations/video16-phase.txt",
+      "size": 2058930
+    },
+    {
+      "name": "phase_annotations/video17-phase.txt",
+      "size": 865730
+    },
+    {
+      "name": "phase_annotations/video43-phase.txt",
+      "size": 1621455
+    },
+    {
+      "name": "phase_annotations/video18-phase.txt",
+      "size": 1331205
+    },
+    {
+      "name": "phase_annotations/video19-phase.txt",
+      "size": 1732255
+    },
+    {
+      "name": "phase_annotations/video20-phase.txt",
+      "size": 970255
+    },
+    {
+      "name": "phase_annotations/video44-phase.txt",
+      "size": 2161530
+    },
+    {
+      "name": "phase_annotations/video45-phase.txt",
+      "size": 2340505
+    },
+    {
+      "name": "phase_annotations/video46-phase.txt",
+      "size": 1116605
+    },
+    {
+      "name": "phase_annotations/video21-phase.txt",
+      "size": 800205
+    },
+    {
+      "name": "phase_annotations/video22-phase.txt",
+      "size": 1040455
+    },
+    {
+      "name": "phase_annotations/video23-phase.txt",
+      "size": 1130430
+    },
+    {
+      "name": "phase_annotations/video24-phase.txt",
+      "size": 1249455
+    },
+    {
+      "name": "phase_annotations/video25-phase.txt",
+      "size": 1471855
+    },
+    {
+      "name": "phase_annotations/video47-phase.txt",
+      "size": 1513030
+    },
+    {
+      "name": "phase_annotations/video26-phase.txt",
+      "size": 1199455
+    },
+    {
+      "name": "phase_annotations/video27-phase.txt",
+      "size": 1411280
+    },
+    {
+      "name": "phase_annotations/video28-phase.txt",
+      "size": 828880
+    },
+    {
+      "name": "phase_annotations/video29-phase.txt",
+      "size": 1605980
+    },
+    {
+      "name": "phase_annotations/video30-phase.txt",
+      "size": 1948580
+    },
+    {
+      "name": "phase_annotations/video31-phase.txt",
+      "size": 2785555
+    },
+    {
+      "name": "phase_annotations/video32-phase.txt",
+      "size": 1493653
+    },
+    {
+      "name": "phase_annotations/video48-phase.txt",
+      "size": 1262805
+    },
+    {
+      "name": "phase_annotations/video49-phase.txt",
+      "size": 1124105
+    },
+    {
+      "name": "phase_annotations/video33-phase.txt",
+      "size": 895355
+    },
+    {
+      "name": "phase_annotations/video34-phase.txt",
+      "size": 904730
+    },
+    {
+      "name": "phase_annotations/video50-phase.txt",
+      "size": 759755
+    },
+    {
+      "name": "phase_annotations/video51-phase.txt",
+      "size": 1940205
+    },
+    {
+      "name": "phase_annotations/video35-phase.txt",
+      "size": 1457980
+    },
+    {
+      "name": "phase_annotations/video36-phase.txt",
+      "size": 1620105
+    },
+    {
+      "name": "phase_annotations/video37-phase.txt",
+      "size": 852723
+    },
+    {
+      "name": "phase_annotations/video52-phase.txt",
+      "size": 1283105
+    },
+    {
+      "name": "phase_annotations/video38-phase.txt",
+      "size": 2190280
+    },
+    {
+      "name": "phase_annotations/video53-phase.txt",
+      "size": 2281030
+    },
+    {
+      "name": "phase_annotations/video54-phase.txt",
+      "size": 2131105
+    },
+    {
+      "name": "phase_annotations/video39-phase.txt",
+      "size": 1141730
+    },
+    {
+      "name": "phase_annotations/video55-phase.txt",
+      "size": 717130
+    },
+    {
+      "name": "phase_annotations/video56-phase.txt",
+      "size": 1275680
+    },
+    {
+      "name": "phase_annotations/video57-phase.txt",
+      "size": 1805355
+    },
+    {
+      "name": "phase_annotations/video40-phase.txt",
+      "size": 1499455
+    },
+    {
+      "name": "phase_annotations/video58-phase.txt",
+      "size": 4267081
+    },
+    {
+      "name": "phase_annotations/video59-phase.txt",
+      "size": 718630
+    },
+    {
+      "name": "phase_annotations/video60-phase.txt",
+      "size": 1749480
+    },
+    {
+      "name": "phase_annotations/video61-phase.txt",
+      "size": 2987543
+    },
+    {
+      "name": "phase_annotations/video62-phase.txt",
+      "size": 1443130
+    },
+    {
+      "name": "phase_annotations/video63-phase.txt",
+      "size": 2373230
+    },
+    {
+      "name": "phase_annotations/video64-phase.txt",
+      "size": 1678130
+    },
+    {
+      "name": "phase_annotations/video65-phase.txt",
+      "size": 1264380
+    },
+    {
+      "name": "phase_annotations/video66-phase.txt",
+      "size": 1261655
+    },
+    {
+      "name": "phase_annotations/video67-phase.txt",
+      "size": 1609855
+    },
+    {
+      "name": "phase_annotations/video68-phase.txt",
+      "size": 1349405
+    },
+    {
+      "name": "phase_annotations/video69-phase.txt",
+      "size": 3191231
+    },
+    {
+      "name": "phase_annotations/video70-phase.txt",
+      "size": 819755
+    },
+    {
+      "name": "phase_annotations/video71-phase.txt",
+      "size": 1784455
+    },
+    {
+      "name": "phase_annotations/video72-phase.txt",
+      "size": 2154480
+    },
+    {
+      "name": "phase_annotations/video73-phase.txt",
+      "size": 922655
+    },
+    {
+      "name": "phase_annotations/video74-phase.txt",
+      "size": 1105280
+    },
+    {
+      "name": "phase_annotations/video75-phase.txt",
+      "size": 1311780
+    },
+    {
+      "name": "phase_annotations/video76-phase.txt",
+      "size": 1806555
+    },
+    {
+      "name": "phase_annotations/video77-phase.txt",
+      "size": 1686355
+    },
+    {
+      "name": "phase_annotations/video78-phase.txt",
+      "size": 494805
+    },
+    {
+      "name": "phase_annotations/video79-phase.txt",
+      "size": 2405430
+    },
+    {
+      "name": "phase_annotations/video80-phase.txt",
+      "size": 1213380
+    },
+    {
+      "name": "videos/",
+      "size": 0
+    },
+    {
+      "name": "tool_annotations/",
+      "size": 0
+    },
+    {
+      "name": "phase_annotations/",
+      "size": 0
+    }
+  ],
+  "transferred_bytes": 50551
+}

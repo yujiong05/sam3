@@ -1,0 +1,27 @@
+# 复验脚本
+
+使用Python3.11+。在独立环境安装requirements.txt，无需GPU。
+
+```powershell
+python -m pip install -r research_outputs/dataset_audit/verification_scripts/requirements.txt
+python research_outputs/dataset_audit/verification_scripts/collect_access.py
+python research_outputs/dataset_audit/verification_scripts/download_public.py --refs-only
+python research_outputs/dataset_audit/verification_scripts/supplemental_access.py
+python research_outputs/dataset_audit/verification_scripts/inspect_annotations.py
+python research_outputs/dataset_audit/verification_scripts/inspect_sar_sample.py
+python research_outputs/dataset_audit/verification_scripts/sample_demo.py
+python research_outputs/dataset_audit/verification_scripts/check_cross_package_pairs.py
+python research_outputs/dataset_audit/verification_scripts/probe_archives.py
+python research_outputs/dataset_audit/verification_scripts/probe_archives.py --key 'MIGS video dataset 21.zip'
+python research_outputs/dataset_audit/verification_scripts/probe_cholec80.py
+python research_outputs/dataset_audit/verification_scripts/probe_public_links.py
+python research_outputs/dataset_audit/verification_scripts/sample_cholecseg8k.py
+```
+
+supplemental_access会下载约241MB的SAR官方video34，download_public加上demo时最多再传约592MB，默认refs-only命令只处理约43MB标注。sample_demo只取得小成员约8MB。已有相同大小的完整ZIP会跳过传输并检查CRC。归档解码脚本直接读取ZIP，不执行里面的代码，不加载pickle。
+
+输出为相邻evidence、downloads和samples。完整demo失败时使用sample_demo，局部样本不能当449帧完整视频。RangeReader只接受准确206响应，服务器不支持Range时记录错误。脚本只访问公开接口，遇到gated/申请条件应按官方流程取得权限，不添加自动接受条款或凭据获取。
+
+本轮的Synapse公开children清单是对工程ID的匿名POST读取。可复验请求为`POST https://repo-prod.prod.sagebase.org/repo/v1/entity/children`，JSON体包括parentId、includeTypes=[folder,file]、sortBy=NAME、sortDirection=ASC。syn60239970与syn64826192有文件实体，syn53182642匿名结果为空。公开children不代表可下载受控文件。
+
+probe_cholec80仅取目录和小文本，不下载74.9GB全包。probe_public_links每个端点最多读取64字节。Kaggle归档成员抽样本轮失败，sample_cholecseg8k保留该失败输出，头部206不代表成员已解压。

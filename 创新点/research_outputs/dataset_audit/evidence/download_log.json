@@ -1,0 +1,28 @@
+[
+  {
+    "repo": "HeverLaw/Ref-EndoVis17",
+    "path": "Ref-Endovis17.zip",
+    "published_bytes": 18293039,
+    "utc": "2026-12-07T15:40:37.754191+00:00",
+    "url": "https://huggingface.co/datasets/HeverLaw/Ref-EndoVis17/resolve/main/Ref-Endovis17.zip",
+    "local_bytes": 18293039,
+    "sha256": "7fdfee9be6279964f9c8cc0398f68bc7e614e09e5da170c0a66f7d4b2760f11e",
+    "members": 3039,
+    "bad_crc_member": null,
+    "file": "downloads\\Ref-EndoVis17__Ref-Endovis17.zip",
+    "size_matches": true
+  },
+  {
+    "repo": "HeverLaw/Ref-EndoVis18",
+    "path": "Ref-Endovis18.zip",
+    "published_bytes": 25098848,
+    "utc": "2026-12-07T15:40:39.163912+00:00",
+    "url": "https://huggingface.co/datasets/HeverLaw/Ref-EndoVis18/resolve/main/Ref-Endovis18.zip",
+    "local_bytes": 25098848,
+    "sha256": "ecedd99e27233578b685274a201deb285a142bb7693f4750c12bca6c61badcc4",
+    "members": 2310,
+    "bad_crc_member": null,
+    "file": "downloads\\Ref-EndoVis18__Ref-Endovis18.zip",
+    "size_matches": true
+  }
+]

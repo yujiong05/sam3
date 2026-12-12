@@ -1,0 +1,7 @@
+{
+  "url": "https://s3.unistra.fr/camma_public/datasets/cholec80/cholec80.zip",
+  "status": 206,
+  "content_range": "bytes 0-63/74916858781",
+  "content_length": "64",
+  "first64_hex": "504b0304140000000800885c304a76f23d7d650600001d1200000a001c00524541444d452e74787455540900031fa27c58a1257f5875780b000104e803000004"
+}

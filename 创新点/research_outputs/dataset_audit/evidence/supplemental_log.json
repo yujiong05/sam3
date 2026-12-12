@@ -1,0 +1,62 @@
+[
+  {
+    "name": "sar_train",
+    "url": "https://api.figshare.com/v2/articles/24932529",
+    "status": 200,
+    "bytes": 18100
+  },
+  {
+    "name": "sar_test",
+    "url": "https://api.figshare.com/v2/articles/24932499",
+    "status": 200,
+    "bytes": 8227
+  },
+  {
+    "name": "atlas_api",
+    "url": "https://huggingface.co/api/datasets/TimJaspersTue/ATLAS-120k",
+    "status": 200,
+    "bytes": 8050085
+  },
+  {
+    "name": "cholecseg_kaggle",
+    "url": "https://www.kaggle.com/api/v1/datasets/list?search=cholecseg8k",
+    "status": 200,
+    "bytes": 4081
+  },
+  {
+    "name": "grasp_drive",
+    "url": "https://drive.google.com/drive/folders/1uoxZQXdMcslkp0lWvd_w4G4XLfhO5Jx1",
+    "status": 200,
+    "bytes": 354117
+  },
+  {
+    "name": "unipvos_project",
+    "url": "https://jinlab-imvr.github.io/UniSurgSAM/",
+    "status": 200,
+    "bytes": 57302
+  },
+  {
+    "name": "cholec80_page",
+    "url": "https://camma.unistra.fr/datasets/",
+    "status": 200,
+    "bytes": 59237
+  },
+  {
+    "name": "cholecinstance_annotations",
+    "url": "https://repo-prod.prod.sagebase.org/repo/v1/entity/syn60239970",
+    "status": 200,
+    "bytes": 294
+  },
+  {
+    "name": "cholecinstance_rgb",
+    "url": "https://repo-prod.prod.sagebase.org/repo/v1/entity/syn64826192",
+    "status": 200,
+    "bytes": 314
+  },
+  {
+    "name": "cholectrack20_entity",
+    "url": "https://repo-prod.prod.sagebase.org/repo/v1/entity/syn53182642",
+    "status": 200,
+    "bytes": 385
+  }
+]

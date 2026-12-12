@@ -1,0 +1,32 @@
+{
+  "source": "https://zenodo.org/api/records/18231909/files/MIGS%20video%20dataset%2021.zip/content",
+  "published_bytes": 222550411,
+  "members": [
+    {
+      "name": "375.mp4",
+      "size": 22700485
+    },
+    {
+      "name": "376.mp4",
+      "size": 22231663
+    },
+    {
+      "name": "377.mp4",
+      "size": 45676448
+    },
+    {
+      "name": "378.mp4",
+      "size": 82152049
+    },
+    {
+      "name": "379.mp4",
+      "size": 25674605
+    },
+    {
+      "name": "380.mp4",
+      "size": 24966844
+    }
+  ],
+  "sample_read": [],
+  "bytes_transferred": 576
+}

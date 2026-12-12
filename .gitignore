@@ -151,3 +151,56 @@ Thumbs.db
 # BPE vocabulary files
 *.bpe
 *.vocab
+kvasir-seg/
+**/outputs/
+archive/
+*.zip
+
+# Research-only additions. Keep all original rules above unchanged.
+# Reports, verification scripts, small text evidence and configs remain visible.
+# Raw audit samples stay local; retain only their text metadata and source files.
+/创新点/research_outputs/dataset_audit/samples/**
+!/创新点/research_outputs/dataset_audit/samples/**/
+!/创新点/research_outputs/dataset_audit/samples/**/*.md
+!/创新点/research_outputs/dataset_audit/samples/**/*.txt
+!/创新点/research_outputs/dataset_audit/samples/**/*.json
+!/创新点/research_outputs/dataset_audit/samples/**/*.csv
+!/创新点/research_outputs/dataset_audit/samples/**/*.py
+!/创新点/research_outputs/dataset_audit/samples/**/*.yaml
+!/创新点/research_outputs/dataset_audit/samples/**/*.yml
+
+# Media (including generated evidence images), weights and binary experiment data
+/创新点/research_outputs/**/*.[pP][nN][gG]
+/创新点/research_outputs/**/*.[jJ][pP][gG]
+/创新点/research_outputs/**/*.[jJ][pP][eE][gG]
+/创新点/research_outputs/**/*.[gG][iI][fF]
+/创新点/research_outputs/**/*.[bB][mM][pP]
+/创新点/research_outputs/**/*.[tT][iI][fF]
+/创新点/research_outputs/**/*.[tT][iI][fF][fF]
+/创新点/research_outputs/**/*.[wW][eE][bB][pP]
+/创新点/research_outputs/**/*.[mM][pP]4
+/创新点/research_outputs/**/*.[aA][vV][iI]
+/创新点/research_outputs/**/*.[mM][oO][vV]
+/创新点/research_outputs/**/*.[mM][kK][vV]
+/创新点/research_outputs/**/*.[wW][eE][bB][mM]
+/创新点/research_outputs/**/*.onnx
+/创新点/research_outputs/**/*.engine
+/创新点/research_outputs/**/*.pth.tar
+/创新点/research_outputs/**/*.pt.tar
+
+# Archives, interrupted downloads and temporary files (only inside research_outputs)
+/创新点/research_outputs/**/*.7z
+/创新点/research_outputs/**/*.rar
+/创新点/research_outputs/**/*.tar
+/创新点/research_outputs/**/*.tar.gz
+/创新点/research_outputs/**/*.tar.bz2
+/创新点/research_outputs/**/*.tar.xz
+/创新点/research_outputs/**/*.tgz
+/创新点/research_outputs/**/*.partial
+/创新点/research_outputs/**/*.part
+/创新点/research_outputs/**/*.crdownload
+/创新点/research_outputs/**/*.tmp
+/创新点/research_outputs/**/*.temp
+
+# Large raw API listing; provenance logs and source README remain visible.
+/创新点/research_outputs/dataset_audit/evidence/atlas_api.txt
