@@ -3,6 +3,7 @@
 # pyre-unsafe
 
 import logging
+import math
 
 import torch
 import torch.nn.functional as F
@@ -148,6 +149,22 @@ class Sam3TrackerBase(torch.nn.Module):
         # Use frame filtering according to SAM2Long
         self.use_memory_selection = use_memory_selection
         self.mf_threshold = mf_threshold
+
+        # Self-Calibrated Anti-Contamination Memory Gating (default off: exact official SAM 3.0)
+        self.memory_gating_mode = "off"  # "off" | "static" | "adaptive"
+        self.memory_gating_force_recent = True  # False breaks forced must_include=(t-1) loop
+        self.memory_gating_min_score = 0.25
+        self.memory_gating_ema_ratio = 0.55
+        self.memory_gating_ema_momentum = 0.15
+        self.memory_gating_min_iou = 0.50
+        self.memory_gating_area_max_ratio = 3.5
+        self.memory_gating_area_high_conf_bypass = 0.75
+        self.absence_suppress_enable = False
+        self.absence_logit_thresh = 1.8
+        self.absence_iou_thresh = 0.55
+        self.absence_eff_iou_thresh = 0.35
+        self.record_memory_gating_stats = False
+        self._last_memory_gating_log = {}
 
         # Compile all components of the model
         self.compile_all_components = compile_all_components
@@ -536,6 +553,8 @@ class Sam3TrackerBase(torch.nn.Module):
             must_include = frame_idx + 1
 
         valid_indices = []
+        gating_mode = getattr(self, "memory_gating_mode", "off")
+        force_recent = getattr(self, "memory_gating_force_recent", True)
         for i in range(start, end, step):
             if (
                 i not in output_dict["non_cond_frame_outputs"]
@@ -543,16 +562,29 @@ class Sam3TrackerBase(torch.nn.Module):
             ):
                 continue
 
-            score_per_frame = output_dict["non_cond_frame_outputs"][i]["eff_iou_score"]
+            entry = output_dict["non_cond_frame_outputs"][i]
+            score_per_frame = entry["eff_iou_score"]
 
-            if score_per_frame > self.mf_threshold:  # threshold
+            if gating_mode == "adaptive" and "mem_admitted" in entry:
+                is_valid = bool(entry["mem_admitted"])
+            else:
+                is_valid = bool(score_per_frame > self.mf_threshold)
+
+            if is_valid:
                 valid_indices.insert(0, i)
 
             if len(valid_indices) >= max_num - 1:
                 break
 
-        if must_include not in valid_indices:
-            valid_indices.append(must_include)
+        if gating_mode == "off" or force_recent:
+            if must_include not in valid_indices:
+                valid_indices.append(must_include)
+
+        if getattr(self, "record_memory_gating_stats", False):
+            self._last_memory_gating_log[frame_idx] = {
+                "selected_non_cond_frames": list(valid_indices),
+                "must_include_present": must_include in valid_indices,
+            }
 
         return valid_indices
 
@@ -1004,10 +1036,59 @@ class Sam3TrackerBase(torch.nn.Module):
             obj_ptr,
             object_score_logits,
         ) = sam_outputs
+
+        # Optional dual-criterion absence suppression on tracked frames (default off)
+        absence_suppressed = False
+        if (
+            getattr(self, "absence_suppress_enable", False)
+            and not is_init_cond_frame
+            and point_inputs is None
+            and mask_inputs is None
+        ):
+            best_iou_per_obj = ious.max(dim=-1, keepdim=True)[0].float()
+            obj_logits_f = object_score_logits.float()
+            obj_score_norm = torch.where(
+                obj_logits_f > 0,
+                obj_logits_f.sigmoid() * 2 - 1,
+                torch.zeros_like(obj_logits_f),
+            )
+            eff_iou_per_obj = obj_score_norm * best_iou_per_obj
+            suppress = (
+                (obj_logits_f > 0)
+                & (obj_logits_f < self.absence_logit_thresh)
+                & (best_iou_per_obj < self.absence_iou_thresh)
+                & (eff_iou_per_obj < self.absence_eff_iou_thresh)
+            )
+            if suppress.any():
+                absence_suppressed = True
+                suppress_mask = suppress[:, :, None, None]
+                low_res_masks = torch.where(
+                    suppress_mask,
+                    torch.full_like(low_res_masks, NO_OBJ_SCORE),
+                    low_res_masks,
+                )
+                high_res_masks = torch.where(
+                    suppress_mask,
+                    torch.full_like(high_res_masks, NO_OBJ_SCORE),
+                    high_res_masks,
+                )
+                object_score_logits = torch.where(
+                    suppress,
+                    torch.full_like(object_score_logits, -1.0),
+                    object_score_logits,
+                )
+                obj_ptr = torch.where(
+                    suppress,
+                    self.no_obj_ptr.to(dtype=obj_ptr.dtype).expand_as(obj_ptr),
+                    obj_ptr,
+                )
+
         # Use the final prediction (after all correction steps for output and eval)
         current_out["pred_masks"] = low_res_masks
         current_out["pred_masks_high_res"] = high_res_masks
         current_out["obj_ptr"] = obj_ptr
+        if getattr(self, "absence_suppress_enable", False):
+            current_out["absence_suppressed"] = bool(absence_suppressed)
         if self.use_memory_selection:
             current_out["object_score_logits"] = object_score_logits
             iou_score = ious.max(-1)[0]
@@ -1015,6 +1096,22 @@ class Sam3TrackerBase(torch.nn.Module):
             current_out["eff_iou_score"] = self.cal_mem_score(
                 object_score_logits, iou_score
             )
+            gating_mode = getattr(self, "memory_gating_mode", "off")
+            if (
+                gating_mode != "off"
+                and not is_init_cond_frame
+                and point_inputs is None
+                and mask_inputs is None
+            ):
+                self._evaluate_memory_admission(
+                    current_out=current_out,
+                    output_dict=output_dict,
+                    frame_idx=frame_idx,
+                    track_in_reverse=track_in_reverse,
+                    low_res_masks=low_res_masks,
+                    iou_score=iou_score,
+                    absence_suppressed=absence_suppressed,
+                )
         if not self.training:
             # Only add this in inference (to avoid unused param in activation checkpointing;
             # it's mainly used in the demo to encode spatial memories w/ consolidated masks)
@@ -1059,6 +1156,16 @@ class Sam3TrackerBase(torch.nn.Module):
             if self.use_memory_selection:
                 trimmed_out["iou_score"] = current_out["iou_score"].cpu()
                 trimmed_out["eff_iou_score"] = current_out["eff_iou_score"].cpu()
+                for _gk in (
+                    "mem_admitted",
+                    "_gate_ema_q",
+                    "_gate_ema_log_area",
+                    "mem_gate_tau_q",
+                    "mem_gate_area_ratio",
+                    "absence_suppressed",
+                ):
+                    if _gk in current_out:
+                        trimmed_out[_gk] = current_out[_gk]
             current_out = trimmed_out
 
         # Optionally, trim the output of past non-conditioning frame (r * num_maskmem frames
@@ -1101,6 +1208,118 @@ class Sam3TrackerBase(torch.nn.Module):
                     )
 
         return current_out
+
+    def _evaluate_memory_admission(
+        self,
+        current_out,
+        output_dict,
+        frame_idx,
+        track_in_reverse,
+        low_res_masks,
+        iou_score,
+        absence_suppressed=False,
+    ):
+        """
+        Causal, online per-target Self-Calibrated Anti-Contamination Memory Gate.
+        Stores admission decision and updated EMA baseline directly on `current_out`
+        so `output_dict` remains the single source of truth across multi-state sessions.
+        """
+        eff_val = float(current_out["eff_iou_score"].item())
+        iou_val = float(iou_score.float().mean().item())
+        mask_area = float((low_res_masks > 0).float().flatten(1).sum(dim=1).mean().item())
+
+        # Locate the most recent prior frame's EMA baseline (strictly causal)
+        prev_ema_q = None
+        prev_ema_log_area = None
+        non_cond = output_dict.get("non_cond_frame_outputs", {})
+        if non_cond:
+            if not track_in_reverse:
+                prior_keys = [k for k in non_cond.keys() if k < frame_idx]
+                prior_keys.sort(reverse=True)
+            else:
+                prior_keys = [k for k in non_cond.keys() if k > frame_idx]
+                prior_keys.sort()
+            for pk in prior_keys:
+                p_entry = non_cond[pk]
+                if "_gate_ema_q" in p_entry or "_gate_ema_log_area" in p_entry:
+                    prev_ema_q = p_entry.get("_gate_ema_q", None)
+                    prev_ema_log_area = p_entry.get("_gate_ema_log_area", None)
+                    break
+
+        # Fallback initial area baseline from the closest conditioning frame
+        if prev_ema_log_area is None:
+            cond = output_dict.get("cond_frame_outputs", {})
+            if cond:
+                if not track_in_reverse:
+                    c_keys = [k for k in cond.keys() if k <= frame_idx]
+                    c_keys.sort(reverse=True)
+                else:
+                    c_keys = [k for k in cond.keys() if k >= frame_idx]
+                    c_keys.sort()
+                for ck in c_keys:
+                    c_masks = cond[ck].get("pred_masks", None)
+                    if c_masks is not None:
+                        c_area = float(
+                            (c_masks > 0).float().flatten(1).sum(dim=1).mean().item()
+                        )
+                        if c_area > 0.0:
+                            prev_ema_log_area = math.log(c_area + 1.0)
+                            break
+
+        gating_mode = getattr(self, "memory_gating_mode", "off")
+        area_ratio = 1.0
+        if gating_mode == "static":
+            tau_q = float(self.mf_threshold)
+            admitted = bool((not absence_suppressed) and (eff_val > tau_q))
+        else:
+            tau_q = (
+                float(self.memory_gating_min_score)
+                if prev_ema_q is None
+                else max(
+                    float(self.memory_gating_min_score),
+                    float(self.memory_gating_ema_ratio) * float(prev_ema_q),
+                )
+            )
+            pass_q = (
+                (not absence_suppressed)
+                and (eff_val >= tau_q)
+                and (iou_val >= float(self.memory_gating_min_iou))
+            )
+            pass_area = True
+            if (
+                prev_ema_log_area is not None
+                and mask_area > 0.0
+                and float(self.memory_gating_area_max_ratio) > 0.0
+                and eff_val < float(self.memory_gating_area_high_conf_bypass)
+            ):
+                ref_area = max(math.exp(prev_ema_log_area) - 1.0, 1.0)
+                area_ratio = mask_area / ref_area
+                if area_ratio > float(self.memory_gating_area_max_ratio):
+                    pass_area = False
+            admitted = bool(pass_q and pass_area)
+
+        m = float(self.memory_gating_ema_momentum)
+        if admitted:
+            new_ema_q = eff_val if prev_ema_q is None else (1.0 - m) * prev_ema_q + m * eff_val
+            if mask_area > 0.0:
+                cur_la = math.log(mask_area + 1.0)
+                new_ema_log_area = (
+                    cur_la
+                    if prev_ema_log_area is None
+                    else (1.0 - m) * prev_ema_log_area + m * cur_la
+                )
+            else:
+                new_ema_log_area = prev_ema_log_area
+        else:
+            new_ema_q = prev_ema_q
+            new_ema_log_area = prev_ema_log_area
+
+        current_out["mem_admitted"] = admitted
+        current_out["_gate_ema_q"] = new_ema_q
+        current_out["_gate_ema_log_area"] = new_ema_log_area
+        current_out["mem_gate_tau_q"] = tau_q
+        current_out["mem_gate_area_ratio"] = area_ratio
+        current_out["absence_suppressed"] = bool(absence_suppressed)
 
     def _use_multimask(self, is_init_cond_frame, point_inputs):
         """Whether to use multimask output in the SAM head."""

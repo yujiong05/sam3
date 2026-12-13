@@ -1,0 +1,24 @@
+experiment_name: baseline_sam3_official
+description: Official SAM 3.0 baseline on fixed 16-sequence surgical screening set (CholecSeg8k + SAR-RARP50)
+checkpoint_path: checkpoints/sam3.pt
+checkpoint_sha256: 9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E
+manifest_path: experiments/screening/dataset_manifest.csv
+device: cuda
+dtype: bfloat16_autocast
+apply_temporal_disambiguation: true
+compile_model: false
+offload_video_to_cpu: true
+offload_state_to_cpu: true
+memory_repair:
+  sync_clear_non_cond_mem_output_dict: false
+  mode: off
+  recondition_purge_window: 0
+text_protocol:
+  prompt: tool
+  target_classes: [31, 32]
+  sequences:
+    - cholec_v01_28900
+    - cholec_v12_19500
+    - cholec_v25_00162
+    - cholec_v26_01935
+    - cholec_v55_00508

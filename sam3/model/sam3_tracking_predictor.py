@@ -1114,6 +1114,16 @@ class Sam3TrackerPredictor(Sam3TrackerBase):
         if self.use_memory_selection:
             compact_current_out["iou_score"] = current_out["iou_score"]
             compact_current_out["eff_iou_score"] = current_out["eff_iou_score"]
+            for _gk in (
+                "mem_admitted",
+                "_gate_ema_q",
+                "_gate_ema_log_area",
+                "mem_gate_tau_q",
+                "mem_gate_area_ratio",
+                "absence_suppressed",
+            ):
+                if _gk in current_out:
+                    compact_current_out[_gk] = current_out[_gk]
         return compact_current_out, pred_masks_gpu
 
     def _run_memory_encoder(

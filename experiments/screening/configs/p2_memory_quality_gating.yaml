@@ -1,0 +1,97 @@
+experiment_name: p2_memory_quality_gating
+branch: bench/memory-quality-gating
+description: >
+  Self-Calibrated Anti-Contamination Memory Gating (SC-AMG) + Dual-Criterion Absence Suppression
+  for long-horizon surgical video segmentation in frozen SAM 3.0.
+checkpoint_path: checkpoints/sam3.pt
+checkpoint_sha256: 9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E
+manifest_path: experiments/screening/dataset_manifest.csv
+device: cuda
+dtype: bfloat16_autocast
+apply_temporal_disambiguation: true
+compile_model: false
+offload_video_to_cpu: true
+offload_state_to_cpu: true
+variants:
+  B0_official:
+    mf_threshold: 0.01
+    memory_gating_mode: "off"
+    memory_gating_force_recent: true
+    absence_suppress_enable: false
+  B1_static_mf:
+    mf_threshold: 0.35
+    memory_gating_mode: "static"
+    memory_gating_force_recent: true
+    absence_suppress_enable: false
+  A1_static_no_force:
+    mf_threshold: 0.35
+    memory_gating_mode: "static"
+    memory_gating_force_recent: false
+    absence_suppress_enable: false
+  A2_adaptive_gate:
+    mf_threshold: 0.01
+    memory_gating_mode: "adaptive"
+    memory_gating_force_recent: false
+    memory_gating_min_score: 0.25
+    memory_gating_ema_ratio: 0.55
+    memory_gating_ema_momentum: 0.15
+    memory_gating_min_iou: 0.50
+    memory_gating_area_max_ratio: 3.5
+    memory_gating_area_high_conf_bypass: 0.75
+    absence_suppress_enable: false
+  A4_abs_only:
+    mf_threshold: 0.01
+    memory_gating_mode: "off"
+    memory_gating_force_recent: true
+    absence_suppress_enable: true
+    absence_logit_thresh: 1.8
+    absence_iou_thresh: 0.55
+    absence_eff_iou_thresh: 0.35
+  A3_sc_amg_full:
+    mf_threshold: 0.01
+    memory_gating_mode: "adaptive"
+    memory_gating_force_recent: false
+    memory_gating_min_score: 0.25
+    memory_gating_ema_ratio: 0.55
+    memory_gating_ema_momentum: 0.15
+    memory_gating_min_iou: 0.50
+    memory_gating_area_max_ratio: 3.5
+    memory_gating_area_high_conf_bypass: 0.75
+    absence_suppress_enable: true
+    absence_logit_thresh: 1.8
+    absence_iou_thresh: 0.55
+    absence_eff_iou_thresh: 0.35
+  A2b_adaptive_keep_recent:
+    mf_threshold: 0.01
+    memory_gating_mode: "adaptive"
+    memory_gating_force_recent: true
+    memory_gating_min_score: 0.25
+    memory_gating_ema_ratio: 0.55
+    memory_gating_ema_momentum: 0.15
+    memory_gating_min_iou: 0.50
+    memory_gating_area_max_ratio: 3.5
+    memory_gating_area_high_conf_bypass: 0.75
+    absence_suppress_enable: false
+  A5_sc_amg_keep_recent:
+    mf_threshold: 0.01
+    memory_gating_mode: "adaptive"
+    memory_gating_force_recent: true
+    memory_gating_min_score: 0.25
+    memory_gating_ema_ratio: 0.55
+    memory_gating_ema_momentum: 0.15
+    memory_gating_min_iou: 0.50
+    memory_gating_area_max_ratio: 3.5
+    memory_gating_area_high_conf_bypass: 0.75
+    absence_suppress_enable: true
+    absence_logit_thresh: 1.8
+    absence_iou_thresh: 0.55
+    absence_eff_iou_thresh: 0.35
+text_protocol:
+  prompt: tool
+  target_classes: [31, 32]
+  sequences:
+    - cholec_v01_28900
+    - cholec_v12_19500
+    - cholec_v25_00162
+    - cholec_v26_01935
+    - cholec_v55_00508
