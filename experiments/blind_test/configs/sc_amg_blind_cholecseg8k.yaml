@@ -1,0 +1,111 @@
+experiment_name: sc_amg_blind_cholecseg8k
+branch: bench/memory-quality-gating
+frozen_from_commit: e7def4f
+description: >
+  Strictly frozen independent blind test of SC-AMG on the 9 held-out CholecSeg8k surgeries
+  (video09, video17, video18, video24, video28, video35, video37, video43, video52).
+  Zero parameter tuning; exact frozen hyperparameters from Round 2 (p2_memory_quality_gating.yaml).
+checkpoint_path: checkpoints/sam3.pt
+checkpoint_sha256: 9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E
+screening_manifest_path: experiments/screening/dataset_manifest.csv
+manifest_path: experiments/blind_test/blind_manifest_cholecseg8k.csv
+blind_surgeries:
+  - video09
+  - video17
+  - video18
+  - video24
+  - video28
+  - video35
+  - video37
+  - video43
+  - video52
+device: cuda
+dtype: bfloat16_autocast
+apply_temporal_disambiguation: true
+compile_model: false
+offload_video_to_cpu: true
+offload_state_to_cpu: true
+variants:
+  T0_official:
+    alias: B0_official
+    mf_threshold: 0.01
+    memory_gating_mode: "off"
+    memory_gating_force_recent: true
+    absence_suppress_enable: false
+  T1_A4_abs_only:
+    alias: A4_abs_only
+    mf_threshold: 0.01
+    memory_gating_mode: "off"
+    memory_gating_force_recent: true
+    absence_suppress_enable: true
+    absence_logit_thresh: 1.8
+    absence_iou_thresh: 0.55
+    absence_eff_iou_thresh: 0.35
+  T2_A5_sc_amg:
+    alias: A5_sc_amg_keep_recent
+    mf_threshold: 0.01
+    memory_gating_mode: "adaptive"
+    memory_gating_force_recent: true
+    memory_gating_min_score: 0.25
+    memory_gating_ema_ratio: 0.55
+    memory_gating_ema_momentum: 0.15
+    memory_gating_min_iou: 0.50
+    memory_gating_area_max_ratio: 3.5
+    memory_gating_area_high_conf_bypass: 0.75
+    absence_suppress_enable: true
+    absence_logit_thresh: 1.8
+    absence_iou_thresh: 0.55
+    absence_eff_iou_thresh: 0.35
+  T3_A2b_adaptive_only:
+    alias: A2b_adaptive_keep_recent
+    mf_threshold: 0.01
+    memory_gating_mode: "adaptive"
+    memory_gating_force_recent: true
+    memory_gating_min_score: 0.25
+    memory_gating_ema_ratio: 0.55
+    memory_gating_ema_momentum: 0.15
+    memory_gating_min_iou: 0.50
+    memory_gating_area_max_ratio: 3.5
+    memory_gating_area_high_conf_bypass: 0.75
+    absence_suppress_enable: false
+text_protocol_supplementary:
+  prompt: tool
+  target_classes: [31, 32]
+  # 1 representative clip from each of the 9 held-out surgeries (including video09 pure-absence control)
+  clips:
+    - seq_id: blind_p3_video09_00832
+      surgery_id: video09
+      source_path: archive/video09/video09_00832
+      note: zero_instrument_negative_control
+    - seq_id: blind_p3_video17_01803
+      surgery_id: video17
+      source_path: archive/video17/video17_01803
+      note: grasper_plus_transient_lhook
+    - seq_id: blind_p3_video18_00979
+      surgery_id: video18
+      source_path: archive/video18/video18_00979
+      note: dual_instrument
+    - seq_id: blind_p3_video24_09596
+      surgery_id: video24
+      source_path: archive/video24/video24_09596
+      note: single_instrument
+    - seq_id: blind_p3_video28_00160
+      surgery_id: video28
+      source_path: archive/video28/video28_00160
+      note: late_entry_74_absence_prefix
+    - seq_id: blind_p3_video35_00780
+      surgery_id: video35
+      source_path: archive/video35/video35_00780
+      note: single_instrument
+    - seq_id: blind_p3_video37_00928
+      surgery_id: video37
+      source_path: archive/video37/video37_00928
+      note: dual_instrument_lhook_gap9
+    - seq_id: blind_p3_video43_00307
+      surgery_id: video43
+      source_path: archive/video43/video43_00307
+      note: late_entry_58_absence_prefix
+    - seq_id: blind_p3_video52_02746
+      surgery_id: video52
+      source_path: archive/video52/video52_02746
+      note: dual_instrument
