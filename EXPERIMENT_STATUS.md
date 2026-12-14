@@ -28,14 +28,16 @@
 | Round 1 (P1) | `p1_memory_window_repair`<br>`bench/memory-window-repair` (`174b8dd`) | 追踪器纠偏后记忆窗口清理与重条件化 | P1 受控污染 (16×2) + P2 自然失败 (6×2) + P3 端到端文本 (5) | 修复官方 `_clear_non_cond_mem_around_input` 状态不同步 Bug；P1 SAR `M4` `+8.53 J&F`（0 解码）、`J@+1` `+27.44`；但 P2 真实渐进漂移 `M4` 未胜 `M1` (`-0.0079`)，`M3` 全局重置在 `sar_v34_cls1/4` 与 Cholec Box 大跌；P3 因官方 `recond` 门槛过严仅 `+0.0001` | **`REVISE`** | [p1_memory_window_repair.md](experiments/screening/reports/p1_memory_window_repair.md) |
 | Round 2 (SC-AMG) | `p2_memory_quality_gating`<br>`bench/memory-quality-gating` (`e7def4f`) | 追踪器事前自适应记忆门控 + 双准则缺席抑制（SC-AMG） | Protocol 0 (16 seqs × 8 组因子消融) + Protocol 3 (`prompt="tool"`, 5 手术 × 4 组) | 零训练/零额外显存；主推 `A5_sc_amg_keep_recent`：P0 Overall `J&F=0.7776` (`+2.58`，超官方 `0.7519` 及静态阈值 `0.7697`)，SAR `+9.53` (`0.3981→0.4934`, `cls8 +27.62`)，**AbsFP `41.45%→8.84%`** (`-32.61%`, 95% CI `[-60.6%, -8.3%]`)，记忆幻觉读占比降 `4.5×` (`3.94%→0.88%`)；P3 `0.8451→0.8501` (`+0.50`，零退化) | **`KEEP`** | [p2_memory_quality_gating.md](experiments/screening/reports/p2_memory_quality_gating.md) |
 | Round 2 Blind | `sc_amg_blind_cholecseg8k`<br>`bench/memory-quality-gating` (`f503403`，代码冻结于 `e7def4f`) | 同上（**零改动、零调参**独立盲测） | P0 固定初始化 (8 含器械手术 / 49 全量序列含 `grasper+l_hook` × T0–T3) + P3 文本补充 (全 9 盲测手术含 `video09` 负控) | **零跨手术退化**：P0 手术宏平均 `T0=0.8774 → T1(A4)=0.9054 → T2(A5)=0.9058` (`+2.83`, 95% CI `[0.0000, +0.0796]`, 胜/负/平 `2/0/6` 手术 / `2/0/47` 序列)，缺席子集 AbsFP `100%→36.75%(T1)→25.64%(T2)`；未见 `l_hook` 空窗重入 `video37_00928_cls32` 上 `T2` 净胜 `T1` `+2.43 J&F` 与 `-22.23% AbsFP`（超加性 `+3.11`）；`T3(A2b)` 单用无短片独立收益 (`-0.0001`)；P3 9 手术 `0.9131` 零退化（`AbsFP=0%`） | **`KEEP`**（保留 `A5` 主方案 + `A4` 轻量基线） | [sc_amg_blind_cholecseg8k.md](experiments/blind_test/reports/sc_amg_blind_cholecseg8k.md) |
+| Round 3 (EADR) | `p3_reassociation_surgical_recond`<br>`bench/reassociation-surgical-recond` (`35c09d9`) | 检测-追踪耦合层同步重条件化修复 + 失配重条件化 + 证据生命周期校准（`Sam3VideoBase`） | 全量 13 视频 / 9 手术 (`prompt="tool"`, 8 组消融) + 历史 5 手术 + 次级提示词 (`"surgical instrument"`, 7 视频) + 无缓存 E2E | 零训练/负显存开销（无缓存 E2E 降 `47 MiB`、提速 `+9.6%`）；历史 5 手术 `A3` `0.8513` (`+0.51`, 零退化, `AbsFP 16.67%→0%`, 超 SC-AMG P3 `0.8501`)、`A5` `0.8523`；次级提示词 `A2` `+1.00`、`A3` `+0.19` 均零退化；全量 13 视频 `A5` 显著胜官方内置启发式 `B2` (`+1.51` Seq / `+1.05` Surg, CI 严格为正) 且 `AbsFP 7.97%→3.26%`，但相对 `B0` 净增偏小且跨零（`Seq +0.18`, `Surg +0.36`），`A1` 有害、`A2` 在 `B0>>B1` 序列覆写健康轨迹致 `v01_28900 -2.88`、`sar_v34 -0.99` | **`REVISE`** | [p3_reassociation_surgical_recond.md](experiments/screening/reports/p3_reassociation_surgical_recond.md) |
 
 > 各轮代码、配置文件与完整结果 JSON 分别留存在对应实验分支：
 > - P1 代码与结果：`bench/memory-window-repair` (`174b8dd`) — `experiments/screening/results/p1_memory_window_repair.json`
 > - SC-AMG 筛选与盲测代码与结果：`bench/memory-quality-gating` (`e7def4f` / `f503403`) — `experiments/screening/results/p2_memory_quality_gating.json`、`experiments/blind_test/results/sc_amg_blind_cholecseg8k.json`
+> - Round 3 EADR 代码与结果：`bench/reassociation-surgical-recond` (`35c09d9`) — `experiments/screening/results/p3_reassociation_surgical_recond.json`
 
 ---
 
-## 3. 已完成实验核心结论汇总（P1 / SC-AMG / 独立盲测）
+## 3. 已完成实验核心结论汇总（P1 / SC-AMG / 独立盲测 / EADR）
 
 ### 3.1 P1：纠偏后残留记忆污染与窗口记忆修复（`REVISE`）
 - **定位的真实缺陷：** 官方 `Sam3TrackerPredictor._clear_non_cond_mem_around_input()` 仅清理 `output_dict_per_obj`，遗漏了 `propagate_in_video()` 实际读取的共享字典 `output_dict`，导致纠偏后仍有 23.5% 空间记忆与 47.7% `obj_ptr` 读自滞后污染窗口。
@@ -54,24 +56,33 @@
   2. **协同贡献清晰：** 单独自适应门控 `T3 (A2b)` 无独立短片收益（`-0.0001`）；但在含 9 帧内部空窗与重入的 `blind_video37_00928_cls32` 上，`T2 (A5)` 较 `T1 (A4)` 再增 `+2.43 J&F`、再降 `-22.23% AbsFP`（超加性交互 `+3.11`），印证 `A4` 与自适应记忆门控的正向耦合。
   3. **保留决策与诚实边界：** 保留 **`A5`（完整 SC-AMG）** 为主方案、**`A4`** 为轻量消融基线。需注意 CholecSeg8k 为 80 帧（3.2 秒）短片，9 台盲测手术仅含 2 条自然缺席序列，致使 8 手术配对 Bootstrap 95% CI 下界触及 `0.0000`；后续获更多长时序手术测试集后应沿用同冻结配置追加长程盲测。
 
+### 3.4 Round 3 EADR：端到端检测-追踪失配重条件化与轨迹生命周期校准（`REVISE`）
+- **定位的官方源码级缺陷（`Sam3VideoBase`）：** （1）`_tracker_update_memories()` 在同帧立即用旧追踪掩码覆写 `_recondition_masklets()` 刚写入的 `cond_frame_outputs[frame_idx]["maskmem_features"]`，且周期重条件化未同步输出；（2）官方重条件化 `obj_score > 0.8 & IoU >= 0.8` 存在置信度悖论，真正漂移时休眠；（3）`IoU >= 0.10` 寄生重叠抵消衰减且 `hotstart` 后不抑制僵尸轨迹；（4）无轨迹初始化分支跳过 `new_det_thresh = 0.70`。此外，只读诊断已排除直接用原生 `obj_ptr` 余弦相似度做记忆隔离（无分离度：`0.2959 vs 0.2909`）。
+- **核心消融结论（13 视频 / 9 手术 + 次级提示词 + 无缓存流式实测）：**
+  1. **组件 3（`A3_evidence_lifecycle`）最稳健：** 历史 5 手术 `0.8462→0.8513`（`+0.51`, 零退化, `AbsFP 16.67%→0%`, 超越 SC-AMG 的 `0.8501`）；次级提示词 `"surgical instrument"` `+0.19` 零退化；全量 13 视频将 `AbsFP` 从 `7.97%` 压至 `3.26%`（`-4.71%`），仅在 `v01_00160` 遮挡临界误抑 1 帧可见帧（`-1.07`）。
+  2. **组件 2（`A2_sync_mismatch_recond`）收益与退化呈清晰二象性：** 在追踪器漂移、检测器更优（`B1 > B0`）的序列上大幅提分（`v55_00508(tool) +3.71`、`"surgical instrument"` `v25_00162 +3.35` / `v55_00508 +3.67`，次级提示词零退化）；但在追踪器完整而单帧检测残缺（`B0 >> B1`）的序列上，过松的 `area_ratio >= 0.55` 允许残缺检测反复覆写健康轨迹并清掉 6 帧干净记忆，导致 `v01_28900 -2.88`、`sar_v34_cls1 -0.65`。
+  3. **组件 1（`A1_birth_gate`）明确无效且有害：** 在 `tool` 上几乎中性（`-0.01`），在 `"surgical instrument"` 稀疏检出场景丢弃有效轨迹导致 `v01_28900 -3.50`。
+  4. **显著优于官方内置启发式（`B2`）：** `A5` 在全部三套协议上统计显著超越直接开启官方确认/抑制/bbox 重条件化的 `B2`（全量 `+1.51` Seq / `+1.05` Surg，CI 严格为正），且无缓存端到端提速 `+9.6%`、降显存 `47 MiB`。
+- **判定 `REVISE` 依据：** 全量 13 视频相对 `B0` 净增偏小且 95% CI 跨零，且 `sar_v34_cls1` 与 `v01_28900` 存在明确可修复退化。修订路径清晰：**移除 `A1`**，**保留 `A3`（收紧弱存在软抑至 `0.68 / 3 帧`）+ 同步覆写修复**，为 **`A2` 增加追踪器退化/非对称扩张护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时覆盖）。
+
 ---
 
 ## 4. 已验证的工程避坑清单（本地 RTX 4050 / 6 GiB）
 
 1. **禁止 `model.to(torch.bfloat16)`：** 会触发 RoPE 复数与线性层类型冲突；必须保持 FP32 权重 + `torch.autocast("cuda", dtype=torch.bfloat16)`。
 2. **禁止 `offload_output_to_cpu_for_eval=True`：** 与 `run_mem_encoder=False` 组合会触发 `KeyError: 'maskmem_features'`。
-3. **端到端文本模式（Protocol 3）防 OOM 规范：** 逐视频独立子进程 + 单帧检测特征缓存（`bf16`）+ 缓存后执行 `model.detector.cpu()` + 全视频共享一份 `pos_enc`（可将峰值显存稳定控制在 `5.74 GiB`，避免 WDDM 换页和 CPU RAM 溢出）。
-4. **细粒度手术提示词限制：** 原生 SAM 3.0 对细粒度手术词（如 `"grasper"`）存在 Presence Head 塌缩导致零检出；当前端到端手术基线统一使用 `"tool"` 作为通用器械提示。
+3. **端到端文本模式（Protocol 3）防 OOM 规范：** 逐视频独立子进程 + 将 `state["input_batch"].img_batch` 转为 CPU 张量列表（原生支持，免去 80–101 帧全量驻留 ~1.2 GiB 显存）+ 单帧检测特征缓存（`bf16`）+ 缓存后执行 `model.detector.cpu()` + 全视频共享一份 `pos_enc`（可将检测缓存峰值控在 `5.28 GiB`、追踪回放控在 `1.90–2.59 GiB`，彻底避免 WDDM 换页和 CPU RAM 溢出）。
+4. **细粒度手术提示词限制：** 原生 SAM 3.0 对细粒度手术词（如 `"grasper"`）存在 Presence Head 塌缩导致零检出；次级通用词 `"surgical instrument"` 亦在部分手术与 SAR-RARP50 上零检出；当前端到端手术基线统一使用 `"tool"` 作为主提示词，`"surgical instrument"` 作鲁棒性辅测。
 
 ---
 
-## 5. 下一轮（Round 3）推荐候选实验优先级
+## 5. 下一轮（Round 4）推荐候选实验优先级
 
 > 严格遵守“一次只验证一个主要改进、从最新 `research/docs` 创建独立 `bench/*` 分支”原则：
 
-1. **P3-Det：`bench/reassociation-surgical-recond`（端到端手术视频检测-追踪失配重条件化校准）**
-   - 针对 Protocol 3 中官方 `_recondition_masklets()` 因 `HIGH_CONF_THRESH=0.8 & IoU>=0.8` 在追踪漂移时休眠（`recond=0`）的问题，设计适配手术域置信度分布的失配触发与轨迹重关联机制（与 Round 2 追踪器事前门控高度互补）。
-2. **P1-Rev2：`bench/memory-adaptive-quarantine`（锚点一致性自适应记忆隔离，零训练）**
-   - 针对 Round 1 中固定窗口 `M4` 与全局重置 `M3` 的两难，基于锚点一致性动态识别并隔离污染帧，作为事后修复模块待后续 `integration/` 阶段与 SC-AMG 做 `Base / +A / +B / +A+B` 正交消融。
+1. **P3-Rev（EADR-v2）：`bench/reassociation-eadr-v2`（有针对性修订 Round 3）**
+   - 彻底移除有害的 `A1_birth_gate`；保留 `sync_recondition_memory_and_output` 覆写修复与 `A3` 证据生命周期（收紧弱存在软抑至 `trk_prob < 0.68 / 3 帧` 滞回）；为 `A2` 失配重条件化增加**非对称扩张与追踪器退化护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时触发），消除 `v01_28900` 与 `sar_v34_cls1` 退化，检验能否升级为 `KEEP` 并与 Round 2 `SC-AMG` 在 `integration/` 分支执行 `Base / +SC-AMG / +EADR-v2 / 联合` 2×2 正交消融。
+2. **检测器细粒度医学语义对齐（独立方向）：`bench/detector-surgical-prompt-calib`**
+   - 针对原生 SAM 3.0 检测器在 `"grasper"`、`"surgical instrument"` 等细粒度/正式医学词上的严重漏检与 Presence 塌缩，优先探索免训练多词/原型集成校准或轻量文本适配器（若需微调须先确认显存与算力预算）。
 3. **SC-AMG 长程跨术式盲测扩展：**
-   - 后续补充更多 SAR-RARP50 测试归档或 PhaKIR 长时序手术序列后，沿用 `e7def4f` 冻结配置做长程多空窗跨术式盲测。
+   - 后续补充更多 SAR-RARP50 测试归档或 PhaKIR 长时序手术序列后，沿用 `e7def4f` 冻结配置做长程多空窗跨术式盲测；注意已证实原生 `obj_ptr` 余弦相似度无分离度，后续若重启事后记忆隔离需改用掩码 IoU/解码器置信度或归一化视觉特征而非原始 `obj_ptr`。
