@@ -1,0 +1,99 @@
+experiment_name: p4_detector_presence_calibration
+branch: bench/detector-presence-calibration
+checkpoint: checkpoints/sam3.pt
+manifest: experiments/screening/dataset_manifest.csv
+precision: fp32_weights_bf16_autocast
+cholec_target_classes: [31, 32]
+cholec_grasper_class: 31
+score_threshold_detection: 0.5
+det_nms_thresh: 0.1
+candidate_loc_pre_filter: 0.45
+
+# Strictly screening set only (13 unique videos / 9 surgeries).
+# The 9 blind-test surgeries (video09,17,18,24,28,35,37,43,52) are NEVER accessed.
+
+prompts:
+  positive_union:
+    - "surgical instrument"
+    - "surgical tool"
+    - "tool"
+    - "forceps"
+  fine_grained_grasper:
+    - "surgical grasper"
+  negative_concepts:
+    - "scissors"
+    - "cat"
+
+# Prompts included in Track B (Full End-to-End Video Tracking replay)
+e2e_prompts:
+  - "surgical instrument"
+  - "surgical tool"
+  - "tool"
+  - "surgical grasper"
+  - "scissors"
+
+variants:
+  B0_official:
+    mode: "off"
+    in_e2e: true
+    description: "Official SAM 3.0 detector & video tracker (all switches off)"
+  B1_no_presence:
+    mode: "no_presence"
+    in_e2e: true
+    description: "Ablation removing Presence Head (z_pres = +10.0)"
+  B2_static_bias:
+    mode: "fixed_bias"
+    fixed_bias: 3.0
+    in_e2e: true
+    description: "Naive constant logit boost (+3.0) applied uniformly to all prompts"
+  A1_cppc_gray:
+    mode: "cppc_gray"
+    tau_ref: -2.8
+    max_shift: 6.5
+    in_e2e: true
+    description: "Context-free neutral gray counterfactual null reference (domain-agnostic)"
+  A2_cppc_lowpass:
+    mode: "cppc_lowpass"
+    tau_ref: -2.8
+    max_shift: 6.5
+    downscale_size: 16
+    blur_kernel_size: 31
+    blur_sigma: 8.0
+    in_e2e: true
+    description: "Primary CPPC: causal frame-0 low-pass counterfactual background reference (1 probe/video)"
+  A3_cppc_lowpass_ema:
+    mode: "cppc_lowpass_ema"
+    tau_ref: -2.8
+    max_shift: 6.5
+    refresh_every: 32
+    ema_alpha: 0.3
+    downscale_size: 16
+    blur_kernel_size: 31
+    blur_sigma: 8.0
+    in_e2e: true
+    description: "Causal periodic EMA-refreshed low-pass counterfactual reference (every 32 frames)"
+  A2_sens_tau32:
+    mode: "cppc_lowpass"
+    tau_ref: -3.2
+    max_shift: 6.5
+    downscale_size: 16
+    blur_kernel_size: 31
+    blur_sigma: 8.0
+    in_e2e: false
+    description: "Sensitivity check: stricter null floor tau_ref = -3.2"
+  A2_sens_tau24:
+    mode: "cppc_lowpass"
+    tau_ref: -2.4
+    max_shift: 6.5
+    downscale_size: 16
+    blur_kernel_size: 31
+    blur_sigma: 8.0
+    in_e2e: false
+    description: "Sensitivity check: looser null floor tau_ref = -2.4"
+
+live_streaming_verification:
+  videos:
+    - seq_id: "cholec_v12_19500"
+      prompt: "surgical instrument"
+    - seq_id: "cholec_v26_01935"
+      prompt: "surgical instrument"

@@ -21,6 +21,7 @@ from sam3 import perflib
 from sam3.logger import get_logger
 from sam3.model.box_ops import fast_diag_box_iou
 from sam3.model.data_misc import BatchedDatapoint
+from sam3.model.sam3_image import compute_presence_prior_shift
 from sam3.model.sam3_tracker_utils import fill_holes_in_mask_scores, mask_to_box
 from sam3.perflib.masks_ops import mask_iou
 from sam3.train.masks_ops import mask_iom, rle_encode
@@ -308,6 +309,17 @@ class Sam3VideoBase(nn.Module):
         # bbox heuristic parameters
         reconstruction_bbox_iou_thresh=0.0,
         reconstruction_bbox_det_score=0.0,
+        # Counterfactual Null-Background Presence Calibration (CPPC) — default OFF
+        presence_calib_mode="off",
+        presence_calib_tau_ref=-2.8,
+        presence_calib_max_shift=6.5,
+        presence_calib_fixed_bias=0.0,
+        presence_calib_refresh_every=32,
+        presence_calib_ema_alpha=0.3,
+        presence_calib_downscale_size=16,
+        presence_calib_blur_kernel_size=31,
+        presence_calib_blur_sigma=8.0,
+        record_presence_calib_stats=False,
     ):
         super().__init__()
         self.detector = detector
@@ -361,6 +373,17 @@ class Sam3VideoBase(nn.Module):
         )
         self.reconstruction_bbox_iou_thresh = reconstruction_bbox_iou_thresh
         self.reconstruction_bbox_det_score = reconstruction_bbox_det_score
+        # Counterfactual Null-Background Presence Calibration (CPPC) — default OFF
+        self.presence_calib_mode = presence_calib_mode
+        self.presence_calib_tau_ref = presence_calib_tau_ref
+        self.presence_calib_max_shift = presence_calib_max_shift
+        self.presence_calib_fixed_bias = presence_calib_fixed_bias
+        self.presence_calib_refresh_every = presence_calib_refresh_every
+        self.presence_calib_ema_alpha = presence_calib_ema_alpha
+        self.presence_calib_downscale_size = presence_calib_downscale_size
+        self.presence_calib_blur_kernel_size = presence_calib_blur_kernel_size
+        self.presence_calib_blur_sigma = presence_calib_blur_sigma
+        self.record_presence_calib_stats = record_presence_calib_stats
 
     @property
     def device(self):
@@ -542,6 +565,112 @@ class Sam3VideoBase(nn.Module):
 
         return keep
 
+    def _prepare_detector_presence_calibration(
+        self,
+        frame_idx: int,
+        input_batch: BatchedDatapoint,
+        text_batch_key: Tuple[str, ...],
+        text_outputs: Dict[str, Tensor],
+        feature_cache: Dict,
+    ) -> None:
+        """Configure detector presence calibration causally for the current video/prompt.
+
+        Strictly no-op when `self.presence_calib_mode == "off"`.
+        """
+        mode = self.presence_calib_mode
+        if mode == "off":
+            if getattr(self.detector, "presence_calib_mode", "off") != "off":
+                self.detector.presence_calib_mode = "off"
+                self.detector.presence_calib_bias = None
+            return
+
+        if mode == "no_presence":
+            self.detector.presence_calib_mode = "no_presence"
+            self.detector.presence_calib_bias = None
+            return
+
+        if mode == "fixed_bias":
+            self.detector.presence_calib_mode = "fixed_bias"
+            self.detector.presence_calib_fixed_bias = float(
+                self.presence_calib_fixed_bias
+            )
+            self.detector.presence_calib_bias = None
+            return
+
+        if mode not in ("cppc_gray", "cppc_lowpass", "cppc_lowpass_ema"):
+            raise ValueError(f"Unsupported presence_calib_mode: {mode}")
+
+        calib_cache = feature_cache.get("presence_calib")
+        need_init = (
+            calib_cache is None
+            or calib_cache.get("text_batch_key") != text_batch_key
+            or calib_cache.get("mode") != mode
+        )
+        need_refresh = False
+        if not need_init and mode == "cppc_lowpass_ema":
+            refresh_every = int(self.presence_calib_refresh_every)
+            steps_since_init = calib_cache["steps_seen"]
+            if refresh_every > 0 and steps_since_init > 0 and (
+                steps_since_init % refresh_every == 0
+            ):
+                need_refresh = True
+
+        if need_init or need_refresh:
+            null_type = "gray" if mode == "cppc_gray" else "lowpass"
+            ref_img = input_batch.img_batch[frame_idx]
+            z_ref_curr = self.detector.probe_presence_logit_on_null_image(
+                ref_image=ref_img,
+                text_outputs=text_outputs,
+                find_input=input_batch.find_inputs[frame_idx],
+                null_type=null_type,
+                downscale_size=self.presence_calib_downscale_size,
+                blur_kernel_size=self.presence_calib_blur_kernel_size,
+                blur_sigma=self.presence_calib_blur_sigma,
+            )
+            if need_init:
+                z_ref_ema = z_ref_curr.clone()
+                calib_cache = {
+                    "text_batch_key": text_batch_key,
+                    "mode": mode,
+                    "z_ref": z_ref_ema,
+                    "steps_seen": 0,
+                    "num_probes": 1,
+                    "z_ref_history": [(int(frame_idx), z_ref_curr.cpu().tolist())],
+                    "shift_history": [],
+                }
+            else:
+                alpha = float(self.presence_calib_ema_alpha)
+                z_ref_ema = (1.0 - alpha) * calib_cache["z_ref"] + alpha * z_ref_curr
+                calib_cache["z_ref"] = z_ref_ema
+                calib_cache["num_probes"] += 1
+                calib_cache["z_ref_history"].append(
+                    (int(frame_idx), z_ref_curr.cpu().tolist())
+                )
+
+            shift = compute_presence_prior_shift(
+                z_ref=calib_cache["z_ref"],
+                tau_ref=self.presence_calib_tau_ref,
+                max_shift=self.presence_calib_max_shift,
+                allow_negative_shift=False,
+            )
+            calib_cache["shift"] = shift
+            calib_cache["shift_history"].append(
+                (int(frame_idx), shift.cpu().tolist())
+            )
+            feature_cache["presence_calib"] = calib_cache
+
+        calib_cache["steps_seen"] += 1
+        self.detector.presence_calib_mode = "cppc"
+        self.detector.presence_calib_bias = calib_cache["shift"]
+
+        if self.record_presence_calib_stats:
+            feature_cache["presence_calib_stats"] = {
+                "mode": mode,
+                "num_probes": calib_cache["num_probes"],
+                "z_ref_history": calib_cache["z_ref_history"],
+                "shift_history": calib_cache["shift_history"],
+            }
+
     def run_backbone_and_detection(
         self,
         frame_idx: int,
@@ -564,6 +693,18 @@ class Sam3VideoBase(nn.Module):
             feature_cache["text"] = {text_batch_key: text_outputs}
         else:
             text_outputs = feature_cache["text"][text_batch_key]
+
+        # Step 1.5 (optional): Counterfactual Null-Background Presence Calibration
+        if self.presence_calib_mode != "off" or getattr(
+            self.detector, "presence_calib_mode", "off"
+        ) != "off":
+            self._prepare_detector_presence_calibration(
+                frame_idx=frame_idx,
+                input_batch=input_batch,
+                text_batch_key=text_batch_key,
+                text_outputs=text_outputs,
+                feature_cache=feature_cache,
+            )
 
         # Step 2: run backbone, detector, and post-processing with NMS
         if "multigpu_buffer" not in feature_cache:
