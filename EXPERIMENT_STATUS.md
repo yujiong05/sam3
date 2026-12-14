@@ -29,15 +29,17 @@
 | Round 2 (SC-AMG) | `p2_memory_quality_gating`<br>`bench/memory-quality-gating` (`e7def4f`) | 追踪器事前自适应记忆门控 + 双准则缺席抑制（SC-AMG） | Protocol 0 (16 seqs × 8 组因子消融) + Protocol 3 (`prompt="tool"`, 5 手术 × 4 组) | 零训练/零额外显存；主推 `A5_sc_amg_keep_recent`：P0 Overall `J&F=0.7776` (`+2.58`，超官方 `0.7519` 及静态阈值 `0.7697`)，SAR `+9.53` (`0.3981→0.4934`, `cls8 +27.62`)，**AbsFP `41.45%→8.84%`** (`-32.61%`, 95% CI `[-60.6%, -8.3%]`)，记忆幻觉读占比降 `4.5×` (`3.94%→0.88%`)；P3 `0.8451→0.8501` (`+0.50`，零退化) | **`KEEP`** | [p2_memory_quality_gating.md](experiments/screening/reports/p2_memory_quality_gating.md) |
 | Round 2 Blind | `sc_amg_blind_cholecseg8k`<br>`bench/memory-quality-gating` (`f503403`，代码冻结于 `e7def4f`) | 同上（**零改动、零调参**独立盲测） | P0 固定初始化 (8 含器械手术 / 49 全量序列含 `grasper+l_hook` × T0–T3) + P3 文本补充 (全 9 盲测手术含 `video09` 负控) | **零跨手术退化**：P0 手术宏平均 `T0=0.8774 → T1(A4)=0.9054 → T2(A5)=0.9058` (`+2.83`, 95% CI `[0.0000, +0.0796]`, 胜/负/平 `2/0/6` 手术 / `2/0/47` 序列)，缺席子集 AbsFP `100%→36.75%(T1)→25.64%(T2)`；未见 `l_hook` 空窗重入 `video37_00928_cls32` 上 `T2` 净胜 `T1` `+2.43 J&F` 与 `-22.23% AbsFP`（超加性 `+3.11`）；`T3(A2b)` 单用无短片独立收益 (`-0.0001`)；P3 9 手术 `0.9131` 零退化（`AbsFP=0%`） | **`KEEP`**（保留 `A5` 主方案 + `A4` 轻量基线） | [sc_amg_blind_cholecseg8k.md](experiments/blind_test/reports/sc_amg_blind_cholecseg8k.md) |
 | Round 3 (EADR) | `p3_reassociation_surgical_recond`<br>`bench/reassociation-surgical-recond` (`35c09d9`) | 检测-追踪耦合层同步重条件化修复 + 失配重条件化 + 证据生命周期校准（`Sam3VideoBase`） | 全量 13 视频 / 9 手术 (`prompt="tool"`, 8 组消融) + 历史 5 手术 + 次级提示词 (`"surgical instrument"`, 7 视频) + 无缓存 E2E | 零训练/负显存开销（无缓存 E2E 降 `47 MiB`、提速 `+9.6%`）；历史 5 手术 `A3` `0.8513` (`+0.51`, 零退化, `AbsFP 16.67%→0%`, 超 SC-AMG P3 `0.8501`)、`A5` `0.8523`；次级提示词 `A2` `+1.00`、`A3` `+0.19` 均零退化；全量 13 视频 `A5` 显著胜官方内置启发式 `B2` (`+1.51` Seq / `+1.05` Surg, CI 严格为正) 且 `AbsFP 7.97%→3.26%`，但相对 `B0` 净增偏小且跨零（`Seq +0.18`, `Surg +0.36`），`A1` 有害、`A2` 在 `B0>>B1` 序列覆写健康轨迹致 `v01_28900 -2.88`、`sar_v34 -0.99` | **`REVISE`** | [p3_reassociation_surgical_recond.md](experiments/screening/reports/p3_reassociation_surgical_recond.md) |
+| Round 4 (CPPC) | `p4_detector_presence_calibration`<br>`bench/detector-presence-calibration` (`4d75258`) | 检测器反事实低通无前景存在头先验校准（`Sam3Image` + `Sam3VideoBase`，与 SC-AMG / EADR 100% 正交） | 全量 13 视频 / 9 手术 / 1,061 帧 × 7 提示词（Track A 检测器 × 8 变体 + Track B 端到端视频 × 6 变体）+ 无缓存实流验证 | 零训练/零标注/+7~53 MiB 峰值显存；主推 `A3_cppc_lowpass_ema`：端到端 `"surgical instrument"` `0.5247→0.8229` (`+29.82`, 95% CI `[+0.1174, +0.4983]`, SAR `0→0.4911`; Track A `13/0/0` 完胜且 `AbsFP 0.0%`)、`"surgical tool"` `0.4742→0.8502` (`+37.60`, `12/0/1` 零退化, 超原生 `"tool"` 基线 `0.8442`, SAR `0→0.6798`)、`"surgical grasper"` `0.1106→0.4461` (`+33.55`, `8/0/5` 零退化)；统计显著胜域无关中灰 `A1` 与常量偏置 `B2`；域内 `"tool"` 零退化（`A2 +0.09`）；硬负概念 `"scissors"` 几乎零新增误报（`-0.19` vs `B2 -29.22` / `B1 -39.31`），`"cat"` `0/1061` 误报 | **`KEEP`**（保留 `A3_ema` 主方案 + `A2` 单探测轻量方案） | [p4_detector_presence_calibration.md](experiments/screening/reports/p4_detector_presence_calibration.md) |
 
 > 各轮代码、配置文件与完整结果 JSON 分别留存在对应实验分支：
 > - P1 代码与结果：`bench/memory-window-repair` (`174b8dd`) — `experiments/screening/results/p1_memory_window_repair.json`
 > - SC-AMG 筛选与盲测代码与结果：`bench/memory-quality-gating` (`e7def4f` / `f503403`) — `experiments/screening/results/p2_memory_quality_gating.json`、`experiments/blind_test/results/sc_amg_blind_cholecseg8k.json`
 > - Round 3 EADR 代码与结果：`bench/reassociation-surgical-recond` (`35c09d9`) — `experiments/screening/results/p3_reassociation_surgical_recond.json`
+> - Round 4 CPPC 代码与结果：`bench/detector-presence-calibration` (`4d75258`) — `experiments/screening/results/p4_detector_presence_calibration.json`
 
 ---
 
-## 3. 已完成实验核心结论汇总（P1 / SC-AMG / 独立盲测 / EADR）
+## 3. 已完成实验核心结论汇总（P1 / SC-AMG / 独立盲测 / EADR / CPPC）
 
 ### 3.1 P1：纠偏后残留记忆污染与窗口记忆修复（`REVISE`）
 - **定位的真实缺陷：** 官方 `Sam3TrackerPredictor._clear_non_cond_mem_around_input()` 仅清理 `output_dict_per_obj`，遗漏了 `propagate_in_video()` 实际读取的共享字典 `output_dict`，导致纠偏后仍有 23.5% 空间记忆与 47.7% `obj_ptr` 读自滞后污染窗口。
@@ -65,6 +67,14 @@
   4. **显著优于官方内置启发式（`B2`）：** `A5` 在全部三套协议上统计显著超越直接开启官方确认/抑制/bbox 重条件化的 `B2`（全量 `+1.51` Seq / `+1.05` Surg，CI 严格为正），且无缓存端到端提速 `+9.6%`、降显存 `47 MiB`。
 - **判定 `REVISE` 依据：** 全量 13 视频相对 `B0` 净增偏小且 95% CI 跨零，且 `sar_v34_cls1` 与 `v01_28900` 存在明确可修复退化。修订路径清晰：**移除 `A1`**，**保留 `A3`（收紧弱存在软抑至 `0.68 / 3 帧`）+ 同步覆写修复**，为 **`A2` 增加追踪器退化/非对称扩张护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时覆盖）。
 
+### 3.5 Round 4 CPPC：检测器反事实无前景存在头先验校准（`KEEP`）
+- **定位的官方机制根因（存在头-定位头解耦塌缩）：** 只读分层诊断发现，SAM 3.0 的定位头（`DotProductScoring`）在临床医学词（`"surgical instrument"`, `"surgical tool"`, `"surgical grasper"`, `"forceps"`）上已能以 `0.71–0.96` IoU 准确分割器械，但全局存在头（`presence_token_head`）受预训练词频与内镜暗红/暗角背景共同影响产生 `-3` 至 `-7` logit 的负先验偏置，使正帧联合得分压至 `0.004–0.13` 归零；而直接移除存在头（`B1`）会在缺席帧与负概念（`"scissors"`/`"cat"`）引发 `33–99%` 假阳性爆发。
+- **核心机制（零训练、零标注、+7~53 MiB 显存）：** 在图像空间对视频首帧做重度低通滤波（`16×16` 双线性降采样还原 + `k=31, σ=8.0` 高斯模糊，保持 ViT 自然图像流形并消除全部器械边缘，跳过分割头以省开销），严格因果探测空背景参考存在 logit $z_{\text{ref}}$（`A3` 每 `32` 帧按 $\alpha=0.3$ 因果 EMA 刷新以适应长程机器人手术光照变化），施加单侧有界贝叶斯先验补偿 $\hat{\delta}=\text{clip}(-2.8 - z_{\text{ref}}, 0, 6.5)$。
+- **全量筛选与实流验证结论（13 视频 / 9 手术 / 1,061 帧 × 7 提示词）：**
+  1. **临床医学词端到端大幅跃升且统计显著：** 主推 `A3_cppc_lowpass_ema` 使 `"surgical instrument"` 端到端 J&F 由 `0.5247→0.8229`（`+29.82`, 95% CI `[+0.1174, +0.4983]`, `SAR 0→0.4911`；单帧检测器 Track A `13/0/0` 完胜且 `AbsFP 0.0%`）；`"surgical tool"` 由 `0.4742→0.8502`（`+37.60`, `12/0/1` 零退化, `SAR 0→0.6798`, 超越原生 `"tool"` 基线 `0.8442`）；细粒度 `"surgical grasper"` 由 `0.1106→0.4461`（`+33.55`, `8/0/5` 零退化）。且在 `"surgical instrument"` 与 `"surgical tool"` 上均统计显著超越域无关中灰基线 `A1`（`+15.56` / `+7.96`）与常量偏置 `B2`（`+8.20` / `+9.04`）。
+  2. **域内零退化与负概念高安全：** 通用词 `"tool"` 自动近零偏置（`A2 +0.09`, `1/0/12` 零退化）；硬负概念 `"scissors"` 守住官方防线（`-0.19` vs `B2 -29.22` / `B1 -39.31`），域外 `"cat"` 全量 `0/1061` 误报；宽区间 $\tau_{\text{ref}}\in\{-3.2,-2.8,-2.4\}$ 稳健无脆弱敏感性。
+  3. **实流一致性与诚实边界：** 无缓存实流验证（`v12_19500`, `v26_01935`）证实 `A2` 仅 1 次探测、实流 J&F 与缓存差 `~0.001`、峰值显存仅增 `+7~53 MiB`。唯一端到端负例 `v25_00162`（`-9.39`）系检测器本身提分（`+0.90`）后触发官方 `hotstart_dup_thresh=8` 去重导致前 13 帧空缺；对视觉证据 $\text{LLR}$ 本身极弱的极小遮挡细粒度器械（如 `v12_19500` `"surgical grasper"`）已达零训练存在头校准上界。
+
 ---
 
 ## 4. 已验证的工程避坑清单（本地 RTX 4050 / 6 GiB）
@@ -76,13 +86,14 @@
 
 ---
 
-## 5. 下一轮（Round 4）推荐候选实验优先级
+## 5. 下一轮（Round 5）推荐候选实验优先级
 
-> 严格遵守“一次只验证一个主要改进、从最新 `research/docs` 创建独立 `bench/*` 分支”原则：
+> 严格遵守“一次只验证一个主要改进、从最新 `research/docs` 创建独立 `bench/*` 或 `integration/*` 分支”原则：
 
-1. **P3-Rev（EADR-v2）：`bench/reassociation-eadr-v2`（有针对性修订 Round 3）**
-   - 彻底移除有害的 `A1_birth_gate`；保留 `sync_recondition_memory_and_output` 覆写修复与 `A3` 证据生命周期（收紧弱存在软抑至 `trk_prob < 0.68 / 3 帧` 滞回）；为 `A2` 失配重条件化增加**非对称扩张与追踪器退化护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时触发），消除 `v01_28900` 与 `sar_v34_cls1` 退化，检验能否升级为 `KEEP` 并与 Round 2 `SC-AMG` 在 `integration/` 分支执行 `Base / +SC-AMG / +EADR-v2 / 联合` 2×2 正交消融。
-2. **检测器细粒度医学语义对齐（独立方向）：`bench/detector-surgical-prompt-calib`**
-   - 针对原生 SAM 3.0 检测器在 `"grasper"`、`"surgical instrument"` 等细粒度/正式医学词上的严重漏检与 Presence 塌缩，优先探索免训练多词/原型集成校准或轻量文本适配器（若需微调须先确认显存与算力预算）。
-3. **SC-AMG 长程跨术式盲测扩展：**
-   - 后续补充更多 SAR-RARP50 测试归档或 PhaKIR 长时序手术序列后，沿用 `e7def4f` 冻结配置做长程多空窗跨术式盲测；注意已证实原生 `obj_ptr` 余弦相似度无分离度，后续若重启事后记忆隔离需改用掩码 IoU/解码器置信度或归一化视觉特征而非原始 `obj_ptr`。
+1. **CPPC 冻结独立盲测与 `CPPC × SC-AMG` 跨层 2×2 正交整合（最高优先级）：**
+   - 首先沿用 `bench/detector-presence-calibration` (`4d75258`) 零改动冻结配置，在 9 台 CholecSeg8k 独立盲测手术（含 `video09` 全空零器械负控手术！）上执行单次端到端盲测，严格检验跨手术泛化与纯阴性手术 `0%` 假阳性率；
+   - 随后从 `research/docs` 创建 `integration/cppc-scamg` 分支，将已通过验证的 **Round 4 检测器层 `CPPC`** 与 **Round 2 追踪器记忆层 `SC-AMG`** 执行严格 `Baseline / +CPPC / +SC-AMG / +CPPC+SC-AMG` 2×2 正交消融，验证前端临床医学词精准检出与后端长时序防幻觉抗漂移的互补协同效应。
+2. **P3-Rev（EADR-v2）：`bench/reassociation-eadr-v2`（有针对性修订 Round 3）**
+   - 彻底移除有害的 `A1_birth_gate`；保留 `sync_recondition_memory_and_output` 覆写修复与 `A3` 证据生命周期（收紧弱存在软抑至 `trk_prob < 0.68 / 3 帧` 滞回）；为 `A2` 失配重条件化增加**非对称扩张与追踪器退化护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时触发），消除 `v01_28900` 与 `sar_v34_cls1` 退化，检验能否升级为 `KEEP` 并探索三层（`CPPC + EADR-v2 + SC-AMG`）联动。
+3. **长程跨术式数据扩展与细粒度文本语义增强：**
+   - 后续补充更多 SAR-RARP50 官方测试归档或 PhaKIR 长时序手术序列后，沿用冻结 `CPPC` 与 `SC-AMG` 配置做长程多空窗跨术式盲测；针对 `"surgical grasper"` 等视觉 LLR 本身偏弱的细粒度词，后续可评估轻量视觉-语言原型融合或低秩微调（须先确认算力预算）。
