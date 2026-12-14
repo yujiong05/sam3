@@ -1,0 +1,157 @@
+experiment_name: p3_reassociation_surgical_recond
+description: >
+  Round 3 screening & factor ablation for Evidence-Aware Drift Reconditioning &
+  Tracklet Lifecycle Calibration (EADR) at the Sam3VideoBase Detector-Tracker interface.
+  All hyper-parameters are pre-specified from architectural analysis prior to full
+  benchmark execution; zero blind-test surgeries are accessed.
+
+checkpoint_path: checkpoints/sam3.pt
+checkpoint_sha256: 9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E
+manifest_path: experiments/screening/dataset_manifest.csv
+
+# Exact 5-surgery subset used in Baseline, Round 1 (P1), and Round 2 (SC-AMG) Protocol 3
+historical_p3_subset:
+  - cholec_v01_28900
+  - cholec_v12_19500
+  - cholec_v25_00162
+  - cholec_v26_01935
+  - cholec_v55_00508
+
+# Full 13 unique videos (9 independent surgeries, 2 surgical domains) from screening manifest
+full_screening_videos:
+  - cholec_v01_00160
+  - cholec_v01_14859
+  - cholec_v01_28900
+  - cholec_v12_19500
+  - cholec_v12_19580
+  - cholec_v20_03260
+  - cholec_v25_00162
+  - cholec_v26_01935
+  - cholec_v26_02095
+  - cholec_v27_00240
+  - cholec_v48_00561
+  - cholec_v55_00508
+  - sar_v34_cls1  # represents the 101-frame (101s @ 1Hz) SAR-RARP50 video_34
+
+primary_prompt: "tool"
+secondary_prompt: "surgical instrument"
+secondary_prompt_videos:
+  - cholec_v01_28900
+  - cholec_v12_19500
+  - cholec_v25_00162
+  - cholec_v26_01935
+  - cholec_v26_02095
+  - cholec_v55_00508
+  - sar_v34_cls1
+
+cholec_target_classes: [31, 32]
+sar_target_nonzero: true
+
+variants:
+  B0_official:
+    description: "Unmodified official SAM 3.0 video pipeline (all EADR switches off)"
+    mode: "video"
+    params: {}
+
+  B1_det_only:
+    description: "Single-frame Sam3Image detector union without video tracker"
+    mode: "det_only"
+    params: {}
+
+  B2_official_heur:
+    description: "Official SAM 3.0 with built-in confirmation, post-hotstart suppression, and bbox recond flags enabled"
+    mode: "video"
+    params:
+      masklet_confirmation_enable: true
+      suppress_unmatched_only_within_hotstart: false
+      reconstruction_bbox_iou_thresh: 0.50
+      reconstruction_bbox_det_score: 0.65
+
+  A1_birth_gate:
+    description: "Component 1 only: Adaptive empty-track birth gate (suppresses secondary <0.70 clutter while preserving single low-contrast entry)"
+    mode: "video"
+    params:
+      empty_init_gate_mode: "adaptive"
+      empty_init_fallback_thresh: 0.50
+
+  A2_sync_mismatch_recond:
+    description: "Component 2 only: Synchronous reconditioning memory-overwrite fix + 1-to-1 drift-mismatch reconditioning + lag window purge"
+    mode: "video"
+    params:
+      sync_recondition_memory_and_output: true
+      mismatch_recondition_enable: true
+      mismatch_recondition_det_score: 0.65
+      mismatch_recondition_min_iou: 0.20
+      mismatch_recondition_max_iou: 0.75
+      mismatch_recondition_min_area_ratio: 0.55
+      mismatch_recondition_cooldown: 4
+      recondition_memory_purge_window: 6
+
+  A3_evidence_lifecycle:
+    description: "Component 3 only: Exclusive primary association + high-confidence dropout protection + weak-presence zombie/absence suppression"
+    mode: "video"
+    params:
+      evidence_lifecycle_enable: true
+      lifecycle_confirm_iou_thresh: 0.35
+      lifecycle_init_keep_alive: 5
+      lifecycle_match_bonus: 2
+      lifecycle_max_keep_alive: 16
+      lifecycle_min_keep_alive: -4
+      lifecycle_probation_frames: 8
+      lifecycle_min_confirm_hits: 1
+      lifecycle_probation_unmatch_streak: 6
+      lifecycle_lowconf_unmatch_streak: 2
+      lifecycle_lowconf_trk_prob: 0.78
+      lifecycle_highconf_hold_prob: 0.85
+      lifecycle_max_unmatch_streak: 12
+      suppress_zombie_memory_encode: false
+
+  A4_gate_plus_lifecycle:
+    description: "Components 1 + 3 (Adaptive birth gate + Confidence-guarded evidence lifecycle, without drift reconditioning)"
+    mode: "video"
+    params:
+      empty_init_gate_mode: "adaptive"
+      empty_init_fallback_thresh: 0.50
+      evidence_lifecycle_enable: true
+      lifecycle_confirm_iou_thresh: 0.35
+      lifecycle_init_keep_alive: 5
+      lifecycle_match_bonus: 2
+      lifecycle_max_keep_alive: 16
+      lifecycle_min_keep_alive: -4
+      lifecycle_probation_frames: 8
+      lifecycle_min_confirm_hits: 1
+      lifecycle_probation_unmatch_streak: 6
+      lifecycle_lowconf_unmatch_streak: 2
+      lifecycle_lowconf_trk_prob: 0.78
+      lifecycle_highconf_hold_prob: 0.85
+      lifecycle_max_unmatch_streak: 12
+      suppress_zombie_memory_encode: false
+
+  A5_eadr_full:
+    description: "Complete EADR (Components 1 + 2 + 3: Adaptive birth gate + Synchronous 1-to-1 drift reconditioning + Confidence-guarded evidence lifecycle)"
+    mode: "video"
+    params:
+      empty_init_gate_mode: "adaptive"
+      empty_init_fallback_thresh: 0.50
+      sync_recondition_memory_and_output: true
+      mismatch_recondition_enable: true
+      mismatch_recondition_det_score: 0.65
+      mismatch_recondition_min_iou: 0.20
+      mismatch_recondition_max_iou: 0.75
+      mismatch_recondition_min_area_ratio: 0.55
+      mismatch_recondition_cooldown: 4
+      recondition_memory_purge_window: 6
+      evidence_lifecycle_enable: true
+      lifecycle_confirm_iou_thresh: 0.35
+      lifecycle_init_keep_alive: 5
+      lifecycle_match_bonus: 2
+      lifecycle_max_keep_alive: 16
+      lifecycle_min_keep_alive: -4
+      lifecycle_probation_frames: 8
+      lifecycle_min_confirm_hits: 1
+      lifecycle_probation_unmatch_streak: 6
+      lifecycle_lowconf_unmatch_streak: 2
+      lifecycle_lowconf_trk_prob: 0.78
+      lifecycle_highconf_hold_prob: 0.85
+      lifecycle_max_unmatch_streak: 12
+      suppress_zombie_memory_encode: false

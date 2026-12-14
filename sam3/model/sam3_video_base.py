@@ -308,6 +308,35 @@ class Sam3VideoBase(nn.Module):
         # bbox heuristic parameters
         reconstruction_bbox_iou_thresh=0.0,
         reconstruction_bbox_det_score=0.0,
+        # --- EADR (Evidence-Aware Drift Reconditioning & Lifecycle Calibration) switches ---
+        # All default to "off"/False so unmodified Sam3VideoBase is bit-for-bit identical to official SAM 3.0.
+        empty_init_gate_mode: str = "off",  # "off" | "strict" | "adaptive"
+        empty_init_fallback_thresh: float = 0.50,
+        sync_recondition_memory_and_output: bool = False,
+        recondition_ignore_low_tracker_score: bool = False,
+        recondition_memory_purge_window: int = 0,
+        mismatch_recondition_enable: bool = False,
+        mismatch_recondition_det_score: float = 0.65,
+        mismatch_recondition_min_iou: float = 0.20,
+        mismatch_recondition_max_iou: float = 0.75,
+        mismatch_recondition_min_area_ratio: float = 0.55,
+        mismatch_recondition_cooldown: int = 4,
+        evidence_lifecycle_enable: bool = False,
+        lifecycle_confirm_iou_thresh: float = 0.35,
+        lifecycle_init_keep_alive: int = 5,
+        lifecycle_match_bonus: int = 2,
+        lifecycle_max_keep_alive: int = 16,
+        lifecycle_min_keep_alive: int = -4,
+        lifecycle_probation_frames: int = 8,
+        lifecycle_min_confirm_hits: int = 1,
+        lifecycle_probation_unmatch_streak: int = 6,
+        lifecycle_lowconf_unmatch_streak: int = 2,
+        lifecycle_lowconf_trk_prob: float = 0.78,
+        lifecycle_highconf_hold_prob: float = 0.85,
+        lifecycle_max_unmatch_streak: int = 12,
+        lifecycle_decay_on_empty: bool = False,
+        suppress_zombie_memory_encode: bool = False,
+        record_reassoc_stats: bool = False,
     ):
         super().__init__()
         self.detector = detector
@@ -361,6 +390,50 @@ class Sam3VideoBase(nn.Module):
         )
         self.reconstruction_bbox_iou_thresh = reconstruction_bbox_iou_thresh
         self.reconstruction_bbox_det_score = reconstruction_bbox_det_score
+
+        # EADR configurable attributes (default off)
+        self.empty_init_gate_mode = empty_init_gate_mode
+        self.empty_init_fallback_thresh = empty_init_fallback_thresh
+        self.sync_recondition_memory_and_output = sync_recondition_memory_and_output
+        self.recondition_ignore_low_tracker_score = recondition_ignore_low_tracker_score
+        self.recondition_memory_purge_window = recondition_memory_purge_window
+        self.mismatch_recondition_enable = mismatch_recondition_enable
+        self.mismatch_recondition_det_score = mismatch_recondition_det_score
+        self.mismatch_recondition_min_iou = mismatch_recondition_min_iou
+        self.mismatch_recondition_max_iou = mismatch_recondition_max_iou
+        self.mismatch_recondition_min_area_ratio = mismatch_recondition_min_area_ratio
+        self.mismatch_recondition_cooldown = mismatch_recondition_cooldown
+        self.evidence_lifecycle_enable = evidence_lifecycle_enable
+        self.lifecycle_confirm_iou_thresh = lifecycle_confirm_iou_thresh
+        self.lifecycle_init_keep_alive = lifecycle_init_keep_alive
+        self.lifecycle_match_bonus = lifecycle_match_bonus
+        self.lifecycle_max_keep_alive = lifecycle_max_keep_alive
+        self.lifecycle_min_keep_alive = lifecycle_min_keep_alive
+        self.lifecycle_probation_frames = lifecycle_probation_frames
+        self.lifecycle_min_confirm_hits = lifecycle_min_confirm_hits
+        self.lifecycle_probation_unmatch_streak = lifecycle_probation_unmatch_streak
+        self.lifecycle_lowconf_unmatch_streak = lifecycle_lowconf_unmatch_streak
+        self.lifecycle_lowconf_trk_prob = lifecycle_lowconf_trk_prob
+        self.lifecycle_highconf_hold_prob = lifecycle_highconf_hold_prob
+        self.lifecycle_max_unmatch_streak = lifecycle_max_unmatch_streak
+        self.lifecycle_decay_on_empty = lifecycle_decay_on_empty
+        self.suppress_zombie_memory_encode = suppress_zombie_memory_encode
+        self.record_reassoc_stats = record_reassoc_stats
+        self._last_mismatch_recond_candidates: Dict[int, Tuple[int, float, float]] = {}
+        self._last_primary_matched_trk_ids: Set[int] = set()
+        self._last_trk_max_det_iou: Dict[int, float] = {}
+        self.reset_reassoc_stats()
+
+    def reset_reassoc_stats(self) -> None:
+        self._reassoc_stats: Dict[str, int] = {
+            "empty_init_filtered_dets": 0,
+            "periodic_recond_count": 0,
+            "bbox_iou_recond_count": 0,
+            "mismatch_recond_count": 0,
+            "recond_mem_purged_frames": 0,
+            "zombie_soft_suppressed_frames": 0,
+            "probation_removed_tracks": 0,
+        }
 
     @property
     def device(self):
@@ -690,6 +763,49 @@ class Sam3VideoBase(nn.Module):
             obj_scores_global = obj_scores_local
         return low_res_masks_global, obj_scores_global
 
+    def _purge_stale_non_cond_window(
+        self,
+        inference_state: Dict[str, Any],
+        frame_idx: int,
+        window: int,
+        reverse: bool = False,
+    ) -> int:
+        """Synchronously purge drifted non-conditioning memories in the recent causal lag window
+        from both shared `output_dict` and per-object `output_dict_per_obj` views when safe
+        (single-object state or all objects in state reconditioned)."""
+        if window <= 0:
+            return 0
+        output_dict = inference_state.get("output_dict", {})
+        non_cond = output_dict.get("non_cond_frame_outputs", {})
+        cond_frames = output_dict.get("cond_frame_outputs", {})
+        first_ann = inference_state.get("first_ann_frame_idx", None)
+        if not reverse:
+            t_start = max(0, frame_idx - window)
+            if first_ann is not None:
+                t_start = max(t_start, int(first_ann) + 1)
+            t_range = range(t_start, frame_idx)
+        else:
+            num_f = int(inference_state.get("num_frames", frame_idx + window + 1))
+            t_end = min(num_f - 1, frame_idx + window)
+            if first_ann is not None:
+                t_end = min(t_end, int(first_ann) - 1)
+            t_range = range(frame_idx + 1, t_end + 1)
+
+        consolidated_nc = inference_state.get("consolidated_frame_inds", {}).get(
+            "non_cond_frame_outputs", set()
+        )
+        purged = 0
+        for t in t_range:
+            if t in cond_frames:
+                continue
+            removed_any = non_cond.pop(t, None) is not None
+            for obj_dict in inference_state.get("output_dict_per_obj", {}).values():
+                obj_dict.get("non_cond_frame_outputs", {}).pop(t, None)
+            consolidated_nc.discard(t)
+            if removed_any:
+                purged += 1
+        return purged
+
     def _recondition_masklets(
         self,
         frame_idx,
@@ -698,8 +814,13 @@ class Sam3VideoBase(nn.Module):
         tracker_states_local: List[Any],
         tracker_metadata: Dict[str, npt.NDArray],
         tracker_obj_scores_global: Tensor,
+        ignore_low_tracker_score_ids: Optional[Set[int]] = None,
+        purge_window_ids: Optional[Set[int]] = None,
+        reverse: bool = False,
     ):
         # Recondition the masklets based on the new detections
+        self._last_actually_reconditioned: Dict[int, int] = {}
+        reconditioned_states_to_objs: Dict[int, Set[int]] = defaultdict(set)
         # pyre-fixme[16]: `List` has no attribute `items`.
         for trk_obj_id, det_idx in trk_id_to_max_iou_high_conf_det.items():
             new_mask = det_out["mask"][det_idx : det_idx + 1]
@@ -722,12 +843,16 @@ class Sam3VideoBase(nn.Module):
                 0
             ].item()
             obj_score = tracker_obj_scores_global[obj_idx]
+            bypass_trk_score = self.recondition_ignore_low_tracker_score or (
+                ignore_low_tracker_score_ids is not None
+                and int(trk_obj_id) in ignore_low_tracker_score_ids
+            )
             for state_idx, inference_state in enumerate(tracker_states_local):
                 if (
                     trk_obj_id in inference_state["obj_ids"]
                     # NOTE: Goal of this condition is to avoid reconditioning masks that are occluded/low qualiy.
                     # Unfortunately, these can get reconditioned anyway due to batching. We should consider removing these heuristics.
-                    and obj_score > HIGH_CONF_THRESH
+                    and (bypass_trk_score or obj_score > HIGH_CONF_THRESH)
                 ):
                     logger.debug(
                         f"Adding new mask for track {trk_obj_id} at frame {frame_idx}. Objects {inference_state['obj_ids']} are all reconditioned."
@@ -740,12 +865,34 @@ class Sam3VideoBase(nn.Module):
                         mask=new_mask_binary,
                     )
                     reconditioned_states_idx.add(state_idx)
+                    reconditioned_states_to_objs[state_idx].add(int(trk_obj_id))
+                    self._last_actually_reconditioned[int(trk_obj_id)] = int(det_idx)
 
             for idx in reconditioned_states_idx:
                 # pyre-fixme[29]: `Union[Module, Tensor]` is not a function.
                 self.tracker.propagate_in_video_preflight(
                     tracker_states_local[idx], run_mem_encoder=True
                 )
+
+        if (
+            self.recondition_memory_purge_window > 0
+            and purge_window_ids is not None
+            and len(purge_window_ids) > 0
+        ):
+            for state_idx, recond_objs in reconditioned_states_to_objs.items():
+                inf_state = tracker_states_local[state_idx]
+                state_objs = {int(x) for x in inf_state.get("obj_ids", [])}
+                if state_objs and state_objs.issubset(recond_objs) and (
+                    state_objs & purge_window_ids
+                ):
+                    purged = self._purge_stale_non_cond_window(
+                        inf_state,
+                        frame_idx=frame_idx,
+                        window=self.recondition_memory_purge_window,
+                        reverse=reverse,
+                    )
+                    if self.record_reassoc_stats:
+                        self._reassoc_stats["recond_mem_purged_frames"] += purged
         return tracker_states_local
 
     def run_tracker_update_planning_phase(
@@ -833,6 +980,7 @@ class Sam3VideoBase(nn.Module):
                     #  got `ndarray`.
                     rank0_metadata=rank0_metadata_new,
                     tracker_metadata=tracker_metadata_prev,
+                    tracker_obj_scores_global=tracker_obj_scores_global,
                 )
             else:
                 # if warm-up is not complete, we don't remove any objects
@@ -984,18 +1132,133 @@ class Sam3VideoBase(nn.Module):
             and len(trk_id_to_max_iou_high_conf_det) > 0
         )
 
-        # Recondition if periodic or IoU condition met
-        if should_recondition_periodic or should_recondition_iou:
+        # Optional EADR: Unambiguous 1-to-1 detector-tracker drift-mismatch reconditioning
+        mismatch_recond_map: Dict[int, int] = {}
+        if (
+            self.mismatch_recondition_enable
+            and self.rank == 0
+            and len(self._last_mismatch_recond_candidates) > 0
+        ):
+            rk0_meta = tracker_metadata_new.get("rank0_metadata", {})
+            last_recond_map = rk0_meta.setdefault("last_recond_frame_idx", {})
+            suppressed_now = rk0_meta.get("suppressed_obj_ids", {}).get(
+                frame_idx, set()
+            )
+            obj_ids_list = [int(x) for x in tracker_metadata_prev["obj_ids_all_gpu"]]
+            for cand_obj_id, (cand_det_idx, _cand_iou, cand_score) in (
+                self._last_mismatch_recond_candidates.items()
+            ):
+                if (
+                    cand_obj_id in obj_ids_newly_removed
+                    or cand_obj_id in suppressed_now
+                ):
+                    continue
+                prev_recond_f = last_recond_map.get(cand_obj_id, -999999)
+                if abs(frame_idx - prev_recond_f) < self.mismatch_recondition_cooldown:
+                    continue
+                if cand_obj_id not in obj_ids_list:
+                    continue
+                trk_idx = obj_ids_list.index(cand_obj_id)
+                trk_mask_low = tracker_low_res_masks_global[trk_idx]
+                trk_area = float((trk_mask_low > 0).sum().item())
+                det_mask_raw = det_out["mask"][cand_det_idx : cand_det_idx + 1]
+                if det_mask_raw.shape[-2:] != trk_mask_low.shape[-2:]:
+                    det_mask_low = F.interpolate(
+                        det_mask_raw.unsqueeze(1).float(),
+                        size=trk_mask_low.shape[-2:],
+                        mode="bilinear",
+                        align_corners=False,
+                    ).squeeze(1)[0]
+                else:
+                    det_mask_low = det_mask_raw[0]
+                det_area = float((det_mask_low > 0).sum().item())
+                if det_area <= 0:
+                    continue
+                area_ratio = det_area / max(trk_area, 1.0)
+                trk_prob = float(
+                    torch.sigmoid(tracker_obj_scores_global[trk_idx]).item()
+                )
+                # Guard against replacing a high-confidence full tool mask with a tiny partial fragment
+                if (
+                    area_ratio >= self.mismatch_recondition_min_area_ratio
+                    or trk_prob < 0.85
+                    or (area_ratio <= 0.35 and cand_score >= 0.80)
+                ):
+                    mismatch_recond_map[cand_obj_id] = cand_det_idx
+
+        should_recondition_mismatch = len(mismatch_recond_map) > 0
+
+        # Recondition if periodic, bbox-IoU, or drift-mismatch condition met
+        if (
+            should_recondition_periodic
+            or should_recondition_iou
+            or should_recondition_mismatch
+        ):
+            active_recond_map = {}
+            if should_recondition_periodic or should_recondition_iou:
+                active_recond_map.update(trk_id_to_max_iou_high_conf_det)
+            if should_recondition_mismatch:
+                active_recond_map.update(mismatch_recond_map)
+            mismatch_id_set = set(mismatch_recond_map.keys())
             self._recondition_masklets(
                 frame_idx,
                 det_out,
-                # pyre-fixme[61]: `trk_id_to_max_iou_high_conf_det` is undefined, or
-                #  not always defined.
-                trk_id_to_max_iou_high_conf_det,
+                # pyre-fixme[6]: dict passed where typing says List[int]
+                active_recond_map,
                 tracker_states_local,
                 tracker_metadata_prev,
                 tracker_obj_scores_global,
+                ignore_low_tracker_score_ids=mismatch_id_set,
+                purge_window_ids=mismatch_id_set,
+                reverse=reverse,
             )
+            actually_recond = getattr(self, "_last_actually_reconditioned", {})
+            if self.rank == 0 and "rank0_metadata" in tracker_metadata_new:
+                last_recond_map = tracker_metadata_new["rank0_metadata"].setdefault(
+                    "last_recond_frame_idx", {}
+                )
+                for r_oid in actually_recond:
+                    last_recond_map[r_oid] = frame_idx
+
+            if self.record_reassoc_stats:
+                for r_oid in actually_recond:
+                    if r_oid in mismatch_id_set:
+                        self._reassoc_stats["mismatch_recond_count"] += 1
+                    elif should_recondition_iou and r_oid in reconditioned_obj_ids:
+                        self._reassoc_stats["bbox_iou_recond_count"] += 1
+                    else:
+                        self._reassoc_stats["periodic_recond_count"] += 1
+
+            # Optional EADR fix: synchronize `reconditioned_obj_ids` (for `build_outputs`)
+            # and `tracker_low_res_masks_global` BEFORE `_tracker_update_memories` runs so
+            # `_tracker_update_memories` does NOT overwrite `cond_frame_outputs[frame_idx]`
+            # with the stale pre-reconditioning tracker mask!
+            if (
+                self.sync_recondition_memory_and_output or should_recondition_mismatch
+            ) and len(actually_recond) > 0:
+                obj_ids_list = [
+                    int(x) for x in tracker_metadata_prev["obj_ids_all_gpu"]
+                ]
+                low_h, low_w = tracker_low_res_masks_global.shape[-2:]
+                for r_oid, r_didx in actually_recond.items():
+                    reconditioned_obj_ids.add(r_oid)
+                    tracker_update_plan["trk_id_to_max_iou_high_conf_det"][
+                        r_oid
+                    ] = r_didx
+                    if r_oid in obj_ids_list:
+                        t_idx = obj_ids_list.index(r_oid)
+                        d_mask = det_out["mask"][r_didx : r_didx + 1]
+                        d_low = F.interpolate(
+                            d_mask.unsqueeze(1).float(),
+                            size=(low_h, low_w),
+                            mode="bilinear",
+                            align_corners=False,
+                        ).squeeze(1)[0]
+                        tracker_low_res_masks_global[t_idx] = torch.where(
+                            d_low > 0,
+                            torch.tensor(10.0, dtype=tracker_low_res_masks_global.dtype, device=tracker_low_res_masks_global.device),
+                            torch.tensor(-10.0, dtype=tracker_low_res_masks_global.dtype, device=tracker_low_res_masks_global.device),
+                        )
 
         # Step 4: Run SAM2 memory encoder on the current frame's prediction masks
         # This is done on all GPUs
@@ -1016,6 +1279,26 @@ class Sam3VideoBase(nn.Module):
                             reverse,
                         )
                     )
+
+                # Optional EADR memory hygiene: prevent soft-suppressed zombie/absence
+                # tracks from encoding +10.0 foreground hallucinations into spatial memory
+                if (
+                    self.evidence_lifecycle_enable
+                    and self.suppress_zombie_memory_encode
+                    and self.rank == 0
+                    and "rank0_metadata" in tracker_metadata_new
+                ):
+                    sup_now = tracker_metadata_new["rank0_metadata"][
+                        "suppressed_obj_ids"
+                    ].get(frame_idx, set())
+                    if len(sup_now) > 0:
+                        obj_ids_list = [
+                            int(x) for x in tracker_metadata_prev["obj_ids_all_gpu"]
+                        ]
+                        for s_oid in sup_now:
+                            if int(s_oid) in obj_ids_list:
+                                s_idx = obj_ids_list.index(int(s_oid))
+                                tracker_low_res_masks_global[s_idx] = -10.0
 
             self._tracker_update_memories(
                 tracker_states_local,
@@ -1519,9 +1802,33 @@ class Sam3VideoBase(nn.Module):
         assert trk_masks.size(0) == len(trk_obj_ids), (
             f"trk_masks and trk_obj_ids should have the same length, {trk_masks.size(0)} vs {len(trk_obj_ids)}"
         )
+        self._last_mismatch_recond_candidates = {}
+        self._last_primary_matched_trk_ids = set()
+        self._last_trk_max_det_iou = {}
+
         if trk_masks.size(0) == 0:
-            # all detections are new
-            new_det_fa_inds = np.arange(det_masks.size(0))
+            # all detections are new (with optional EADR birth gate)
+            if self.empty_init_gate_mode == "strict":
+                new_det_fa_inds = np.nonzero(det_scores_np >= new_det_thresh)[0]
+            elif self.empty_init_gate_mode == "adaptive":
+                high_inds = np.nonzero(det_scores_np >= new_det_thresh)[0]
+                if len(high_inds) > 0:
+                    new_det_fa_inds = high_inds
+                elif det_masks.size(0) > 0:
+                    top_idx = int(np.argmax(det_scores_np))
+                    if det_scores_np[top_idx] >= self.empty_init_fallback_thresh:
+                        new_det_fa_inds = np.array([top_idx], dtype=np.int64)
+                    else:
+                        new_det_fa_inds = np.array([], np.int64)
+                else:
+                    new_det_fa_inds = np.array([], np.int64)
+            else:
+                new_det_fa_inds = np.arange(det_masks.size(0))
+
+            if self.record_reassoc_stats and self.empty_init_gate_mode != "off":
+                self._reassoc_stats["empty_init_filtered_dets"] += int(
+                    det_masks.size(0) - len(new_det_fa_inds)
+                )
             unmatched_trk_obj_ids = np.array([], np.int64)
             empty_trk_obj_ids = np.array([], np.int64)
             det_to_matched_trk_obj_ids = {}
@@ -1595,6 +1902,40 @@ class Sam3VideoBase(nn.Module):
         lazy_result._convert_to_numpy()
         realized = lazy_result._create_cpu_metadata(trk_obj_ids, det_masks)
 
+        if self.mismatch_recondition_enable or self.evidence_lifecycle_enable:
+            iou_mat = mask_iou(det_masks > 0, trk_masks > 0)  # (N, M)
+            iou_np = iou_mat.float().cpu().numpy()
+            n_det, n_trk = iou_np.shape
+            for m in range(n_trk):
+                self._last_trk_max_det_iou[int(trk_obj_ids[m])] = (
+                    float(iou_np[:, m].max()) if n_det > 0 else 0.0
+                )
+            if self.evidence_lifecycle_enable:
+                for d in range(n_det):
+                    m_best = int(np.argmax(iou_np[d]))
+                    if iou_np[d, m_best] >= self.lifecycle_confirm_iou_thresh:
+                        self._last_primary_matched_trk_ids.add(
+                            int(trk_obj_ids[m_best])
+                        )
+            if self.mismatch_recondition_enable:
+                min_iou = self.mismatch_recondition_min_iou
+                max_iou = self.mismatch_recondition_max_iou
+                for d in range(n_det):
+                    if float(det_scores_np[d]) < self.mismatch_recondition_det_score:
+                        continue
+                    trk_hits = np.nonzero(iou_np[d] >= min_iou)[0]
+                    if len(trk_hits) != 1:
+                        continue
+                    m_star = int(trk_hits[0])
+                    det_hits = np.nonzero(iou_np[:, m_star] >= min_iou)[0]
+                    if len(det_hits) != 1:
+                        continue
+                    pair_iou = float(iou_np[d, m_star])
+                    if min_iou <= pair_iou < max_iou:
+                        self._last_mismatch_recond_candidates[
+                            int(trk_obj_ids[m_star])
+                        ] = (int(d), pair_iou, float(det_scores_np[d]))
+
         return (
             realized.new_det_fa_inds,
             realized.unmatched_trk_obj_ids,
@@ -1627,6 +1968,7 @@ class Sam3VideoBase(nn.Module):
         unmatched_trk_obj_ids: npt.NDArray,
         rank0_metadata: Dict[str, Any],
         tracker_metadata: Dict[str, Any],
+        tracker_obj_scores_global: Optional[Tensor] = None,
     ):
         """Handle hotstart heuristics to remove unmatched or duplicated objects."""
         # obj_id --> first frame index where the object was detected
@@ -1647,35 +1989,95 @@ class Sam3VideoBase(nn.Module):
             else frame_idx + self.hotstart_delay
         )
 
-        # Step 1: log the frame index where each object ID first appears
-        for obj_id in new_det_obj_ids:
-            if obj_id not in obj_first_frame_idx:
-                obj_first_frame_idx[obj_id] = frame_idx
-            assert obj_id not in trk_keep_alive
-            trk_keep_alive[obj_id] = self.init_trk_keep_alive
+        if not self.evidence_lifecycle_enable:
+            # --- Official SAM 3.0 default path (100% unchanged) ---
+            # Step 1: log the frame index where each object ID first appears
+            for obj_id in new_det_obj_ids:
+                if obj_id not in obj_first_frame_idx:
+                    obj_first_frame_idx[obj_id] = frame_idx
+                assert obj_id not in trk_keep_alive
+                trk_keep_alive[obj_id] = self.init_trk_keep_alive
 
-        matched_trks = set()
-        # We use the det-->tracks list to check for matched objects. Otherwise, we need to compute areas to decide whether they're occluded
-        for matched_trks_per_det in det_to_matched_trk_obj_ids.values():
-            matched_trks.update(matched_trks_per_det)
-        for obj_id in matched_trks:
-            # NOTE: To minimize number of configurable params, we use the hotstart_unmatch_thresh to set the max value of trk_keep_alive
-            trk_keep_alive[obj_id] = min(
-                self.max_trk_keep_alive, trk_keep_alive[obj_id] + 1
-            )
-        for obj_id in unmatched_trk_obj_ids:
-            unmatched_frame_inds[obj_id].append(frame_idx)
-            # NOTE: To minimize number of configurable params, we use the hotstart_unmatch_thresh to set the min value of trk_keep_alive
-            # The max keep alive is 2x the min, means the model prefers to keep the prediction rather than suppress it if it was matched long enough.
-            trk_keep_alive[obj_id] = max(
-                self.min_trk_keep_alive, trk_keep_alive[obj_id] - 1
-            )
-        if self.decrease_trk_keep_alive_for_empty_masklets:
-            for obj_id in empty_trk_obj_ids:
+            matched_trks = set()
+            # We use the det-->tracks list to check for matched objects. Otherwise, we need to compute areas to decide whether they're occluded
+            for matched_trks_per_det in det_to_matched_trk_obj_ids.values():
+                matched_trks.update(matched_trks_per_det)
+            for obj_id in matched_trks:
+                # NOTE: To minimize number of configurable params, we use the hotstart_unmatch_thresh to set the max value of trk_keep_alive
+                trk_keep_alive[obj_id] = min(
+                    self.max_trk_keep_alive, trk_keep_alive[obj_id] + 1
+                )
+            for obj_id in unmatched_trk_obj_ids:
+                unmatched_frame_inds[obj_id].append(frame_idx)
                 # NOTE: To minimize number of configurable params, we use the hotstart_unmatch_thresh to set the min value of trk_keep_alive
+                # The max keep alive is 2x the min, means the model prefers to keep the prediction rather than suppress it if it was matched long enough.
                 trk_keep_alive[obj_id] = max(
                     self.min_trk_keep_alive, trk_keep_alive[obj_id] - 1
                 )
+            if self.decrease_trk_keep_alive_for_empty_masklets:
+                for obj_id in empty_trk_obj_ids:
+                    # NOTE: To minimize number of configurable params, we use the hotstart_unmatch_thresh to set the min value of trk_keep_alive
+                    trk_keep_alive[obj_id] = max(
+                        self.min_trk_keep_alive, trk_keep_alive[obj_id] - 1
+                    )
+        else:
+            # --- EADR Evidence-Aware Lifecycle Path ---
+            exclusive_match_count = rank0_metadata.setdefault(
+                "exclusive_match_count", defaultdict(int)
+            )
+            unmatched_streak = rank0_metadata.setdefault(
+                "unmatched_streak", defaultdict(int)
+            )
+            for obj_id in new_det_obj_ids:
+                if obj_id not in obj_first_frame_idx:
+                    obj_first_frame_idx[obj_id] = frame_idx
+                assert obj_id not in trk_keep_alive
+                trk_keep_alive[obj_id] = self.lifecycle_init_keep_alive
+                exclusive_match_count[obj_id] = 1
+                unmatched_streak[obj_id] = 0
+
+            empty_set = {int(x) for x in empty_trk_obj_ids}
+            primary_matched = self._last_primary_matched_trk_ids
+            existing_ids = list(tracker_metadata.get("obj_ids_all_gpu", []))
+            trk_prob_map: Dict[int, float] = {}
+            if (
+                tracker_obj_scores_global is not None
+                and tracker_obj_scores_global.numel() == len(existing_ids)
+            ):
+                probs_list = tracker_obj_scores_global.float().sigmoid().cpu().tolist()
+                trk_prob_map = {
+                    int(oid): float(p) for oid, p in zip(existing_ids, probs_list)
+                }
+
+            for obj_id in existing_ids:
+                if obj_id in removed_obj_ids:
+                    continue
+                oid_int = int(obj_id)
+                if oid_int in primary_matched:
+                    exclusive_match_count[obj_id] += 1
+                    unmatched_streak[obj_id] = 0
+                    trk_keep_alive[obj_id] = min(
+                        self.lifecycle_max_keep_alive,
+                        max(trk_keep_alive[obj_id], 0) + self.lifecycle_match_bonus,
+                    )
+                elif oid_int not in empty_set:
+                    unmatched_frame_inds[obj_id].append(frame_idx)
+                    unmatched_streak[obj_id] += 1
+                    trk_prob = trk_prob_map.get(oid_int, 1.0)
+                    is_confirmed_highconf = (
+                        exclusive_match_count[obj_id] > self.lifecycle_min_confirm_hits
+                        and trk_prob >= self.lifecycle_highconf_hold_prob
+                    )
+                    if not is_confirmed_highconf:
+                        trk_keep_alive[obj_id] = max(
+                            self.lifecycle_min_keep_alive, trk_keep_alive[obj_id] - 1
+                        )
+                else:
+                    unmatched_streak[obj_id] += 1
+                    if self.lifecycle_decay_on_empty or self.decrease_trk_keep_alive_for_empty_masklets:
+                        trk_keep_alive[obj_id] = max(
+                            self.lifecycle_min_keep_alive, trk_keep_alive[obj_id] - 1
+                        )
 
         # Step 2: removed tracks that has not matched with detections for `hotstart_unmatch_thresh` frames with hotstart period
         # a) add unmatched frame indices for each existing object ID
@@ -1738,6 +2140,56 @@ class Sam3VideoBase(nn.Module):
                         f"Removing object {obj_id} at frame {frame_idx} "
                         f"since it overlaps with another track {first_obj_id} at frames: {frame_indices}"
                     )
+
+        if self.evidence_lifecycle_enable:
+            exclusive_match_count = rank0_metadata["exclusive_match_count"]
+            unmatched_streak = rank0_metadata["unmatched_streak"]
+            empty_set = {int(x) for x in empty_trk_obj_ids}
+            existing_ids = list(tracker_metadata.get("obj_ids_all_gpu", []))
+            trk_prob_map = {}
+            if (
+                tracker_obj_scores_global is not None
+                and tracker_obj_scores_global.numel() == len(existing_ids)
+            ):
+                probs_list = tracker_obj_scores_global.float().sigmoid().cpu().tolist()
+                trk_prob_map = {
+                    int(oid): float(p) for oid, p in zip(existing_ids, probs_list)
+                }
+
+            for obj_id in existing_ids:
+                if obj_id in removed_obj_ids or obj_id in obj_ids_newly_removed:
+                    continue
+                age = abs(frame_idx - obj_first_frame_idx.get(obj_id, frame_idx))
+                streak = unmatched_streak.get(obj_id, 0)
+                hits = exclusive_match_count.get(obj_id, 0)
+                if (
+                    age >= self.lifecycle_probation_frames
+                    and hits <= self.lifecycle_min_confirm_hits
+                    and streak >= self.lifecycle_probation_unmatch_streak
+                ):
+                    obj_ids_newly_removed.add(obj_id)
+                    if self.record_reassoc_stats:
+                        self._reassoc_stats["probation_removed_tracks"] += 1
+                    continue
+
+                if int(obj_id) not in empty_set:
+                    trk_prob = trk_prob_map.get(int(obj_id), 1.0)
+                    is_confirmed_highconf = (
+                        hits > self.lifecycle_min_confirm_hits
+                        and trk_prob >= self.lifecycle_highconf_hold_prob
+                    )
+                    should_soft_suppress = (not is_confirmed_highconf) and (
+                        trk_keep_alive[obj_id] <= 0
+                        or (
+                            streak >= self.lifecycle_lowconf_unmatch_streak
+                            and trk_prob < self.lifecycle_lowconf_trk_prob
+                        )
+                        or streak >= self.lifecycle_max_unmatch_streak
+                    )
+                    if should_soft_suppress and obj_id not in suppressed_obj_ids:
+                        suppressed_obj_ids.add(obj_id)
+                        if self.record_reassoc_stats:
+                            self._reassoc_stats["zombie_soft_suppressed_frames"] += 1
 
         removed_obj_ids.update(obj_ids_newly_removed)
         return obj_ids_newly_removed, rank0_metadata

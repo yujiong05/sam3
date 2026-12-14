@@ -1,0 +1,17 @@
+seq_id,dataset,surgery_id,source_path,target_class,target_name,distractor_class,distractor_name,num_frames,fps_eval,difficulty_tags,split
+cholec_v01_00160,CholecSeg8k,video01,archive/video01/video01_00160,31,grasper,-1,none,80,25.0,"occlusion_reappear;gap5",screening
+cholec_v01_14859,CholecSeg8k,video01,archive/video01/video01_14859,31,grasper,32,l_hook,80,25.0,"dual_instrument;distractor",screening
+cholec_v01_28900,CholecSeg8k,video01,archive/video01/video01_28900,31,grasper,32,l_hook,80,25.0,"dual_instrument;occlusion_reappear;gap3",screening
+cholec_v12_19500,CholecSeg8k,video12,archive/video12/video12_19500,31,grasper,32,l_hook,80,25.0,"dual_instrument;small_target",screening
+cholec_v12_19580,CholecSeg8k,video12,archive/video12/video12_19580,31,grasper,32,l_hook,80,25.0,"dual_instrument;distractor",screening
+cholec_v20_03260,CholecSeg8k,video20,archive/video20/video20_03260,31,grasper,32,l_hook,80,25.0,"dual_instrument;distractor",screening
+cholec_v25_00162,CholecSeg8k,video25,archive/video25/video25_00162,31,grasper,-1,none,80,25.0,"normal;single_instrument",screening
+cholec_v26_01935,CholecSeg8k,video26,archive/video26/video26_01935,31,grasper,-1,none,80,25.0,"occlusion_reappear;absence_frames",screening
+cholec_v26_02095,CholecSeg8k,video26,archive/video26/video26_02095,31,grasper,-1,none,80,25.0,"severe_occlusion;long_gap31",screening
+cholec_v27_00240,CholecSeg8k,video27,archive/video27/video27_00240,31,grasper,-1,none,80,25.0,"late_entry;absence_prefix",screening
+cholec_v48_00561,CholecSeg8k,video48,archive/video48/video48_00561,31,grasper,-1,none,80,25.0,"normal;single_instrument",screening
+cholec_v55_00508,CholecSeg8k,video55,archive/video55/video55_00508,31,grasper,32,l_hook,80,25.0,"dual_instrument;distractor",screening
+sar_v34_cls1,SAR-RARP50,sar_video34,创新点/research_outputs/dataset_audit/downloads/SAR-RARP50__video_34.zip,1,tool_clasp,2,tool_wrist,101,1.0,"long_horizon_101s;robotic;continuous",screening
+sar_v34_cls3,SAR-RARP50,sar_video34,创新点/research_outputs/dataset_audit/downloads/SAR-RARP50__video_34.zip,3,tool_shaft,1,tool_clasp,101,1.0,"long_horizon_101s;robotic;gaps9",screening
+sar_v34_cls4,SAR-RARP50,sar_video34,创新点/research_outputs/dataset_audit/downloads/SAR-RARP50__video_34.zip,4,suturing_needle,1,tool_clasp,101,1.0,"long_horizon_101s;robotic;gaps9;small_target",screening
+sar_v34_cls8,SAR-RARP50,sar_video34,创新点/research_outputs/dataset_audit/downloads/SAR-RARP50__video_34.zip,8,suction_tool,1,tool_clasp,101,1.0,"long_horizon_101s;robotic;severe_gaps11",screening
