@@ -874,12 +874,21 @@ class Sam3ImageOnVideoMultiGPU(Sam3Image):
             vision_pos_enc = feats["vision_pos_enc"]
 
         # trim the detector output to only include the necessary keys
-        out_local = {
+        trimmed_out = {
             "pred_logits": out_local["pred_logits"],
             "pred_boxes": out_local["pred_boxes"],
             "pred_boxes_xyxy": out_local["pred_boxes_xyxy"],
             "pred_masks": out_local["pred_masks"],
         }
+        if getattr(self, "include_semantic_seg_in_buffer", False):
+            if "semantic_seg" in out_local and out_local["semantic_seg"] is not None:
+                trimmed_out["semantic_seg"] = out_local["semantic_seg"].to(torch.bfloat16)
+            if (
+                "presence_logit_dec" in out_local
+                and out_local["presence_logit_dec"] is not None
+            ):
+                trimmed_out["presence_logit_dec"] = out_local["presence_logit_dec"]
+        out_local = trimmed_out
 
         # gather the results: after this step, each GPU will receive detector outputs on
         # all frames in the chunk and store them in `multigpu_buffer`

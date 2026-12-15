@@ -1,0 +1,106 @@
+experiment_name: p6_detector_semantic_masklet_synergy
+branch: bench/detector-semantic-masklet-synergy
+checkpoint: checkpoints/sam3.pt
+checkpoint_sha256: 9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E
+manifest: experiments/screening/dataset_manifest.csv
+output_json: experiments/screening/results/p6_detector_semantic_masklet_synergy.json
+cache_dir: experiments/screening/results/_p6_cache
+
+cholec_target_classes: [31, 32]
+seed: 42
+bootstrap_iters: 5000
+
+prompts:
+  positive_union:
+    - "tool"
+    - "surgical instrument"
+  hard_negative:
+    - "scissors"
+    - "cat"
+
+# Pre-registered first-principles hyperparameters (zero screening-set tuning)
+dhsms_defaults:
+  sem_pres_thresh: 0.0
+  sem_promo_logit_thresh: 1.5
+  sem_spawn_pix_logit: 1.5
+  sem_spawn_mean_logit: 2.5
+  sem_spawn_min_area: 64
+  sem_spawn_max_area_frac: 0.35
+  sem_spawn_max_overlap_frac: 0.20
+  sem_spawn_max_per_frame: 2
+  sem_spawn_anchor_mode: "pres_and_active"
+  sem_refine_pix_logit: 0.5
+  sem_refine_add_weight: 0.5
+  sem_refine_neg_weight: 0.25
+  sem_refine_max_area_ratio: 3.0
+  sem_drift_bg_thresh: 2.0
+  sem_drift_gamma: 0.5
+  sem_drift_max_pen: 6.0
+
+variants:
+  - name: B0_official
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "off"
+    flags: {}
+
+  - name: B1_lower_birth_0.50
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.50
+    mode: "off"
+    flags: {}
+
+  - name: B2_lower_det_0.35
+    score_threshold_detection: 0.35
+    new_det_thresh: 0.50
+    mode: "off"
+    flags: {}
+
+  - name: B3_segearth_union
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "segearth_union"
+    flags: {}
+
+  - name: A1_sem_birth_promo
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "custom"
+    flags:
+      sem_birth_promo_enable: true
+
+  - name: A2_sem_residual_spawn
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "custom"
+    flags:
+      sem_residual_spawn_enable: true
+
+  - name: A3_sem_mask_refine
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "custom"
+    flags:
+      sem_mask_refine_enable: true
+
+  - name: A4_sem_drift_atten
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "custom"
+    flags:
+      sem_drift_atten_enable: true
+
+  - name: A5_dhsms_spawn_refine
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "custom"
+    flags:
+      sem_birth_promo_enable: true
+      sem_residual_spawn_enable: true
+      sem_mask_refine_enable: true
+
+  - name: A6_dhsms_full
+    score_threshold_detection: 0.50
+    new_det_thresh: 0.70
+    mode: "dhsms_full"
+    flags: {}
