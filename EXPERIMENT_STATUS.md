@@ -31,6 +31,7 @@
 | Round 3 (EADR) | `p3_reassociation_surgical_recond`<br>`bench/reassociation-surgical-recond` (`35c09d9`) | 检测-追踪耦合层同步重条件化修复 + 失配重条件化 + 证据生命周期校准（`Sam3VideoBase`） | 全量 13 视频 / 9 手术 (`prompt="tool"`, 8 组消融) + 历史 5 手术 + 次级提示词 (`"surgical instrument"`, 7 视频) + 无缓存 E2E | 零训练/负显存开销（无缓存 E2E 降 `47 MiB`、提速 `+9.6%`）；历史 5 手术 `A3` `0.8513` (`+0.51`, 零退化, `AbsFP 16.67%→0%`, 超 SC-AMG P3 `0.8501`)、`A5` `0.8523`；次级提示词 `A2` `+1.00`、`A3` `+0.19` 均零退化；全量 13 视频 `A5` 显著胜官方内置启发式 `B2` (`+1.51` Seq / `+1.05` Surg, CI 严格为正) 且 `AbsFP 7.97%→3.26%`，但相对 `B0` 净增偏小且跨零（`Seq +0.18`, `Surg +0.36`），`A1` 有害、`A2` 在 `B0>>B1` 序列覆写健康轨迹致 `v01_28900 -2.88`、`sar_v34 -0.99` | **`REVISE`** | [p3_reassociation_surgical_recond.md](experiments/screening/reports/p3_reassociation_surgical_recond.md) |
 | Round 4 (CPPC) | `p4_detector_presence_calibration`<br>`bench/detector-presence-calibration` (`4d75258`) | 检测器反事实低通无前景存在头先验校准（`Sam3Image` + `Sam3VideoBase`，与 SC-AMG / EADR 100% 正交） | 全量 13 视频 / 9 手术 / 1,061 帧 × 7 提示词（Track A 检测器 × 8 变体 + Track B 端到端视频 × 6 变体）+ 无缓存实流验证 | 零训练/零标注/+7~53 MiB 峰值显存；主推 `A3_cppc_lowpass_ema`：端到端 `"surgical instrument"` `0.5247→0.8229` (`+29.82`, 95% CI `[+0.1174, +0.4983]`, SAR `0→0.4911`; Track A `13/0/0` 完胜且 `AbsFP 0.0%`)、`"surgical tool"` `0.4742→0.8502` (`+37.60`, `12/0/1` 零退化, 超原生 `"tool"` 基线 `0.8442`, SAR `0→0.6798`)、`"surgical grasper"` `0.1106→0.4461` (`+33.55`, `8/0/5` 零退化)；统计显著胜域无关中灰 `A1` 与常量偏置 `B2`；域内 `"tool"` 零退化（`A2 +0.09`）；硬负概念 `"scissors"` 几乎零新增误报（`-0.19` vs `B2 -29.22` / `B1 -39.31`），`"cat"` `0/1061` 误报 | **`KEEP`**（保留 `A3_ema` 主方案 + `A2` 单探测轻量方案） | [p4_detector_presence_calibration.md](experiments/screening/reports/p4_detector_presence_calibration.md) |
 | Round 5 (TG-MHD) | `p5_tracker_multimask_disambig`<br>`bench/tracker-multimask-disambig` (`efe725b`) | 追踪器解码 3 候选多掩码因果时序-粒度假设消歧与 `obj_ptr` 同步（`Sam3TrackerBase` + `Sam3TrackerPredictor`） | Protocol 0 (全量 16 序列 × 10 组消融含闭环 Oracle) + Protocol 3 (`prompt="tool"`, 5 手术 + SAR `video_34` × 3 变体) | 零训练/零额外显存（`1.255 GiB`）；闭环 3 候选 Oracle 显著高于基线（`0.7519→0.8207`, `+6.89`, SAR `+24.45`），但逐帧取证证实 80%+ SAR Oracle 空间系新入画同类机械臂与单目标 VOS 追踪器的语义并集错配；真实单实例目标（如 `sar_v34_cls4` 缝合针）存在 `5×–11×` 合法视面积动态变化，致全部因果变体均劣于基线：`A1` `0.7483` (`-0.35`), `A4` `0.7334` (`-1.85`, 手术 CI `[-0.0229,-0.0064]` 严格为负, `cls4 -25.35`, `OvPrec 21.9%`), `A5(no_ptr_sync)` `0.7179` (`-3.39`)；P3 同样一致退化（`0.8272→0.8223/0.8204`） | **`REJECT`**（已证伪，淘汰） | [p5_tracker_multimask_disambig.md](experiments/screening/reports/p5_tracker_multimask_disambig.md) |
+| Round 6 (DH-SMS) | `p6_detector_semantic_masklet_synergy`<br>`bench/detector-semantic-masklet-synergy` (`10a1c76`) | 检测-追踪接口存在锚定双头语义-掩码轨迹协同（`Sam3ImageOnVideoMultiGPU` + `Sam3VideoBase`，与 `CPPC` / `SC-AMG` 100% 正交） | 全量 13 视频 / 9 手术 / 1,061 帧 × 4 提示词（`"tool"`, `"surgical instrument"`, `"scissors"`, `"cat"`）× 10 组消融（含 `B1/B2` 降阈值与 `B3` SegEarth-OV3 像素并集对照）+ 无缓存实流验证 | 零训练/零额外主干 FLOPs/实流仅 `+0.2–12.7 MiB` 显存；主推 `A6_dhsms_full`：域内 `"tool"`（`CPPC` 零增益区）`0.8441→0.8656` (`+2.15`, CI `[+0.0069,+0.0386]`, `10/2/1`, `Surg +2.05`, `Cholec +2.39`, `v12_19500 +9.30` / 实流 `+10.02`)；`"surgical instrument"` `0.5248→0.5489` (`+2.42`, CI `[+0.0014,+0.0541]`, `8/0/5` 零退化, `Surg +2.24`)；硬负 `"scissors"` 严格 `0.4602` (`+0.0000`, `0/0/13` vs `B3 -0.92` / `SAR -6.93`)，`"cat"` `0/1061` 误报；`A4` 在 `sar_v34` 略降 `-0.73`（无 `A4` 的 `A5/A3` 为 `0.7372`, `+0.11`） | **`KEEP`**（保留 `A6` 主方案 + `A5`/`A3` 机器人安全/极简消融变体） | [p6_detector_semantic_masklet_synergy.md](experiments/screening/reports/p6_detector_semantic_masklet_synergy.md) |
 
 > 各轮代码、配置文件与完整结果 JSON 分别留存在对应实验分支：
 > - P1 代码与结果：`bench/memory-window-repair` (`174b8dd`) — `experiments/screening/results/p1_memory_window_repair.json`
@@ -38,10 +39,11 @@
 > - Round 3 EADR 代码与结果：`bench/reassociation-surgical-recond` (`35c09d9`) — `experiments/screening/results/p3_reassociation_surgical_recond.json`
 > - Round 4 CPPC 代码与结果：`bench/detector-presence-calibration` (`4d75258`) — `experiments/screening/results/p4_detector_presence_calibration.json`
 > - Round 5 TG-MHD 代码与结果：`bench/tracker-multimask-disambig` (`efe725b`) — `experiments/screening/results/p5_tracker_multimask_disambig.json`
+> - Round 6 DH-SMS 代码与结果：`bench/detector-semantic-masklet-synergy` (`10a1c76`) — `experiments/screening/results/p6_detector_semantic_masklet_synergy.json`
 
 ---
 
-## 3. 已完成实验核心结论汇总（P1 / SC-AMG / 独立盲测 / EADR / CPPC / TG-MHD）
+## 3. 已完成实验核心结论汇总（P1 / SC-AMG / 独立盲测 / EADR / CPPC / TG-MHD / DH-SMS）
 
 ### 3.1 P1：纠偏后残留记忆污染与窗口记忆修复（`REVISE`）
 - **定位的真实缺陷：** 官方 `Sam3TrackerPredictor._clear_non_cond_mem_around_input()` 仅清理 `output_dict_per_obj`，遗漏了 `propagate_in_video()` 实际读取的共享字典 `output_dict`，导致纠偏后仍有 23.5% 空间记忆与 47.7% `obj_ptr` 读自滞后污染窗口。
@@ -82,6 +84,13 @@
 - **逐帧取证揭示的两条根本物理原因：** （1）超过 80% 的 SAR 多掩码 Oracle 空间来自语义类标注中第 2/3 根同类机械臂新入画（如 `sar_v34_cls3` `f=5` 真值从 `120k` 突增至 `303k`），官方默认槽忠实追踪原有单实例（`pIoU=0.945, tIoU=0.801`），单目标追踪器在因果几何上不应吞并新入画实例；（2）内镜/机器人手术单实例真实 2D 视面积因镜头推拉与遮挡存在 `5×–11×` 合法变化（`sar_v34_cls4` 缝合针从 `27,725 px` 自然缩至 `2,578 px`），锚定尺度先验反而强选膨胀错误假设致 `cls4` 暴跌 `-25.35` 且 `AbsFP` 翻倍至 `73.7%`。真实单实例 CholecSeg8k 的闭环 Oracle 空间仅 `+1.03` J&F，不值得无条件覆写 `iou_prediction_head`。
 - **附带架构实证与新方向线索：** （1）消融证实修改掩码假设时**必须同步切换 `sam_output_token`（`obj_ptr`）**（`A4 0.7334` vs `A5_no_ptr_sync 0.7179`, SAR `-5.31`）；（2）本轮只读源码探测（`Probe 2`）意外发现 `UniversalSegmentationHead.semantic_seg` 密集语义头被 `Sam3ImageOnVideoMultiGPU` 每帧算完即丢弃，抽测显示其在 SAR `"tool"` 上达 `0.8762` IoU（原生实例头仅 `0.2094`）、`v12_19500` `"tool"` 达 `0.9313`（实例头 `0.8735`）、双器械 `v55_00508` `"surgical grasper"` 达 `0.7143`（实例头 `0.0000`），但缺少存在头门控，构成极有价值的下一轮独立检测器创新候选。
 
+### 3.7 Round 6 DH-SMS：存在锚定双头语义-掩码轨迹协同（`KEEP`）
+- **定位的官方架构浪费与文献差异边界：** `UniversalSegmentationHead.semantic_seg`（`288×288` 文本条件密集语义头）每帧以零额外 FLOPs 计算却被 `Sam3ImageOnVideoMultiGPU` 直接丢弃。前置端到端错误解剖证实：在 `"tool"`（`CPPC` 零增益区间）下，双器械片段 `v12_19500`/`v12_19580` 分别有 `41.2%`/`23.1%` 漏检像素被 `semantic_seg` 捕获而无 DETR 查询 $\ge 0.35$，且追踪器 `FP` 中有 `14%–50%` 被 `semantic_seg < 0` 否决；同时帕累托预检证实单纯标量查询重打分无法脱离朴素降阈值曲线。与静态遥感单图 OVSS 方法 **SegEarth-OV3**（存在门控像素 `max`，无离散轨迹 ID）不同，DH-SMS 面向**流式视频多目标掩码轨迹追踪**，包含 4 个可独立开关的因果子机制：`A1` 语义验证 DETR 新生提权、`A2` 存在锚定未覆盖语义残差提案（经原生 `hotstart` 时序确认）、`A3` 防粘连局部连通域掩码精修（入 SAM 2 记忆库前补全杆部/尖端）、`A4` 单侧强负背景语义漂移衰减（仅 $S_t < -2.0$ 生效，前景与不确定区零扰动）。
+- **全量筛选与实流验证结论（13 视频 / 9 手术 / 1,061 帧 × 4 提示词 × 10 变体）：**
+  1. **域内 `"tool"` 与临床 `"surgical instrument"` 双提示统计显著增益：** 主推 `A6_dhsms_full` 在 `"tool"` 上将 `Seq J&F` 由 `0.8441→0.8656`（`+2.15`, 95% CI `[+0.0069,+0.0386]`, `10/2/1`）、`Surg J&F` 由 `0.8464→0.8669`（`+2.05`, CI `[+0.0055,+0.0380]`, `8/1/0`）、`Cholec` 由 `0.8531→0.8770`（`+2.39`，其中 `v12_19500 +9.30`, `v48_00561 +4.73`, `v55_00508 +4.54`, `v12_19580 +4.38`, `v01_00160 +3.71`）；在 `"surgical instrument"`（未开 `CPPC`）上由 `0.5248→0.5489`（`+2.42`, CI `[+0.0014,+0.0541]`, **`8/0/5` 零退化**）、`Surg J&F` 由 `0.5994→0.6219`（`+2.24`, **`7/0/2` 零退化**）。单体消融证实 `A3` 为最大核心驱动（`"tool"` `+1.51` Seq / `+1.42` Surg，CI 均严格为正）。
+  2. **硬负安全显著优于直接文献基线与降阈值对照：** `"scissors"` 上 `A6` 保持精确 `0.4602`（`+0.0000`, `0/0/13` 零退化），而 `B3_segearth_union` 跌 `-0.92`（`SAR 0.9208→0.8515`, `-6.93`）、`B2_lower_det_0.35` 跌 `-0.58`；`"cat"` 全量 `0/1061` 误报、零触发；缺席帧假阳性率零增加。
+  3. **实流低开销与诚实边界：** 无缓存实流验证（`v12_19500`, `v48_00561`）证实缓存-实流差仅 `0.0001`（`v12_19500` 实流净增 `+10.02` J&F，且消除 `v48_00561` 官方基线在插值核切换下 `4.62` pts 的脆弱抖动），峰值显存仅增 `+0.2–12.7 MiB`、耗时增 `+0.5%–7.7%`。局限在于：（a）闭环 `A4` 在长程机器人 `sar_v34` 上对暗部极细器械略微过修（`-0.73`，而无 `A4` 的 `A5`/`A3` 为 `0.7372`, `+0.11`）；（b）在纯并集 J&F 口径下 `A6` 相对 `B3_segearth_union` 的均值优势较温和且 CI 跨零（`"tool"` `+0.32`, `9/4` 胜负），后续论文须结合逐实例 HOTA/IDF1 与独立盲测以凸显离散掩码轨迹相对无 ID 像素并集的本质优势。
+
 ---
 
 ## 4. 已验证的工程避坑清单（本地 RTX 4050 / 6 GiB）
@@ -93,16 +102,14 @@
 
 ---
 
-## 5. 下一轮（Round 6）推荐候选实验优先级
+## 5. 下一轮（Round 7）推荐候选实验优先级
 
-> 严格遵守“一次只验证一个主要改进、从最新 `research/docs` 创建独立 `bench/*` 或 `integration/*` 分支”原则：
+> 截至 Round 6，已筛选出 **3 项分别位于检测器存在头、检测-追踪双头接口、追踪器记忆库且 100% 正交的 `KEEP` 模块**：**Round 4 `CPPC`** + **Round 6 `DH-SMS`** + **Round 2 `SC-AMG`**。严格遵守“一次只验证一个主要改进 / 先冻结盲测再跨层整合”原则：
 
-1. **CPPC 冻结独立盲测与 `CPPC × SC-AMG` 跨层 2×2 正交整合（最高优先级）：**
-   - 首先沿用 `bench/detector-presence-calibration` (`4d75258`) 零改动冻结配置，在 9 台 CholecSeg8k 独立盲测手术（含 `video09` 全空零器械负控手术！）上执行单次端到端盲测，严格检验跨手术泛化与纯阴性手术 `0%` 假阳性率；
-   - 随后从 `research/docs` 创建 `integration/cppc-scamg` 分支，将已通过验证的 **Round 4 检测器层 `CPPC`** 与 **Round 2 追踪器记忆层 `SC-AMG`** 执行严格 `Baseline / +CPPC / +SC-AMG / +CPPC+SC-AMG` 2×2 正交消融，验证前端临床医学词精准检出与后端长时序防幻觉抗漂移的互补协同效应。
-2. **新发现独立检测器候选：`bench/detector-semantic-instance-fusion`（存在头门控下的密集语义-实例双头融合）：**
-   - 针对 Round 5 前置只读诊断（`Probe 2`）发现的源码级浪费——`UniversalSegmentationHead.semantic_seg` 每帧零额外算力产出高召回密集语义图（SAR `"tool"` `0.8762` vs 实例头 `0.2094`，双器械 `"surgical grasper"` `0.7143` vs `0.0000`）却被 `Sam3ImageOnVideoMultiGPU` 直接丢弃——研究以存在头/已校准存在头为全局门控，将 `semantic_seg` 用于补全漏检实例、精修残缺检测掩码或引导细粒度器械分离（同时严格评测缺席帧与 `"scissors"`/`"cat"` 负概念安全性）。
-3. **P3-Rev（EADR-v2）：`bench/reassociation-eadr-v2`（有针对性修订 Round 3）**
-   - 彻底移除有害的 `A1_birth_gate`；保留 `sync_recondition_memory_and_output` 覆写修复与 `A3` 证据生命周期（收紧弱存在软抑至 `trk_prob < 0.68 / 3 帧` 滞回）；为 `A2` 失配重条件化增加**非对称扩张与追踪器退化护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时触发），消除 `v01_28900` 与 `sar_v34_cls1` 退化，检验能否升级为 `KEEP` 并探索三层（`CPPC + EADR-v2 + SC-AMG`）联动。
-4. **长程跨术式数据扩展与细粒度文本语义增强：**
-   - 后续补充更多 SAR-RARP50 官方测试归档或 PhaKIR 长时序手术序列后，沿用冻结 `CPPC` 与 `SC-AMG` 配置做长程多空窗跨术式盲测；针对 `"surgical grasper"` 等视觉 LLR 本身偏弱的细粒度词，后续可评估轻量视觉-语言原型融合或低秩微调（须先确认算力预算）。
+1. **三项 `KEEP` 模块的冻结独立盲测与跨层正交整合（最高优先级）：**
+   - 沿用 `bench/detector-presence-calibration` (`4d75258`) 与 `bench/detector-semantic-masklet-synergy` (`10a1c76`) 的零改动冻结配置，在 9 台 CholecSeg8k 独立盲测手术（含 `video09` 全空零器械负控手术）上分别执行单次端到端盲测，严格检验跨手术泛化与纯阴性手术 `0%` 假阳性率；
+   - 随后从 `research/docs` 创建 `integration/cppc-dhsms-scamg` 分支，执行严格正交因子消融（`Baseline / +CPPC / +DH-SMS / +SC-AMG / 两两组合 / 全三层组合`），验证前端临床存在校准（`CPPC`）、中端语义-掩码轨迹协同（`DH-SMS`）与后端抗污染记忆门控（`SC-AMG`）的互补协同效应（特别观察 `CPPC` 解锁 `"surgical instrument"` 后对 `DH-SMS` 的放大作用，以及 `A5` vs `A6` 在长程机器人手术 `sar_v34` 上的权衡）。
+2. **P3-Rev（EADR-v2）：`bench/reassociation-eadr-v2`（有针对性修订 Round 3，可选独立备选）**
+   - 彻底移除有害的 `A1_birth_gate`；保留 `sync_recondition_memory_and_output` 覆写修复与 `A3` 证据生命周期（收紧弱存在软抑至 `trk_prob < 0.68 / 3 帧` 滞回）；为 `A2` 失配重条件化增加**非对称扩张与追踪器退化护栏**（仅在 `trk_prob < 0.85` 或 `det_area >= 1.15 * trk_area & det_score >= 0.75` 时触发），消除 `v01_28900` 与 `sar_v34_cls1` 退化，检验能否升级为 `KEEP`。
+3. **长程跨术式数据扩展、逐实例 ID 评估与细粒度文本语义增强：**
+   - 后续补充更多 SAR-RARP50 官方测试归档、Ref-EndoVis17/18 原片或 PhaKIR 长时序手术序列后，沿用冻结配置补测长程多空窗跨术式泛化及**逐实例 HOTA / IDF1**（进一步量化 `DH-SMS` 相对静态像素并集 `SegEarth-OV3` 的离散实例追踪优势）；针对 `"surgical grasper"` 等视觉 LLR 本身偏弱的细粒度词，后续可评估轻量视觉-语言原型融合或低秩微调（须先确认算力预算）。
