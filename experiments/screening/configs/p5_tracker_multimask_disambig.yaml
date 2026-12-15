@@ -1,0 +1,87 @@
+experiment_name: p5_tracker_multimask_disambig
+branch: bench/tracker-multimask-disambig
+checkpoint_path: checkpoints/sam3.pt
+manifest_path: experiments/screening/dataset_manifest.csv
+output_json: experiments/screening/results/p5_tracker_multimask_disambig.json
+
+# First-principles hyperparameters (fixed prior to screening; zero grid search on screening set)
+defaults:
+  multimask_disambig_w_iou: 0.35
+  multimask_disambig_w_temp: 0.40
+  multimask_disambig_w_scale: 0.25
+  multimask_disambig_temp_decay: 0.70
+  multimask_disambig_max_temp_gap: 8
+  multimask_disambig_scale_sigma: 1.0
+  multimask_disambig_anchor_beta: 0.50
+  multimask_disambig_ema_alpha: 0.15
+  multimask_disambig_min_cand_iou: 0.05
+  multimask_disambig_sync_obj_ptr: true
+
+protocol0_variants:
+  - name: B0_official
+    description: Official SAM 3.0 tracker (argmax pred IoU, TG-MHD off)
+    multimask_disambig_mode: "off"
+
+  - name: B1_fixed_k0
+    description: Static multimask slot k=0
+    multimask_disambig_mode: fixed
+    multimask_disambig_fixed_idx: 0
+
+  - name: B2_fixed_k1
+    description: Static multimask slot k=1
+    multimask_disambig_mode: fixed
+    multimask_disambig_fixed_idx: 1
+
+  - name: B3_fixed_k2
+    description: Static multimask slot k=2
+    multimask_disambig_mode: fixed
+    multimask_disambig_fixed_idx: 2
+
+  - name: A1_temp_only
+    description: Pred IoU + decayed temporal mask IoU (no scale prior)
+    multimask_disambig_mode: temp_only
+
+  - name: A2_scale_only
+    description: Pred IoU + anchor-calibrated log-scale consistency (no temporal IoU)
+    multimask_disambig_mode: scale_only
+
+  - name: A3_tg_mhd_no_anchor
+    description: Full TG-MHD without initial anchor tether (pure EMA scale, beta=0.0)
+    multimask_disambig_mode: tg_mhd
+    multimask_disambig_anchor_beta: 0.0
+
+  - name: A4_tg_mhd_full
+    description: Full TG-MHD (pred IoU + decayed temporal IoU + anchored scale + synced obj_ptr)
+    multimask_disambig_mode: tg_mhd
+    multimask_disambig_anchor_beta: 0.50
+    multimask_disambig_sync_obj_ptr: true
+
+  - name: A5_tg_mhd_no_ptr_sync
+    description: Full TG-MHD mask selection without syncing obj_ptr token
+    multimask_disambig_mode: tg_mhd
+    multimask_disambig_anchor_beta: 0.50
+    multimask_disambig_sync_obj_ptr: false
+
+  - name: Oracle_closed
+    description: Closed-loop 3-hypothesis GT oracle upper bound (with synced obj_ptr)
+    multimask_disambig_mode: oracle_closed
+
+protocol3:
+  text_prompt: tool
+  # Historical 5 CholecSeg8k surgeries (exact match to Baseline/P1/SC-AMG/EADR) + long-horizon SAR-RARP50
+  sequences:
+    - cholec_v01_28900
+    - cholec_v12_19500
+    - cholec_v25_00162
+    - cholec_v26_01935
+    - cholec_v55_00508
+    - sar_v34_cls1
+  variants:
+    - name: B0_official
+      multimask_disambig_mode: "off"
+    - name: A1_temp_only
+      multimask_disambig_mode: temp_only
+    - name: A4_tg_mhd_full
+      multimask_disambig_mode: tg_mhd
+      multimask_disambig_anchor_beta: 0.50
+      multimask_disambig_sync_obj_ptr: true

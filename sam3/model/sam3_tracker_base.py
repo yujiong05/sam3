@@ -71,6 +71,21 @@ class Sam3TrackerBase(torch.nn.Module):
         use_memory_selection=False,
         # when using memory selection, the threshold to determine if the frame is good
         mf_threshold=0.01,
+        # TG-MHD: causal temporal-granularity multimask hypothesis disambiguation
+        # Default "off" preserves bit-exact official SAM 3.0 behavior.
+        multimask_disambig_mode="off",
+        multimask_disambig_w_iou=0.35,
+        multimask_disambig_w_temp=0.40,
+        multimask_disambig_w_scale=0.25,
+        multimask_disambig_temp_decay=0.70,
+        multimask_disambig_max_temp_gap=8,
+        multimask_disambig_scale_sigma=1.0,
+        multimask_disambig_anchor_beta=0.50,
+        multimask_disambig_ema_alpha=0.15,
+        multimask_disambig_min_cand_iou=0.05,
+        multimask_disambig_sync_obj_ptr=True,
+        multimask_disambig_fixed_idx=-1,
+        record_multimask_disambig_stats=False,
     ):
         super().__init__()
 
@@ -149,6 +164,22 @@ class Sam3TrackerBase(torch.nn.Module):
         self.use_memory_selection = use_memory_selection
         self.mf_threshold = mf_threshold
 
+        # TG-MHD configuration (all disabled by default)
+        self.multimask_disambig_mode = multimask_disambig_mode
+        self.multimask_disambig_w_iou = multimask_disambig_w_iou
+        self.multimask_disambig_w_temp = multimask_disambig_w_temp
+        self.multimask_disambig_w_scale = multimask_disambig_w_scale
+        self.multimask_disambig_temp_decay = multimask_disambig_temp_decay
+        self.multimask_disambig_max_temp_gap = multimask_disambig_max_temp_gap
+        self.multimask_disambig_scale_sigma = multimask_disambig_scale_sigma
+        self.multimask_disambig_anchor_beta = multimask_disambig_anchor_beta
+        self.multimask_disambig_ema_alpha = multimask_disambig_ema_alpha
+        self.multimask_disambig_min_cand_iou = multimask_disambig_min_cand_iou
+        self.multimask_disambig_sync_obj_ptr = multimask_disambig_sync_obj_ptr
+        self.multimask_disambig_fixed_idx = multimask_disambig_fixed_idx
+        self.record_multimask_disambig_stats = record_multimask_disambig_stats
+        self.last_multimask_disambig_stats = None
+
         # Compile all components of the model
         self.compile_all_components = compile_all_components
         if self.compile_all_components:
@@ -214,6 +245,279 @@ class Sam3TrackerBase(torch.nn.Module):
         # avoid potential interference with spatial positional encoding
         self.obj_ptr_tpos_proj = torch.nn.Linear(self.hidden_dim, self.mem_dim)
 
+    def _extract_tg_mhd_context(
+        self,
+        output_dict,
+        frame_idx: int,
+        batch_size: int,
+        device: torch.device,
+        track_in_reverse: bool = False,
+    ):
+        """
+        Extract strictly causal reference signals from `output_dict` for TG-MHD:
+        - anchor_log_area: [B] log(area + 1) from causal conditioning frame (NaN if none)
+        - ema_log_area:    [B] causal EMA log-area from latest tracked frame (NaN if none)
+        - prev_mask_bin:   [B, H_low, W_low] bool mask of nearest visible frame within max_temp_gap
+        - temp_gap:        [B] int frame gap to prev_mask_bin (0 if none within max_temp_gap)
+        """
+        if output_dict is None:
+            return None
+
+        cond_outputs = output_dict.get("cond_frame_outputs", {})
+        non_cond_outputs = output_dict.get("non_cond_frame_outputs", {})
+
+        def _is_causal(t: int) -> bool:
+            return t > frame_idx if track_in_reverse else t < frame_idx
+
+        # 1) Retrieve anchor_log_area and ema_log_area from nearest causal tracked/cond entry
+        anchor_log_area = torch.full(
+            (batch_size,), float("nan"), device=device, dtype=torch.float32
+        )
+        ema_log_area = torch.full(
+            (batch_size,), float("nan"), device=device, dtype=torch.float32
+        )
+
+        # Latest causal conditioning frame anchors the target granularity
+        causal_cond_ts = sorted(
+            [t for t in cond_outputs.keys() if _is_causal(t)],
+            reverse=not track_in_reverse,
+        )
+        for t in causal_cond_ts:
+            entry = cond_outputs[t]
+            if "tg_mhd_anchor_log_area" in entry:
+                v = entry["tg_mhd_anchor_log_area"].to(device=device, dtype=torch.float32)
+                if v.numel() == batch_size:
+                    missing = torch.isnan(anchor_log_area) & ~torch.isnan(v)
+                    anchor_log_area = torch.where(missing, v, anchor_log_area)
+            elif entry.get("pred_masks", None) is not None:
+                pm = entry["pred_masks"]
+                if pm.size(0) == batch_size:
+                    areas = (pm[:, 0] > 0).float().sum(dim=(-1, -2)).to(device=device)
+                    valid = areas > 0
+                    missing = torch.isnan(anchor_log_area) & valid
+                    anchor_log_area = torch.where(
+                        missing, torch.log(areas + 1.0), anchor_log_area
+                    )
+            if not torch.isnan(anchor_log_area).any():
+                break
+
+        # Latest causal EMA log-area (prefer most recent frame that recorded it)
+        causal_all_ts = sorted(
+            [t for t in non_cond_outputs.keys() if _is_causal(t)]
+            + [t for t in cond_outputs.keys() if _is_causal(t)],
+            reverse=not track_in_reverse,
+        )
+        for t in causal_all_ts:
+            entry = non_cond_outputs.get(t, cond_outputs.get(t))
+            if entry is None:
+                continue
+            if "tg_mhd_ema_log_area" in entry:
+                v = entry["tg_mhd_ema_log_area"].to(device=device, dtype=torch.float32)
+                if v.numel() == batch_size:
+                    missing = torch.isnan(ema_log_area) & ~torch.isnan(v)
+                    ema_log_area = torch.where(missing, v, ema_log_area)
+                    if not torch.isnan(ema_log_area).any():
+                        break
+
+        # Fallback: if no EMA recorded yet, initialize from anchor_log_area
+        ema_log_area = torch.where(
+            torch.isnan(ema_log_area), anchor_log_area, ema_log_area
+        )
+
+        # 2) Find nearest causal visible mask within max_temp_gap frames for each object
+        max_gap = max(1, int(self.multimask_disambig_max_temp_gap))
+        step = 1 if track_in_reverse else -1
+        prev_mask_bin = None
+        temp_gap = torch.zeros(batch_size, device=device, dtype=torch.long)
+
+        for g in range(1, max_gap + 1):
+            t_prev = frame_idx + g * step
+            entry = non_cond_outputs.get(t_prev, cond_outputs.get(t_prev))
+            if entry is None or entry.get("pred_masks", None) is None:
+                continue
+            pm = entry["pred_masks"]
+            if pm.size(0) != batch_size:
+                continue
+            m_bin = (pm[:, 0] > 0).to(device=device)
+            if prev_mask_bin is None:
+                prev_mask_bin = torch.zeros_like(m_bin, dtype=torch.bool)
+            has_fg = m_bin.any(dim=(-1, -2))
+            need = (temp_gap == 0) & has_fg
+            if need.any():
+                prev_mask_bin = torch.where(
+                    need[:, None, None], m_bin, prev_mask_bin
+                )
+                temp_gap = torch.where(
+                    need, torch.full_like(temp_gap, g), temp_gap
+                )
+            if (temp_gap > 0).all():
+                break
+
+        return {
+            "anchor_log_area": anchor_log_area,
+            "ema_log_area": ema_log_area,
+            "prev_mask_bin": prev_mask_bin,
+            "temp_gap": temp_gap,
+        }
+
+    def _select_multimask_hypothesis(
+        self,
+        low_res_multimasks: torch.Tensor,
+        ious: torch.Tensor,
+        is_obj_appearing: torch.Tensor,
+        tg_mhd_ctx: dict,
+    ):
+        """
+        Causal Temporal-Granularity Multimask Hypothesis Disambiguation (TG-MHD).
+        Selects among the M=3 already-decoded mask hypotheses without extra forward passes.
+        Returns (selected_inds [B], stats_dict_or_None).
+        """
+        B, M, H, W = low_res_multimasks.shape
+        device = low_res_multimasks.device
+        default_inds = torch.argmax(ious, dim=-1)  # [B]
+        mode = self.multimask_disambig_mode
+
+        if mode == "off" or M <= 1:
+            return default_inds, None
+
+        if mode == "fixed":
+            idx = int(self.multimask_disambig_fixed_idx)
+            assert 0 <= idx < M, f"Invalid multimask_disambig_fixed_idx={idx} for M={M}"
+            selected = torch.full_like(default_inds, idx)
+            appearing_flat = is_obj_appearing.view(B).bool()
+            selected = torch.where(appearing_flat, selected, default_inds)
+            stats = None
+            if self.record_multimask_disambig_stats:
+                stats = {
+                    "mode": mode,
+                    "default_inds": default_inds.detach().cpu().tolist(),
+                    "selected_inds": selected.detach().cpu().tolist(),
+                    "pred_ious": ious.detach().float().cpu().tolist(),
+                }
+            return selected, stats
+
+        if tg_mhd_ctx is None:
+            return default_inds, None
+
+        appearing_flat = is_obj_appearing.view(B).bool()
+        cand_bin = low_res_multimasks > 0  # [B, M, H, W]
+        cand_areas = cand_bin.float().sum(dim=(-1, -2))  # [B, M]
+        cand_nonempty = cand_areas > 0  # [B, M]
+
+        # Term 1: Decoder predicted IoU score [B, M]
+        q_term = ious.float()
+
+        # Term 2: Causal temporal overlap IoU with nearest visible mask [B, M]
+        prev_mask_bin = tg_mhd_ctx.get("prev_mask_bin", None)
+        temp_gap = tg_mhd_ctx["temp_gap"]  # [B]
+        has_temp = (temp_gap > 0) & (prev_mask_bin is not None)
+        if prev_mask_bin is not None and has_temp.any():
+            if prev_mask_bin.shape[-2:] != (H, W):
+                prev_resized = (
+                    torch.nn.functional.interpolate(
+                        prev_mask_bin.unsqueeze(1).float(),
+                        size=(H, W),
+                        mode="nearest",
+                    ).squeeze(1)
+                    > 0.5
+                )
+            else:
+                prev_resized = prev_mask_bin
+            inter = (cand_bin & prev_resized.unsqueeze(1)).float().sum(dim=(-1, -2))
+            union = (cand_bin | prev_resized.unsqueeze(1)).float().sum(dim=(-1, -2))
+            temp_iou = torch.where(union > 0, inter / (union + 1e-6), torch.zeros_like(inter))
+            decay = float(self.multimask_disambig_temp_decay) ** (
+                temp_gap.clamp(min=1).float() - 1.0
+            )
+            w_temp_eff = torch.where(
+                has_temp,
+                torch.full((B,), float(self.multimask_disambig_w_temp), device=device) * decay,
+                torch.zeros(B, device=device),
+            )
+        else:
+            temp_iou = torch.zeros((B, M), device=device, dtype=torch.float32)
+            w_temp_eff = torch.zeros(B, device=device, dtype=torch.float32)
+
+        # Term 3: Anchor-calibrated log-scale (granularity) consistency [B, M]
+        anchor_log = tg_mhd_ctx["anchor_log_area"]  # [B]
+        ema_log = tg_mhd_ctx["ema_log_area"]  # [B]
+        beta = float(self.multimask_disambig_anchor_beta)
+        has_anchor = ~torch.isnan(anchor_log)
+        has_ema = ~torch.isnan(ema_log)
+        has_scale = has_anchor | has_ema
+        ref_log = torch.where(
+            has_anchor & has_ema,
+            beta * anchor_log + (1.0 - beta) * ema_log,
+            torch.where(has_anchor, anchor_log, ema_log),
+        )
+        sigma = max(1e-3, float(self.multimask_disambig_scale_sigma))
+        cand_log = torch.log(cand_areas + 1.0)
+        log_diff = torch.abs(cand_log - ref_log.unsqueeze(1))
+        scale_score = torch.where(
+            cand_nonempty & has_scale.unsqueeze(1),
+            torch.exp(-log_diff / sigma),
+            torch.zeros((B, M), device=device, dtype=torch.float32),
+        )
+        w_scale_eff = torch.where(
+            has_scale,
+            torch.full((B,), float(self.multimask_disambig_w_scale), device=device),
+            torch.zeros(B, device=device),
+        )
+
+        # Mode ablation toggles
+        w_iou = float(self.multimask_disambig_w_iou)
+        if mode == "temp_only":
+            w_scale_eff = torch.zeros_like(w_scale_eff)
+        elif mode == "scale_only":
+            w_temp_eff = torch.zeros_like(w_temp_eff)
+        elif mode == "tg_mhd":
+            pass
+        else:
+            raise ValueError(f"Unknown multimask_disambig_mode: {mode}")
+
+        utility = (
+            w_iou * q_term
+            + w_temp_eff.unsqueeze(1) * temp_iou
+            + w_scale_eff.unsqueeze(1) * scale_score
+        )
+
+        # Guard against degenerate near-zero IoU / empty masks whenever a valid candidate exists
+        min_iou = float(self.multimask_disambig_min_cand_iou)
+        valid_cand = cand_nonempty & (q_term >= min_iou)
+        has_any_valid = valid_cand.any(dim=-1, keepdim=True)
+        utility_masked = torch.where(
+            has_any_valid & ~valid_cand,
+            torch.full_like(utility, -1e4),
+            utility,
+        )
+
+        # Only apply disambiguation when object is appearing and at least one temporal/scale signal exists
+        has_signal = (w_temp_eff > 0) | (w_scale_eff > 0)
+        use_tg = appearing_flat & has_signal & has_any_valid.squeeze(-1)
+        selected_inds = torch.where(
+            use_tg, torch.argmax(utility_masked, dim=-1), default_inds
+        )
+
+        stats = None
+        if self.record_multimask_disambig_stats:
+            stats = {
+                "mode": mode,
+                "default_inds": default_inds.detach().cpu().tolist(),
+                "selected_inds": selected_inds.detach().cpu().tolist(),
+                "appearing": appearing_flat.detach().cpu().tolist(),
+                "pred_ious": q_term.detach().cpu().tolist(),
+                "temp_ious": temp_iou.detach().cpu().tolist(),
+                "scale_scores": scale_score.detach().cpu().tolist(),
+                "utilities": utility.detach().cpu().tolist(),
+                "cand_areas": cand_areas.detach().cpu().tolist(),
+                "ref_log_area": [
+                    None if torch.isnan(x) else float(x.item()) for x in ref_log
+                ],
+                "temp_gap": temp_gap.detach().cpu().tolist(),
+            }
+
+        return selected_inds, stats
+
     def _forward_sam_heads(
         self,
         backbone_features,
@@ -222,6 +526,7 @@ class Sam3TrackerBase(torch.nn.Module):
         high_res_features=None,
         multimask_output=False,
         gt_masks=None,
+        tg_mhd_ctx=None,
     ):
         """
         Forward SAM prompt encoders and mask heads.
@@ -357,14 +662,37 @@ class Sam3TrackerBase(torch.nn.Module):
         )
 
         sam_output_token = sam_output_tokens[:, 0]
+        self.last_multimask_disambig_stats = None
         if multimask_output:
-            # take the best mask prediction (with the highest IoU estimation)
+            # take the best mask prediction (with the highest IoU estimation),
+            # or use TG-MHD causal temporal-granularity disambiguation when enabled.
             best_iou_inds = torch.argmax(ious, dim=-1)
+            if (
+                not self.training
+                and self.multimask_disambig_mode != "off"
+                and point_inputs is None
+                and mask_inputs is None
+                and low_res_multimasks.size(1) > 1
+            ):
+                selected_inds, disambig_stats = self._select_multimask_hypothesis(
+                    low_res_multimasks=low_res_multimasks,
+                    ious=ious,
+                    is_obj_appearing=is_obj_appearing,
+                    tg_mhd_ctx=tg_mhd_ctx,
+                )
+                self.last_multimask_disambig_stats = disambig_stats
+            else:
+                selected_inds = best_iou_inds
             batch_inds = torch.arange(B, device=device)
-            low_res_masks = low_res_multimasks[batch_inds, best_iou_inds].unsqueeze(1)
-            high_res_masks = high_res_multimasks[batch_inds, best_iou_inds].unsqueeze(1)
+            low_res_masks = low_res_multimasks[batch_inds, selected_inds].unsqueeze(1)
+            high_res_masks = high_res_multimasks[batch_inds, selected_inds].unsqueeze(1)
             if sam_output_tokens.size(1) > 1:
-                sam_output_token = sam_output_tokens[batch_inds, best_iou_inds]
+                ptr_inds = (
+                    selected_inds
+                    if self.multimask_disambig_sync_obj_ptr
+                    else best_iou_inds
+                )
+                sam_output_token = sam_output_tokens[batch_inds, ptr_inds]
         else:
             low_res_masks, high_res_masks = low_res_multimasks, high_res_multimasks
 
@@ -988,12 +1316,29 @@ class Sam3TrackerBase(torch.nn.Module):
                 assert point_inputs is not None and mask_inputs is None
                 mask_inputs = prev_sam_mask_logits
             multimask_output = self._use_multimask(is_init_cond_frame, point_inputs)
+            tg_mhd_ctx = None
+            if (
+                not self.training
+                and self.multimask_disambig_mode != "off"
+                and multimask_output
+                and not is_init_cond_frame
+                and point_inputs is None
+                and mask_inputs is None
+            ):
+                tg_mhd_ctx = self._extract_tg_mhd_context(
+                    output_dict=output_dict,
+                    frame_idx=frame_idx,
+                    batch_size=pix_feat_with_mem.size(0),
+                    device=pix_feat_with_mem.device,
+                    track_in_reverse=track_in_reverse,
+                )
             sam_outputs = self._forward_sam_heads(
                 backbone_features=pix_feat_with_mem,
                 point_inputs=point_inputs,
                 mask_inputs=mask_inputs,
                 high_res_features=high_res_features,
                 multimask_output=multimask_output,
+                tg_mhd_ctx=tg_mhd_ctx,
             )
         (
             _,
@@ -1019,6 +1364,64 @@ class Sam3TrackerBase(torch.nn.Module):
             # Only add this in inference (to avoid unused param in activation checkpointing;
             # it's mainly used in the demo to encode spatial memories w/ consolidated masks)
             current_out["object_score_logits"] = object_score_logits
+            if self.multimask_disambig_mode != "off":
+                cur_areas = (low_res_masks[:, 0] > 0).float().sum(dim=(-1, -2))
+                cur_valid = (object_score_logits.view(-1) > 0) & (cur_areas > 0)
+                cur_log_area = torch.where(
+                    cur_valid,
+                    torch.log(cur_areas + 1.0),
+                    torch.full_like(cur_areas, float("nan")),
+                )
+                if is_init_cond_frame or mask_inputs is not None or point_inputs is not None:
+                    current_out["tg_mhd_anchor_log_area"] = cur_log_area.detach()
+                    current_out["tg_mhd_ema_log_area"] = cur_log_area.detach()
+                else:
+                    # Carry forward anchor_log_area and cautiously update EMA log-area
+                    ctx = (
+                        tg_mhd_ctx
+                        if "tg_mhd_ctx" in locals() and tg_mhd_ctx is not None
+                        else self._extract_tg_mhd_context(
+                            output_dict=output_dict,
+                            frame_idx=frame_idx,
+                            batch_size=low_res_masks.size(0),
+                            device=low_res_masks.device,
+                            track_in_reverse=track_in_reverse,
+                        )
+                    )
+                    if ctx is not None:
+                        prev_anchor = ctx["anchor_log_area"]
+                        prev_ema = ctx["ema_log_area"]
+                        anchor_out = torch.where(
+                            torch.isnan(prev_anchor), cur_log_area, prev_anchor
+                        )
+                        beta = float(self.multimask_disambig_anchor_beta)
+                        ref_log = torch.where(
+                            ~torch.isnan(prev_anchor) & ~torch.isnan(prev_ema),
+                            beta * prev_anchor + (1.0 - beta) * prev_ema,
+                            torch.where(~torch.isnan(prev_anchor), prev_anchor, prev_ema),
+                        )
+                        # Guard EMA update against momentary severe occlusion/explosion spikes
+                        trust_band = torch.isnan(ref_log) | (
+                            torch.abs(cur_log_area - ref_log) <= 0.9163  # log(2.5)
+                        )
+                        alpha = float(self.multimask_disambig_ema_alpha)
+                        do_update = cur_valid & trust_band
+                        ema_updated = torch.where(
+                            torch.isnan(prev_ema),
+                            cur_log_area,
+                            (1.0 - alpha) * prev_ema + alpha * cur_log_area,
+                        )
+                        ema_out = torch.where(do_update, ema_updated, prev_ema)
+                        current_out["tg_mhd_anchor_log_area"] = anchor_out.detach()
+                        current_out["tg_mhd_ema_log_area"] = ema_out.detach()
+                if (
+                    self.record_multimask_disambig_stats
+                    and self.last_multimask_disambig_stats is not None
+                ):
+                    current_out["tg_mhd_stats"] = {
+                        "frame_idx": int(frame_idx),
+                        **self.last_multimask_disambig_stats,
+                    }
 
         # Finally run the memory encoder on the predicted mask to encode
         # it into a new memory feature (that can be used in future frames)

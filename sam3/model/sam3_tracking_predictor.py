@@ -897,6 +897,9 @@ class Sam3TrackerPredictor(Sam3TrackerBase):
             }
             if self.use_memory_selection:
                 obj_out["iou_score"] = current_out["iou_score"][obj_slice]
+            for tg_key in ("tg_mhd_anchor_log_area", "tg_mhd_ema_log_area"):
+                if tg_key in current_out and current_out[tg_key] is not None:
+                    obj_out[tg_key] = current_out[tg_key][obj_slice]
             if maskmem_features is not None:
                 obj_out["maskmem_features"] = maskmem_features[obj_slice]
             if maskmem_pos_enc is not None:
@@ -1114,6 +1117,13 @@ class Sam3TrackerPredictor(Sam3TrackerBase):
         if self.use_memory_selection:
             compact_current_out["iou_score"] = current_out["iou_score"]
             compact_current_out["eff_iou_score"] = current_out["eff_iou_score"]
+        for tg_key in ("tg_mhd_anchor_log_area", "tg_mhd_ema_log_area"):
+            if tg_key in current_out and current_out[tg_key] is not None:
+                compact_current_out[tg_key] = current_out[tg_key].to(
+                    storage_device, non_blocking=True
+                )
+        if "tg_mhd_stats" in current_out:
+            compact_current_out["tg_mhd_stats"] = current_out["tg_mhd_stats"]
         return compact_current_out, pred_masks_gpu
 
     def _run_memory_encoder(
@@ -1266,6 +1276,9 @@ class Sam3TrackerPredictor(Sam3TrackerBase):
                     out["eff_iou_score"] = self.cal_mem_score(
                         out["object_score_logits"], out["iou_score"]
                     )  # recalculate the memory frame score
+                for tg_key in ("tg_mhd_anchor_log_area", "tg_mhd_ema_log_area"):
+                    if tg_key in out and out[tg_key] is not None:
+                        out[tg_key] = out[tg_key][remain_old_obj_inds]
                 # also update the per-object slices
                 self._add_output_per_object(
                     inference_state, frame_idx, out, storage_key
