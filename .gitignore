@@ -204,3 +204,6 @@ archive/
 
 # Large raw API listing; provenance logs and source README remain visible.
 /创新点/research_outputs/dataset_audit/evidence/atlas_api.txt
+
+# Temporary per-video/per-worker screening caches (aggregated results JSON remain tracked)
+experiments/**/results/_*_cache/
