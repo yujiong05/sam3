@@ -21,6 +21,7 @@ from sam3 import perflib
 from sam3.logger import get_logger
 from sam3.model.box_ops import fast_diag_box_iou
 from sam3.model.data_misc import BatchedDatapoint
+from sam3.model.sam3_image import compute_presence_prior_shift
 from sam3.model.sam3_tracker_utils import fill_holes_in_mask_scores, mask_to_box
 from sam3.perflib.masks_ops import mask_iou
 from sam3.train.masks_ops import mask_iom, rle_encode
@@ -308,6 +309,39 @@ class Sam3VideoBase(nn.Module):
         # bbox heuristic parameters
         reconstruction_bbox_iou_thresh=0.0,
         reconstruction_bbox_det_score=0.0,
+        # Round 4: Counterfactual Null-Background Presence Calibration (CPPC) — default OFF
+        presence_calib_mode="off",
+        presence_calib_tau_ref=-2.8,
+        presence_calib_max_shift=6.5,
+        presence_calib_fixed_bias=0.0,
+        presence_calib_refresh_every=32,
+        presence_calib_ema_alpha=0.3,
+        presence_calib_downscale_size=16,
+        presence_calib_blur_kernel_size=31,
+        presence_calib_blur_sigma=8.0,
+        record_presence_calib_stats=False,
+        # Round 6: Dual-Head Semantic-to-Masklet Synergy (DH-SMS) — default OFF
+        semantic_synergy_mode: str = "off",
+        sem_birth_promo_enable: bool = False,
+        sem_residual_spawn_enable: bool = False,
+        sem_mask_refine_enable: bool = False,
+        sem_drift_atten_enable: bool = False,
+        sem_pres_thresh: float = 0.0,
+        sem_promo_logit_thresh: float = 1.5,
+        sem_spawn_pix_logit: float = 1.5,
+        sem_spawn_mean_logit: float = 2.5,
+        sem_spawn_min_area: int = 64,
+        sem_spawn_max_area_frac: float = 0.35,
+        sem_spawn_max_overlap_frac: float = 0.20,
+        sem_spawn_max_per_frame: int = 2,
+        sem_spawn_anchor_mode: str = "pres_and_active",
+        sem_refine_pix_logit: float = 0.5,
+        sem_refine_add_weight: float = 0.5,
+        sem_refine_neg_weight: float = 0.25,
+        sem_refine_max_area_ratio: float = 3.0,
+        sem_drift_bg_thresh: float = 2.0,
+        sem_drift_gamma: float = 0.5,
+        sem_drift_max_pen: float = 6.0,
     ):
         super().__init__()
         self.detector = detector
@@ -361,6 +395,41 @@ class Sam3VideoBase(nn.Module):
         )
         self.reconstruction_bbox_iou_thresh = reconstruction_bbox_iou_thresh
         self.reconstruction_bbox_det_score = reconstruction_bbox_det_score
+        # Round 4 CPPC parameters (default OFF for bit-exact official parity)
+        self.presence_calib_mode = presence_calib_mode
+        self.presence_calib_tau_ref = presence_calib_tau_ref
+        self.presence_calib_max_shift = presence_calib_max_shift
+        self.presence_calib_fixed_bias = presence_calib_fixed_bias
+        self.presence_calib_refresh_every = presence_calib_refresh_every
+        self.presence_calib_ema_alpha = presence_calib_ema_alpha
+        self.presence_calib_downscale_size = presence_calib_downscale_size
+        self.presence_calib_blur_kernel_size = presence_calib_blur_kernel_size
+        self.presence_calib_blur_sigma = presence_calib_blur_sigma
+        self.record_presence_calib_stats = record_presence_calib_stats
+        # Round 6 DH-SMS parameters (all disabled by default for bit-exact official parity)
+        self.semantic_synergy_mode = semantic_synergy_mode
+        self.sem_birth_promo_enable = sem_birth_promo_enable
+        self.sem_residual_spawn_enable = sem_residual_spawn_enable
+        self.sem_mask_refine_enable = sem_mask_refine_enable
+        self.sem_drift_atten_enable = sem_drift_atten_enable
+        self.sem_pres_thresh = sem_pres_thresh
+        self.sem_promo_logit_thresh = sem_promo_logit_thresh
+        self.sem_spawn_pix_logit = sem_spawn_pix_logit
+        self.sem_spawn_mean_logit = sem_spawn_mean_logit
+        self.sem_spawn_min_area = sem_spawn_min_area
+        self.sem_spawn_max_area_frac = sem_spawn_max_area_frac
+        self.sem_spawn_max_overlap_frac = sem_spawn_max_overlap_frac
+        self.sem_spawn_max_per_frame = sem_spawn_max_per_frame
+        self.sem_spawn_anchor_mode = sem_spawn_anchor_mode
+        self.sem_refine_pix_logit = sem_refine_pix_logit
+        self.sem_refine_add_weight = sem_refine_add_weight
+        self.sem_refine_neg_weight = sem_refine_neg_weight
+        self.sem_refine_max_area_ratio = sem_refine_max_area_ratio
+        self.sem_drift_bg_thresh = sem_drift_bg_thresh
+        self.sem_drift_gamma = sem_drift_gamma
+        self.sem_drift_max_pen = sem_drift_max_pen
+        self._sem_synergy_stats: Dict[str, int] = {}
+        self._sync_detector_semantic_buffer_flag()
 
     @property
     def device(self):
@@ -499,6 +568,8 @@ class Sam3VideoBase(nn.Module):
                 det_to_matched_trk_obj_ids=det_to_matched_trk_obj_ids,
             )
             obj_id_to_score = tracker_metadata_new["obj_id_to_score"]
+            if -999 in obj_id_to_mask and -999 not in obj_id_to_score:
+                obj_id_to_score = {**obj_id_to_score, -999: 1.0}
         else:
             obj_id_to_mask, obj_id_to_score = {}, {}  # dummy outputs on other GPUs
         # a few statistics for the current frame as a part of the output
@@ -514,6 +585,10 @@ class Sam3VideoBase(nn.Module):
             tracker_metadata_new["obj_id_to_tracker_score_frame_wise"][
                 frame_idx
             ].update(dict(zip(tracker_obj_ids, tracker_obj_scores_global)))
+        if -999 in obj_id_to_mask:
+            tracker_metadata_new["obj_id_to_tracker_score_frame_wise"][frame_idx][
+                -999
+            ] = 0.5
         return (
             obj_id_to_mask,  # a dict: obj_id --> output mask
             obj_id_to_score,  # a dict: obj_id --> output score (prob)
@@ -542,6 +617,138 @@ class Sam3VideoBase(nn.Module):
 
         return keep
 
+    def _prepare_detector_presence_calibration(
+        self,
+        frame_idx: int,
+        input_batch: BatchedDatapoint,
+        text_batch_key: Tuple[str, ...],
+        text_outputs: Dict[str, Tensor],
+        feature_cache: Dict,
+    ) -> None:
+        """Configure detector presence calibration causally for the current video/prompt.
+
+        Strictly no-op when `self.presence_calib_mode == "off"`.
+        """
+        mode = self.presence_calib_mode
+        if mode == "off":
+            if getattr(self.detector, "presence_calib_mode", "off") != "off":
+                self.detector.presence_calib_mode = "off"
+                self.detector.presence_calib_bias = None
+            return
+
+        if mode == "no_presence":
+            self.detector.presence_calib_mode = "no_presence"
+            self.detector.presence_calib_bias = None
+            return
+
+        if mode == "fixed_bias":
+            self.detector.presence_calib_mode = "fixed_bias"
+            self.detector.presence_calib_fixed_bias = float(
+                self.presence_calib_fixed_bias
+            )
+            self.detector.presence_calib_bias = None
+            return
+
+        if mode not in ("cppc_gray", "cppc_lowpass", "cppc_lowpass_ema"):
+            raise ValueError(f"Unsupported presence_calib_mode: {mode}")
+
+        calib_cache = feature_cache.get("presence_calib")
+        need_init = (
+            calib_cache is None
+            or calib_cache.get("text_batch_key") != text_batch_key
+            or calib_cache.get("mode") != mode
+        )
+        is_repeat_frame = (
+            not need_init and calib_cache.get("last_frame_idx") == int(frame_idx)
+        )
+        need_refresh = False
+        if not need_init and not is_repeat_frame and mode == "cppc_lowpass_ema":
+            refresh_every = int(self.presence_calib_refresh_every)
+            steps_since_init = calib_cache["steps_seen"]
+            if (
+                refresh_every > 0
+                and steps_since_init > 0
+                and (steps_since_init % refresh_every == 0)
+            ):
+                need_refresh = True
+
+        if need_init or need_refresh:
+            prev_shift = None if need_init else calib_cache.get("shift")
+            null_type = "gray" if mode == "cppc_gray" else "lowpass"
+            ref_img = input_batch.img_batch[frame_idx]
+            z_ref_curr = self.detector.probe_presence_logit_on_null_image(
+                ref_image=ref_img,
+                text_outputs=text_outputs,
+                find_input=input_batch.find_inputs[frame_idx],
+                null_type=null_type,
+                downscale_size=self.presence_calib_downscale_size,
+                blur_kernel_size=self.presence_calib_blur_kernel_size,
+                blur_sigma=self.presence_calib_blur_sigma,
+            )
+            if need_init:
+                z_ref_ema = z_ref_curr.clone()
+                calib_cache = {
+                    "text_batch_key": text_batch_key,
+                    "mode": mode,
+                    "z_ref": z_ref_ema,
+                    "steps_seen": 0,
+                    "last_frame_idx": None,
+                    "num_probes": 1,
+                    "z_ref_history": [(int(frame_idx), z_ref_curr.cpu().tolist())],
+                    "shift_history": [],
+                }
+            else:
+                alpha = float(self.presence_calib_ema_alpha)
+                z_ref_ema = (1.0 - alpha) * calib_cache["z_ref"] + alpha * z_ref_curr
+                calib_cache["z_ref"] = z_ref_ema
+                calib_cache["num_probes"] += 1
+                calib_cache["z_ref_history"].append(
+                    (int(frame_idx), z_ref_curr.cpu().tolist())
+                )
+
+            shift = compute_presence_prior_shift(
+                z_ref=calib_cache["z_ref"],
+                tau_ref=self.presence_calib_tau_ref,
+                max_shift=self.presence_calib_max_shift,
+                allow_negative_shift=False,
+            )
+            calib_cache["shift"] = shift
+            calib_cache["shift_history"].append(
+                (int(frame_idx), shift.cpu().tolist())
+            )
+            feature_cache["presence_calib"] = calib_cache
+
+            # Invalidate prefetched detector outputs in `multigpu_buffer` when a causal
+            # refresh updates the bias, so both CPPC `pred_logits` and DH-SMS
+            # `presence_logit_dec` immediately reflect the refreshed shift on `frame_idx`.
+            multigpu_buffer = feature_cache.get("multigpu_buffer")
+            if isinstance(multigpu_buffer, dict) and frame_idx in multigpu_buffer:
+                shift_changed = (
+                    prev_shift is None
+                    or prev_shift.shape != shift.shape
+                    or not torch.allclose(
+                        prev_shift.to(device=shift.device, dtype=shift.dtype),
+                        shift,
+                        atol=1e-6,
+                    )
+                )
+                if need_init or shift_changed:
+                    multigpu_buffer.clear()
+
+        if not is_repeat_frame:
+            calib_cache["steps_seen"] += 1
+            calib_cache["last_frame_idx"] = int(frame_idx)
+        self.detector.presence_calib_mode = "cppc"
+        self.detector.presence_calib_bias = calib_cache["shift"]
+
+        if self.record_presence_calib_stats:
+            feature_cache["presence_calib_stats"] = {
+                "mode": mode,
+                "num_probes": calib_cache["num_probes"],
+                "z_ref_history": calib_cache["z_ref_history"],
+                "shift_history": calib_cache["shift_history"],
+            }
+
     def run_backbone_and_detection(
         self,
         frame_idx: int,
@@ -564,6 +771,21 @@ class Sam3VideoBase(nn.Module):
             feature_cache["text"] = {text_batch_key: text_outputs}
         else:
             text_outputs = feature_cache["text"][text_batch_key]
+
+        # Step 1.5 (optional): Counterfactual Null-Background Presence Calibration (CPPC)
+        if self.presence_calib_mode != "off" or getattr(
+            self.detector, "presence_calib_mode", "off"
+        ) != "off":
+            self._prepare_detector_presence_calibration(
+                frame_idx=frame_idx,
+                input_batch=input_batch,
+                text_batch_key=text_batch_key,
+                text_outputs=text_outputs,
+                feature_cache=feature_cache,
+            )
+
+        # Keep detector semantic buffer flag synchronized with DH-SMS runtime switches
+        self._sync_detector_semantic_buffer_flag()
 
         # Step 2: run backbone, detector, and post-processing with NMS
         if "multigpu_buffer" not in feature_cache:
@@ -611,6 +833,17 @@ class Sam3VideoBase(nn.Module):
             "mask": pred_masks[pos_pred_idx[0], pos_pred_idx[1]],
             "scores": pred_probs[pos_pred_idx[0], pos_pred_idx[1]],
         }
+        if (
+            self._is_semantic_synergy_active()
+            and allow_new_detections
+            and "semantic_seg" in sam3_image_out
+        ):
+            # Text prompt sits at prompt index 0 (index 1 is "visual" in video inference)
+            det_out["semantic_seg"] = sam3_image_out["semantic_seg"][0, 0]
+            if "presence_logit_dec" in sam3_image_out:
+                det_out["presence_logit_dec"] = sam3_image_out["presence_logit_dec"][
+                    0, 0
+                ]
 
         # Step 3: build SAM2 backbone features and store them in `feature_cache`
         backbone_cache = {}
@@ -767,6 +1000,11 @@ class Sam3VideoBase(nn.Module):
         reconditioned_obj_ids = set()
 
         # Step 1: make the update plan and resolve heuristics on GPU 0
+        if self._is_semantic_synergy_active() and "semantic_seg" in det_out:
+            self._apply_semantic_synergy_to_detections(
+                det_out=det_out,
+                tracker_low_res_masks_global=tracker_low_res_masks_global,
+            )
         det_mask_preds: Tensor = det_out["mask"]  # low-res mask logits
         det_scores_np: npt.NDArray = det_out["scores"].float().cpu().numpy()
         det_bbox_xyxy: Tensor = det_out["bbox"]
@@ -1016,6 +1254,16 @@ class Sam3VideoBase(nn.Module):
                             reverse,
                         )
                     )
+
+            if (
+                self.sem_drift_atten_enable
+                and self._is_semantic_synergy_active()
+                and "semantic_seg" in det_out
+            ):
+                tracker_low_res_masks_global = self._apply_semantic_drift_attenuation(
+                    tracker_low_res_masks_global=tracker_low_res_masks_global,
+                    semantic_seg=det_out["semantic_seg"],
+                )
 
             self._tracker_update_memories(
                 tracker_states_local,
@@ -1324,6 +1572,25 @@ class Sam3VideoBase(nn.Module):
 
                     det_mask_final = det_mask_resized.squeeze(0)
                     obj_id_to_mask[obj_id] = det_mask_final
+
+        # Optional direct literature baseline: SegEarth-OV3 presence-gated semantic pixel union
+        if (
+            self.semantic_synergy_mode == "segearth_union"
+            and "semantic_seg" in det_out
+        ):
+            pres_val = self._get_presence_logit_scalar(det_out)
+            if pres_val is None or pres_val > self.sem_pres_thresh:
+                sem_hi_res = (
+                    F.interpolate(
+                        det_out["semantic_seg"].float().unsqueeze(0).unsqueeze(0),
+                        size=(orig_vid_height, orig_vid_width),
+                        mode="bilinear",
+                        align_corners=False,
+                    ).squeeze(0)
+                    > 0
+                )
+                if sem_hi_res.any():
+                    obj_id_to_mask[-999] = sem_hi_res
 
         return obj_id_to_mask
 
@@ -2098,3 +2365,636 @@ class Sam3VideoBase(nn.Module):
         score_order = np.argsort(det_scores_np[new_det_fa_inds])[::-1]
         new_det_fa_inds = new_det_fa_inds[score_order[:num_to_keep]]
         return new_det_fa_inds
+
+    # ------------------------------------------------------------------
+    # Unified Runtime Configuration Helpers (CPPC + DH-SMS + SC-AMG)
+    # ------------------------------------------------------------------
+    def configure_presence_calibration(
+        self,
+        mode: str = "off",
+        *,
+        tau_ref: float = -2.8,
+        max_shift: float = 6.5,
+        fixed_bias: float = 0.0,
+        refresh_every: int = 32,
+        ema_alpha: float = 0.3,
+        downscale_size: int = 16,
+        blur_kernel_size: int = 31,
+        blur_sigma: float = 8.0,
+        record_stats: bool = False,
+    ) -> None:
+        """Configure Round 4 CPPC (Counterfactual Null-Background Presence Calibration)."""
+        valid_modes = (
+            "off",
+            "no_presence",
+            "fixed_bias",
+            "cppc_gray",
+            "cppc_lowpass",
+            "cppc_lowpass_ema",
+        )
+        if mode not in valid_modes:
+            raise ValueError(
+                f"Unsupported presence_calib_mode: {mode}. Expected one of {valid_modes}."
+            )
+        self.presence_calib_mode = mode
+        self.presence_calib_tau_ref = float(tau_ref)
+        self.presence_calib_max_shift = float(max_shift)
+        self.presence_calib_fixed_bias = float(fixed_bias)
+        self.presence_calib_refresh_every = int(refresh_every)
+        self.presence_calib_ema_alpha = float(ema_alpha)
+        self.presence_calib_downscale_size = int(downscale_size)
+        self.presence_calib_blur_kernel_size = int(blur_kernel_size)
+        self.presence_calib_blur_sigma = float(blur_sigma)
+        self.record_presence_calib_stats = bool(record_stats)
+
+        if hasattr(self, "detector") and self.detector is not None:
+            if mode == "off":
+                self.detector.presence_calib_mode = "off"
+                self.detector.presence_calib_bias = None
+                self.detector.presence_calib_fixed_bias = 0.0
+            elif mode == "no_presence":
+                self.detector.presence_calib_mode = "no_presence"
+                self.detector.presence_calib_bias = None
+            elif mode == "fixed_bias":
+                self.detector.presence_calib_mode = "fixed_bias"
+                self.detector.presence_calib_fixed_bias = float(fixed_bias)
+                self.detector.presence_calib_bias = None
+            else:
+                # Causal probe populates `presence_calib_bias` on first frame of each session
+                self.detector.presence_calib_mode = "cppc"
+                self.detector.presence_calib_bias = None
+
+    def configure_memory_gating(
+        self,
+        mode: str = "off",
+        *,
+        mf_threshold: float = 0.01,
+        force_recent: bool = True,
+        min_score: float = 0.25,
+        ema_ratio: float = 0.55,
+        ema_momentum: float = 0.15,
+        min_iou: float = 0.50,
+        area_max_ratio: float = 3.5,
+        area_high_conf_bypass: float = 0.75,
+        absence_suppress_enable: bool = False,
+        absence_logit_thresh: float = 1.8,
+        absence_iou_thresh: float = 0.55,
+        absence_eff_iou_thresh: float = 0.35,
+        record_stats: bool = False,
+    ) -> None:
+        """Configure Round 2 SC-AMG (Self-Calibrated Anti-Contamination Memory Gating) on `self.tracker`."""
+        valid_modes = ("off", "static", "adaptive")
+        if mode not in valid_modes:
+            raise ValueError(
+                f"Unsupported memory_gating_mode: {mode}. Expected one of {valid_modes}."
+            )
+        if not hasattr(self, "tracker") or self.tracker is None:
+            raise RuntimeError("Sam3VideoBase has no tracker attached for SC-AMG.")
+
+        if mode != "off" and not getattr(self.tracker, "use_memory_selection", True):
+            logger.warning(
+                "SC-AMG memory_gating_mode=%s enabled while tracker.use_memory_selection=False; "
+                "frame_filter and admission gating require use_memory_selection=True.",
+                mode,
+            )
+
+        self.tracker.mf_threshold = float(mf_threshold)
+        self.tracker.memory_gating_mode = mode
+        self.tracker.memory_gating_force_recent = bool(force_recent)
+        self.tracker.memory_gating_min_score = float(min_score)
+        self.tracker.memory_gating_ema_ratio = float(ema_ratio)
+        self.tracker.memory_gating_ema_momentum = float(ema_momentum)
+        self.tracker.memory_gating_min_iou = float(min_iou)
+        self.tracker.memory_gating_area_max_ratio = float(area_max_ratio)
+        self.tracker.memory_gating_area_high_conf_bypass = float(area_high_conf_bypass)
+        self.tracker.absence_suppress_enable = bool(absence_suppress_enable)
+        self.tracker.absence_logit_thresh = float(absence_logit_thresh)
+        self.tracker.absence_iou_thresh = float(absence_iou_thresh)
+        self.tracker.absence_eff_iou_thresh = float(absence_eff_iou_thresh)
+        self.tracker.record_memory_gating_stats = bool(record_stats)
+        self.tracker._last_memory_gating_log = {}
+
+    def configure_integrated_modules(
+        self,
+        *,
+        enable_cppc: bool = False,
+        enable_dhsms: bool = False,
+        enable_scamg: bool = False,
+        cppc_cfg: Optional[Dict[str, Any]] = None,
+        dhsms_cfg: Optional[Dict[str, Any]] = None,
+        scamg_cfg: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Configure all three integrated mechanisms with independent boolean toggles.
+
+        Supports all 2^3 = 8 ablation combinations cleanly while preserving each module's
+        verified default configuration:
+          - CPPC  (Round 4): A3_cppc_lowpass_ema (`cppc_lowpass_ema`, tau=-2.8, max_shift=6.5, refresh=32, alpha=0.3)
+          - DH-SMS (Round 6): A6_dhsms_full (`dhsms_full`, A1+A2+A3+A4 enabled)
+          - SC-AMG (Round 2): A5_sc_amg_keep_recent (`adaptive`, force_recent=True, absence_suppress_enable=True)
+        Optional `cppc_cfg`, `dhsms_cfg`, and `scamg_cfg` dicts override per-module settings when enabled.
+        """
+        # 1) CPPC (Detector Presence Head Calibration)
+        if enable_cppc:
+            c_args: Dict[str, Any] = {
+                "mode": "cppc_lowpass_ema",
+                "tau_ref": -2.8,
+                "max_shift": 6.5,
+                "fixed_bias": 0.0,
+                "refresh_every": 32,
+                "ema_alpha": 0.3,
+                "downscale_size": 16,
+                "blur_kernel_size": 31,
+                "blur_sigma": 8.0,
+                "record_stats": True,
+            }
+            if cppc_cfg:
+                c_args.update(cppc_cfg)
+            self.configure_presence_calibration(**c_args)
+        else:
+            self.configure_presence_calibration(mode="off", record_stats=False)
+
+        # 2) DH-SMS (Detector-Tracker Dual-Head Semantic-to-Masklet Synergy)
+        if enable_dhsms:
+            d_args: Dict[str, Any] = {"mode": "dhsms_full"}
+            if dhsms_cfg:
+                d_args.update(dhsms_cfg)
+            self.configure_semantic_synergy(**d_args)
+        else:
+            self.configure_semantic_synergy(mode="off")
+
+        # 3) SC-AMG (Tracker Self-Calibrated Anti-Contamination Memory Gating)
+        if enable_scamg:
+            s_args: Dict[str, Any] = {
+                "mode": "adaptive",
+                "mf_threshold": 0.01,
+                "force_recent": True,
+                "min_score": 0.25,
+                "ema_ratio": 0.55,
+                "ema_momentum": 0.15,
+                "min_iou": 0.50,
+                "area_max_ratio": 3.5,
+                "area_high_conf_bypass": 0.75,
+                "absence_suppress_enable": True,
+                "absence_logit_thresh": 1.8,
+                "absence_iou_thresh": 0.55,
+                "absence_eff_iou_thresh": 0.35,
+                "record_stats": True,
+            }
+            if scamg_cfg:
+                s_args.update(scamg_cfg)
+            self.configure_memory_gating(**s_args)
+        else:
+            self.configure_memory_gating(
+                mode="off",
+                mf_threshold=0.01,
+                force_recent=True,
+                absence_suppress_enable=False,
+                record_stats=False,
+            )
+
+        return self.get_integrated_module_config()
+
+    def get_integrated_module_config(self) -> Dict[str, Any]:
+        """Return a JSON-serializable snapshot of all three integrated module switches."""
+        tracker = getattr(self, "tracker", None)
+        detector = getattr(self, "detector", None)
+        return {
+            "cppc": {
+                "enabled": self.presence_calib_mode != "off",
+                "mode": self.presence_calib_mode,
+                "tau_ref": self.presence_calib_tau_ref,
+                "max_shift": self.presence_calib_max_shift,
+                "fixed_bias": self.presence_calib_fixed_bias,
+                "refresh_every": self.presence_calib_refresh_every,
+                "ema_alpha": self.presence_calib_ema_alpha,
+                "downscale_size": self.presence_calib_downscale_size,
+                "blur_kernel_size": self.presence_calib_blur_kernel_size,
+                "blur_sigma": self.presence_calib_blur_sigma,
+                "record_stats": self.record_presence_calib_stats,
+                "detector_mode": getattr(detector, "presence_calib_mode", None),
+            },
+            "dhsms": {
+                "enabled": self._is_semantic_synergy_active(),
+                "mode": self.semantic_synergy_mode,
+                "sem_birth_promo_enable": self.sem_birth_promo_enable,
+                "sem_residual_spawn_enable": self.sem_residual_spawn_enable,
+                "sem_mask_refine_enable": self.sem_mask_refine_enable,
+                "sem_drift_atten_enable": self.sem_drift_atten_enable,
+                "sem_pres_thresh": self.sem_pres_thresh,
+                "detector_include_semantic_seg_in_buffer": getattr(
+                    detector, "include_semantic_seg_in_buffer", None
+                ),
+            },
+            "scamg": {
+                "enabled": (
+                    getattr(tracker, "memory_gating_mode", "off") != "off"
+                    or bool(getattr(tracker, "absence_suppress_enable", False))
+                ),
+                "memory_gating_mode": getattr(tracker, "memory_gating_mode", None),
+                "memory_gating_force_recent": getattr(
+                    tracker, "memory_gating_force_recent", None
+                ),
+                "mf_threshold": getattr(tracker, "mf_threshold", None),
+                "absence_suppress_enable": getattr(
+                    tracker, "absence_suppress_enable", None
+                ),
+                "use_memory_selection": getattr(tracker, "use_memory_selection", None),
+            },
+        }
+
+    # ------------------------------------------------------------------
+    # Round 6: Dual-Head Semantic-to-Masklet Synergy (DH-SMS) helpers
+    # ------------------------------------------------------------------
+    def _is_semantic_synergy_active(self) -> bool:
+        return (
+            self.semantic_synergy_mode != "off"
+            or self.sem_birth_promo_enable
+            or self.sem_residual_spawn_enable
+            or self.sem_mask_refine_enable
+            or self.sem_drift_atten_enable
+        )
+
+    def _sync_detector_semantic_buffer_flag(self) -> None:
+        if hasattr(self, "detector") and self.detector is not None:
+            setattr(
+                self.detector,
+                "include_semantic_seg_in_buffer",
+                self._is_semantic_synergy_active(),
+            )
+
+    def configure_semantic_synergy(
+        self,
+        mode: str = "off",
+        *,
+        sem_birth_promo_enable: Optional[bool] = None,
+        sem_residual_spawn_enable: Optional[bool] = None,
+        sem_mask_refine_enable: Optional[bool] = None,
+        sem_drift_atten_enable: Optional[bool] = None,
+        **kwargs,
+    ) -> None:
+        """Configure DH-SMS mode and component flags cleanly at runtime."""
+        self.semantic_synergy_mode = mode
+        if mode == "off":
+            self.sem_birth_promo_enable = False
+            self.sem_residual_spawn_enable = False
+            self.sem_mask_refine_enable = False
+            self.sem_drift_atten_enable = False
+        elif mode == "segearth_union":
+            self.sem_birth_promo_enable = False
+            self.sem_residual_spawn_enable = False
+            self.sem_mask_refine_enable = False
+            self.sem_drift_atten_enable = False
+        elif mode == "dhsms_full":
+            self.sem_birth_promo_enable = True
+            self.sem_residual_spawn_enable = True
+            self.sem_mask_refine_enable = True
+            self.sem_drift_atten_enable = True
+        elif mode == "custom":
+            pass
+        else:
+            raise ValueError(f"Unknown semantic_synergy_mode: {mode}")
+
+        if sem_birth_promo_enable is not None:
+            self.sem_birth_promo_enable = bool(sem_birth_promo_enable)
+        if sem_residual_spawn_enable is not None:
+            self.sem_residual_spawn_enable = bool(sem_residual_spawn_enable)
+        if sem_mask_refine_enable is not None:
+            self.sem_mask_refine_enable = bool(sem_mask_refine_enable)
+        if sem_drift_atten_enable is not None:
+            self.sem_drift_atten_enable = bool(sem_drift_atten_enable)
+
+        for k, v in kwargs.items():
+            if not hasattr(self, k):
+                raise AttributeError(f"Sam3VideoBase has no DH-SMS attribute '{k}'")
+            setattr(self, k, v)
+
+        self._sync_detector_semantic_buffer_flag()
+        self.reset_semantic_synergy_stats()
+
+    def reset_semantic_synergy_stats(self) -> None:
+        self._sem_synergy_stats = {
+            "frames_processed": 0,
+            "birth_promoted": 0,
+            "masks_refined": 0,
+            "residual_spawned": 0,
+            "drift_attenuated_frames": 0,
+            "drift_pixels_flipped": 0,
+        }
+
+    def get_semantic_synergy_stats(self) -> Dict[str, int]:
+        return dict(self._sem_synergy_stats)
+
+    @staticmethod
+    def _get_presence_logit_scalar(det_out: Dict[str, Any]) -> Optional[float]:
+        pres = det_out.get("presence_logit_dec", None)
+        if pres is None:
+            return None
+        if isinstance(pres, torch.Tensor):
+            return float(pres.detach().float().reshape(-1)[0].item())
+        return float(pres)
+
+    def _apply_semantic_synergy_to_detections(
+        self,
+        det_out: Dict[str, Any],
+        tracker_low_res_masks_global: Tensor,
+    ) -> None:
+        """Apply DH-SMS components A1 (birth promotion), A3 (localized mask refinement),
+        and A2 (presence-anchored residual semantic spawning) to `det_out` in-place.
+        """
+        if not (
+            self.sem_birth_promo_enable
+            or self.sem_mask_refine_enable
+            or self.sem_residual_spawn_enable
+        ):
+            return
+
+        sem_seg = det_out.get("semantic_seg", None)
+        if sem_seg is None:
+            return
+
+        self._sem_synergy_stats["frames_processed"] = (
+            self._sem_synergy_stats.get("frames_processed", 0) + 1
+        )
+
+        det_masks: Tensor = det_out["mask"]  # (N, H_m, W_m)
+        det_scores: Tensor = det_out["scores"]  # (N,)
+        det_boxes: Tensor = det_out["bbox"]  # (N, 4)
+        device = det_masks.device
+        mask_dtype = det_masks.dtype
+        H_m, W_m = det_masks.shape[-2], det_masks.shape[-1]
+
+        sem_2d = sem_seg.to(device=device, dtype=torch.float32)
+        if sem_2d.ndim > 2:
+            sem_2d = sem_2d.reshape(sem_2d.shape[-2], sem_2d.shape[-1])
+        if sem_2d.shape[-2:] != (H_m, W_m):
+            sem_2d = F.interpolate(
+                sem_2d.unsqueeze(0).unsqueeze(0),
+                size=(H_m, W_m),
+                mode="bilinear",
+                align_corners=False,
+            ).squeeze(0).squeeze(0)
+
+        pres_val = self._get_presence_logit_scalar(det_out)
+        pres_ok = True if pres_val is None else (pres_val > self.sem_pres_thresh)
+        n_det = det_masks.size(0)
+
+        # Component A1: Semantic-Verified DETR Birth Promotion
+        if self.sem_birth_promo_enable and pres_ok and n_det > 0:
+            scores_new = det_scores.clone()
+            promoted_cnt = 0
+            for d in range(n_det):
+                sc = float(det_scores[d].item())
+                if sc >= self.new_det_thresh:
+                    continue
+                m_bin = det_masks[d] > 0
+                m_area = int(m_bin.sum().item())
+                if m_area < 16:
+                    continue
+                mean_sem = float(sem_2d[m_bin].mean().item())
+                if mean_sem >= self.sem_promo_logit_thresh:
+                    scores_new[d] = max(sc, self.new_det_thresh + 0.01)
+                    promoted_cnt += 1
+            if promoted_cnt > 0:
+                det_out["scores"] = scores_new
+                det_scores = scores_new
+                self._sem_synergy_stats["birth_promoted"] = (
+                    self._sem_synergy_stats.get("birth_promoted", 0) + promoted_cnt
+                )
+
+        # Component A3: Localized Connected-Component Semantic-Instance Mask Refinement
+        if self.sem_mask_refine_enable and n_det > 0:
+            import cv2
+
+            sem_pos_np = (sem_2d > self.sem_refine_pix_logit).cpu().numpy().astype(
+                np.uint8
+            )
+            num_cc, labels_np, cc_stats, _ = cv2.connectedComponentsWithStats(
+                sem_pos_np, connectivity=8
+            )
+            det_bins_np = (det_masks > 0).cpu().numpy()  # (N, H_m, W_m)
+
+            # Determine best-owning detection for each semantic CC to prevent merging adjacent instruments
+            cc_owner: Dict[int, int] = {}
+            for cid in range(1, num_cc):
+                cc_mask = labels_np == cid
+                best_d = -1
+                best_ov = 0
+                for d in range(n_det):
+                    ov = int(np.logical_and(cc_mask, det_bins_np[d]).sum())
+                    if ov > best_ov:
+                        best_ov = ov
+                        best_d = d
+                if best_d >= 0 and best_ov > 0:
+                    cc_owner[cid] = best_d
+
+            masks_refined = det_masks.float().clone()
+            boxes_refined = det_boxes.clone()
+            refined_cnt = 0
+            neg_term = self.sem_refine_neg_weight * sem_2d.clamp(min=-4.0, max=0.0)
+
+            for d in range(n_det):
+                d_area = int(det_bins_np[d].sum())
+                if d_area == 0:
+                    continue
+                touch_np = np.zeros((H_m, W_m), dtype=bool)
+                for cid, owner_d in cc_owner.items():
+                    if owner_d != d:
+                        continue
+                    cc_area = int(cc_stats[cid, cv2.CC_STAT_AREA])
+                    if cc_area <= self.sem_refine_max_area_ratio * max(d_area, 16):
+                        touch_np |= labels_np == cid
+
+                m_orig = masks_refined[d]
+                if touch_np.any():
+                    touch_t = torch.from_numpy(touch_np).to(device=device)
+                    pos_boost = self.sem_refine_add_weight * sem_2d.clamp(min=0.0, max=6.0)
+                    m_new = torch.where(
+                        touch_t,
+                        torch.maximum(m_orig, pos_boost),
+                        m_orig + neg_term,
+                    )
+                else:
+                    m_new = m_orig + neg_term
+
+                if not torch.equal(m_new > 0, m_orig > 0):
+                    refined_cnt += 1
+                    ys, xs = torch.where(m_new > 0)
+                    if ys.numel() > 0:
+                        boxes_refined[d] = torch.tensor(
+                            [
+                                float(xs.min().item()) / W_m,
+                                float(ys.min().item()) / H_m,
+                                float(xs.max().item() + 1) / W_m,
+                                float(ys.max().item() + 1) / H_m,
+                            ],
+                            device=device,
+                            dtype=det_boxes.dtype,
+                        )
+                masks_refined[d] = m_new
+
+            det_out["mask"] = masks_refined.to(dtype=mask_dtype)
+            det_out["bbox"] = boxes_refined
+            det_masks = det_out["mask"]
+            det_boxes = det_out["bbox"]
+            if refined_cnt > 0:
+                self._sem_synergy_stats["masks_refined"] = (
+                    self._sem_synergy_stats.get("masks_refined", 0) + refined_cnt
+                )
+
+        # Component A2: Presence-Anchored Uncovered Semantic Residual Spawning
+        if self.sem_residual_spawn_enable and pres_ok:
+            n_nonempty_trks = (
+                int((tracker_low_res_masks_global > 0).any(dim=(1, 2)).sum().item())
+                if tracker_low_res_masks_global.size(0) > 0
+                else 0
+            )
+            if self.sem_spawn_anchor_mode == "pres_and_det":
+                anchor_ok = n_det >= 1
+            elif self.sem_spawn_anchor_mode == "pres_and_active":
+                anchor_ok = (n_det >= 1) or (n_nonempty_trks >= 1)
+            elif self.sem_spawn_anchor_mode == "pres_only":
+                anchor_ok = True
+            else:
+                raise ValueError(
+                    f"Unknown sem_spawn_anchor_mode: {self.sem_spawn_anchor_mode}"
+                )
+
+            if anchor_ok:
+                import cv2
+
+                sem_hi_np = (sem_2d > self.sem_spawn_pix_logit).cpu().numpy().astype(
+                    np.uint8
+                )
+                if sem_hi_np.any():
+                    if n_det > 0:
+                        det_union = (det_masks > 0).any(dim=0).float()
+                        det_union_dil = (
+                            F.max_pool2d(
+                                det_union.unsqueeze(0).unsqueeze(0),
+                                kernel_size=5,
+                                stride=1,
+                                padding=2,
+                            )
+                            .squeeze(0)
+                            .squeeze(0)
+                            > 0.5
+                        ).cpu().numpy()
+                    else:
+                        det_union_dil = np.zeros((H_m, W_m), dtype=bool)
+
+                    num_cc, labels_np, cc_stats, _ = cv2.connectedComponentsWithStats(
+                        sem_hi_np, connectivity=8
+                    )
+                    max_area = int(self.sem_spawn_max_area_frac * H_m * W_m)
+                    sem_2d_np = sem_2d.cpu().numpy()
+                    candidates = []
+                    for cid in range(1, num_cc):
+                        cc_area = int(cc_stats[cid, cv2.CC_STAT_AREA])
+                        if cc_area < self.sem_spawn_min_area or cc_area > max_area:
+                            continue
+                        cc_mask = labels_np == cid
+                        ov_frac = float(np.logical_and(cc_mask, det_union_dil).sum()) / float(
+                            cc_area
+                        )
+                        if ov_frac >= self.sem_spawn_max_overlap_frac:
+                            continue
+                        mean_logit = float(sem_2d_np[cc_mask].mean())
+                        if mean_logit < self.sem_spawn_mean_logit:
+                            continue
+                        rank_score = mean_logit * math.sqrt(float(cc_area))
+                        candidates.append((rank_score, cid, cc_mask, cc_stats[cid]))
+
+                    if candidates:
+                        candidates.sort(key=lambda x: x[0], reverse=True)
+                        candidates = candidates[: self.sem_spawn_max_per_frame]
+                        new_masks_list = []
+                        new_boxes_list = []
+                        new_scores_list = []
+                        spawn_score = max(float(self.new_det_thresh) + 0.02, 0.72)
+
+                        for _, _, cc_mask, st in candidates:
+                            cc_t = torch.from_numpy(cc_mask).to(device=device)
+                            prop_mask = torch.where(
+                                cc_t,
+                                sem_2d.clamp(min=1.0, max=10.0),
+                                torch.full_like(sem_2d, -10.0),
+                            )
+                            x0 = float(st[cv2.CC_STAT_LEFT]) / W_m
+                            y0 = float(st[cv2.CC_STAT_TOP]) / H_m
+                            x1 = float(st[cv2.CC_STAT_LEFT] + st[cv2.CC_STAT_WIDTH]) / W_m
+                            y1 = float(st[cv2.CC_STAT_TOP] + st[cv2.CC_STAT_HEIGHT]) / H_m
+                            new_masks_list.append(prop_mask.to(dtype=mask_dtype))
+                            new_boxes_list.append(
+                                torch.tensor(
+                                    [x0, y0, x1, y1],
+                                    device=device,
+                                    dtype=det_boxes.dtype,
+                                )
+                            )
+                            new_scores_list.append(
+                                torch.tensor(
+                                    spawn_score,
+                                    device=device,
+                                    dtype=det_scores.dtype,
+                                )
+                            )
+
+                        syn_masks = torch.stack(new_masks_list, dim=0)
+                        syn_boxes = torch.stack(new_boxes_list, dim=0)
+                        syn_scores = torch.stack(new_scores_list, dim=0)
+                        det_out["mask"] = torch.cat([det_masks, syn_masks], dim=0)
+                        det_out["bbox"] = torch.cat([det_boxes, syn_boxes], dim=0)
+                        det_out["scores"] = torch.cat([det_scores, syn_scores], dim=0)
+                        self._sem_synergy_stats["residual_spawned"] = (
+                            self._sem_synergy_stats.get("residual_spawned", 0)
+                            + len(candidates)
+                        )
+
+    def _apply_semantic_drift_attenuation(
+        self,
+        tracker_low_res_masks_global: Tensor,
+        semantic_seg: Tensor,
+    ) -> Tensor:
+        """Component A4: One-sided negative semantic drift attenuation.
+        Softly penalizes tracker mask logits ONLY where dense semantic_seg is strongly
+        negative (sem_logit < -sem_drift_bg_thresh), leaving positive/uncertain regions untouched.
+        """
+        if tracker_low_res_masks_global.size(0) == 0:
+            return tracker_low_res_masks_global
+
+        device = tracker_low_res_masks_global.device
+        H_t, W_t = tracker_low_res_masks_global.shape[-2:]
+        sem_2d = semantic_seg.to(device=device, dtype=torch.float32)
+        if sem_2d.ndim > 2:
+            sem_2d = sem_2d.reshape(sem_2d.shape[-2], sem_2d.shape[-1])
+        if sem_2d.shape[-2:] != (H_t, W_t):
+            sem_2d = F.interpolate(
+                sem_2d.unsqueeze(0).unsqueeze(0),
+                size=(H_t, W_t),
+                mode="bilinear",
+                align_corners=False,
+            ).squeeze(0).squeeze(0)
+
+        neg_excess = torch.clamp(
+            sem_2d + self.sem_drift_bg_thresh,
+            min=-self.sem_drift_max_pen,
+            max=0.0,
+        )
+        if not (neg_excess < 0).any():
+            return tracker_low_res_masks_global
+
+        before_pos = tracker_low_res_masks_global > 0
+        penalty = (self.sem_drift_gamma * neg_excess).to(
+            dtype=tracker_low_res_masks_global.dtype
+        )
+        tracker_low_res_masks_global.add_(penalty.unsqueeze(0))
+        after_pos = tracker_low_res_masks_global > 0
+        flipped = int((before_pos & (~after_pos)).sum().item())
+        if flipped > 0:
+            self._sem_synergy_stats["drift_attenuated_frames"] = (
+                self._sem_synergy_stats.get("drift_attenuated_frames", 0) + 1
+            )
+            self._sem_synergy_stats["drift_pixels_flipped"] = (
+                self._sem_synergy_stats.get("drift_pixels_flipped", 0) + flipped
+            )
+        return tracker_low_res_masks_global

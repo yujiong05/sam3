@@ -8,6 +8,7 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from sam3.model.model_misc import SAM3Output
 from sam3.model.sam1_task_predictor import SAM3InteractiveImagePredictor
 from sam3.model.vl_combiner import SAM3VLBackbone
@@ -19,6 +20,90 @@ from .box_ops import box_cxcywh_to_xyxy
 from .data_misc import FindStage
 from .geometry_encoders import Prompt
 from .model_misc import inverse_sigmoid
+
+
+def _gaussian_blur_2d(x: torch.Tensor, kernel_size: int = 31, sigma: float = 8.0) -> torch.Tensor:
+    """Separable 2D Gaussian blur on a (B, C, H, W) tensor (preserves mean and dtype)."""
+    if kernel_size <= 1 or sigma <= 0.0:
+        return x
+    if kernel_size % 2 == 0:
+        kernel_size += 1
+    orig_dtype = x.dtype
+    xf = x.float()
+    c = xf.shape[1]
+    coords = torch.arange(kernel_size, device=xf.device, dtype=torch.float32) - (
+        kernel_size - 1
+    ) / 2.0
+    g = torch.exp(-0.5 * (coords / float(sigma)) ** 2)
+    g = g / g.sum()
+    pad = kernel_size // 2
+    kx = g.view(1, 1, 1, kernel_size).expand(c, 1, 1, kernel_size)
+    ky = g.view(1, 1, kernel_size, 1).expand(c, 1, kernel_size, 1)
+    xf = F.pad(xf, (pad, pad, 0, 0), mode="reflect")
+    xf = F.conv2d(xf, kx, groups=c)
+    xf = F.pad(xf, (0, 0, pad, pad), mode="reflect")
+    xf = F.conv2d(xf, ky, groups=c)
+    return xf.to(dtype=orig_dtype)
+
+
+def make_counterfactual_null_image(
+    img_tensor: torch.Tensor,
+    null_type: str = "lowpass",
+    downscale_size: int = 16,
+    blur_kernel_size: int = 31,
+    blur_sigma: float = 8.0,
+) -> torch.Tensor:
+    """Synthesize a structure-destroyed counterfactual reference image on the ViT manifold.
+
+    Accepts normalized image tensor of shape (C, H, W) or (B, C, H, W) in [-1, 1].
+    Because (x - 0.5)/0.5 is affine and all filters are convex combinations, filtering
+    normalized tensors is mathematically identical to filtering raw RGB images.
+    """
+    squeeze_batch = False
+    if img_tensor.dim() == 3:
+        img_tensor = img_tensor.unsqueeze(0)
+        squeeze_batch = True
+    assert img_tensor.dim() == 4, f"Expected 3D or 4D tensor, got {img_tensor.shape}"
+
+    if null_type == "gray":
+        # Neutral mid-gray (0.5 in [0, 1] -> 0.0 in [-1, 1])
+        out = torch.zeros_like(img_tensor)
+    elif null_type == "mean":
+        out = img_tensor.mean(dim=(-2, -1), keepdim=True).expand_as(img_tensor).contiguous()
+    elif null_type == "lowpass":
+        h, w = img_tensor.shape[-2:]
+        ds = max(1, min(int(downscale_size), h, w))
+        orig_dtype = img_tensor.dtype
+        low = F.interpolate(
+            img_tensor.float(), size=(ds, ds), mode="bilinear", align_corners=False
+        )
+        up = F.interpolate(low, size=(h, w), mode="bilinear", align_corners=False)
+        out = _gaussian_blur_2d(
+            up, kernel_size=blur_kernel_size, sigma=blur_sigma
+        ).to(dtype=orig_dtype)
+    else:
+        raise ValueError(f"Unsupported counterfactual null_type: {null_type}")
+
+    return out.squeeze(0) if squeeze_batch else out
+
+
+def compute_presence_prior_shift(
+    z_ref: torch.Tensor,
+    tau_ref: float = -2.8,
+    max_shift: float = 6.5,
+    allow_negative_shift: bool = False,
+) -> torch.Tensor:
+    """Compute bounded one-sided Bayesian logit shift from null-reference presence logit.
+
+    shift = clip(tau_ref - z_ref, 0, max_shift)  (when allow_negative_shift=False).
+    Well-calibrated in-domain prompts with z_ref >= tau_ref receive shift == 0 (no-op).
+    """
+    shift = float(tau_ref) - z_ref.float()
+    if not allow_negative_shift:
+        shift = shift.clamp(min=0.0)
+    if max_shift is not None and max_shift >= 0.0:
+        shift = shift.clamp(max=float(max_shift))
+    return shift
 
 
 def _update_out(out, out_name, out_value, auxiliary=True, update_aux=True):
@@ -102,6 +187,13 @@ class Sam3Image(torch.nn.Module):
         self.multimask_output = multimask_output
 
         self.inst_interactive_predictor = inst_interactive_predictor
+
+        # Counterfactual Null-Background Presence Calibration (CPPC) — default OFF
+        self.presence_calib_mode: str = "off"
+        self.presence_calib_bias: Optional[torch.Tensor] = None
+        self.presence_calib_fixed_bias: float = 0.0
+        self.presence_calib_clamp_max: float = 10.0
+        self._presence_calib_bypass: bool = False
 
     @property
     def device(self):
@@ -298,6 +390,126 @@ class Sam3Image(torch.nn.Module):
         )
         return out, hs
 
+    def _apply_presence_calibration(self, dec_presence_out: torch.Tensor) -> torch.Tensor:
+        """Apply optional test-time presence logit calibration. No-op when mode=='off'."""
+        if self._presence_calib_bypass or self.presence_calib_mode == "off":
+            return dec_presence_out
+        clamp_max = float(self.presence_calib_clamp_max)
+        if self.presence_calib_mode == "no_presence":
+            return torch.full_like(dec_presence_out, clamp_max)
+        if self.presence_calib_mode == "fixed_bias":
+            return (dec_presence_out + float(self.presence_calib_fixed_bias)).clamp(
+                min=-clamp_max, max=clamp_max
+            )
+        if self.presence_calib_mode == "cppc":
+            if self.presence_calib_bias is None:
+                return dec_presence_out
+            bias = self.presence_calib_bias
+            if not torch.is_tensor(bias):
+                bias = torch.tensor(
+                    float(bias),
+                    device=dec_presence_out.device,
+                    dtype=dec_presence_out.dtype,
+                )
+            else:
+                bias = bias.to(
+                    device=dec_presence_out.device, dtype=dec_presence_out.dtype
+                )
+            if bias.dim() == 0:
+                bias_bcast = bias
+            elif bias.dim() == 1:
+                # (bs,) -> (1, bs, 1) matching dec_presence_out (num_layers, bs, 1)
+                bias_bcast = bias.view(1, -1, 1)
+            elif bias.dim() == 2:
+                bias_bcast = bias.unsqueeze(0)
+            else:
+                bias_bcast = bias
+            return (dec_presence_out + bias_bcast).clamp(min=-clamp_max, max=clamp_max)
+        raise ValueError(f"Unsupported presence_calib_mode: {self.presence_calib_mode}")
+
+    @torch.inference_mode()
+    def probe_presence_logit_on_null_image(
+        self,
+        ref_image: torch.Tensor,
+        text_outputs: Dict[str, torch.Tensor],
+        find_input: Optional[FindStage] = None,
+        geometric_prompt: Optional[Prompt] = None,
+        null_type: str = "lowpass",
+        downscale_size: int = 16,
+        blur_kernel_size: int = 31,
+        blur_sigma: float = 8.0,
+    ) -> torch.Tensor:
+        """Probe the uncalibrated presence logit on a counterfactual null reference image.
+
+        Skips segmentation heads to minimize memory and latency overhead.
+        Returns a 1D float32 tensor of shape (num_prompts,).
+        """
+        if ref_image.dim() == 3:
+            ref_image = ref_image.unsqueeze(0)
+        ref_image = ref_image.to(device=self.device, dtype=torch.float32)
+        null_img = make_counterfactual_null_image(
+            ref_image,
+            null_type=null_type,
+            downscale_size=downscale_size,
+            blur_kernel_size=blur_kernel_size,
+            blur_sigma=blur_sigma,
+        )
+        if find_input is None:
+            num_prompts = int(text_outputs["language_features"].shape[1])
+            find_input = FindStage(
+                img_ids=torch.zeros(num_prompts, device=self.device, dtype=torch.long),
+                text_ids=torch.arange(num_prompts, device=self.device, dtype=torch.long),
+                input_boxes=None,
+                input_boxes_mask=None,
+                input_boxes_label=None,
+                input_points=None,
+                input_points_mask=None,
+            )
+        else:
+            text_ids = find_input.text_ids.to(device=self.device)
+            num_prompts = int(text_ids.numel())
+            find_input = FindStage(
+                img_ids=torch.zeros(num_prompts, device=self.device, dtype=torch.long),
+                text_ids=text_ids,
+                input_boxes=None,
+                input_boxes_mask=None,
+                input_boxes_label=None,
+                input_points=None,
+                input_points_mask=None,
+            )
+        if geometric_prompt is None:
+            geometric_prompt = self._get_dummy_prompt(num_prompts=num_prompts)
+
+        prev_bypass = self._presence_calib_bypass
+        self._presence_calib_bypass = True
+        try:
+            backbone_out = {
+                **self.backbone.forward_image(null_img),
+                **text_outputs,
+            }
+            prompt, prompt_mask, backbone_out = self._encode_prompt(
+                backbone_out, find_input, geometric_prompt
+            )
+            backbone_out, encoder_out, _ = self._run_encoder(
+                backbone_out, find_input, prompt, prompt_mask
+            )
+            out = {"encoder_hidden_states": encoder_out["encoder_hidden_states"]}
+            out, _ = self._run_decoder(
+                memory=out["encoder_hidden_states"],
+                pos_embed=encoder_out["pos_embed"],
+                src_mask=encoder_out["padding_mask"],
+                out=out,
+                prompt=prompt,
+                prompt_mask=prompt_mask,
+                encoder_out=encoder_out,
+            )
+            assert "presence_logit_dec" in out, "Model has no presence_logit_dec output"
+            z_out = out["presence_logit_dec"].detach().float().view(-1).clone()
+            del backbone_out, encoder_out, out, prompt, prompt_mask, null_img
+            return z_out
+        finally:
+            self._presence_calib_bypass = prev_bypass
+
     def _update_scores_and_boxes(
         self,
         out,
@@ -338,6 +550,14 @@ class Sam3Image(torch.nn.Module):
         outputs_boxes_xyxy = box_cxcywh_to_xyxy(outputs_coord)
 
         if dec_presence_out is not None:
+            if not self._presence_calib_bypass and self.presence_calib_mode != "off":
+                _update_out(
+                    out,
+                    "raw_presence_logit_dec",
+                    dec_presence_out,
+                    update_aux=self.training,
+                )
+                dec_presence_out = self._apply_presence_calibration(dec_presence_out)
             _update_out(
                 out, "presence_logit_dec", dec_presence_out, update_aux=self.training
             )
@@ -874,12 +1094,22 @@ class Sam3ImageOnVideoMultiGPU(Sam3Image):
             vision_pos_enc = feats["vision_pos_enc"]
 
         # trim the detector output to only include the necessary keys
-        out_local = {
+        trimmed_out = {
             "pred_logits": out_local["pred_logits"],
             "pred_boxes": out_local["pred_boxes"],
             "pred_boxes_xyxy": out_local["pred_boxes_xyxy"],
             "pred_masks": out_local["pred_masks"],
         }
+        if getattr(self, "include_semantic_seg_in_buffer", False):
+            if "semantic_seg" in out_local and out_local["semantic_seg"] is not None:
+                trimmed_out["semantic_seg"] = out_local["semantic_seg"].to(torch.bfloat16)
+            if (
+                "presence_logit_dec" in out_local
+                and out_local["presence_logit_dec"] is not None
+            ):
+                # Carries CPPC-calibrated presence logit when CPPC is active, raw otherwise
+                trimmed_out["presence_logit_dec"] = out_local["presence_logit_dec"]
+        out_local = trimmed_out
 
         # gather the results: after this step, each GPU will receive detector outputs on
         # all frames in the chunk and store them in `multigpu_buffer`

@@ -1,0 +1,857 @@
+{
+  "experiment_name": "integration_cppc_dhsms_scamg",
+  "smoke_mode": false,
+  "git": {
+    "branch": "integration/cppc-dhsms-scamg",
+    "commit": "bf23c0e",
+    "full_commit": "bf23c0e6b8287866b1f2078a7a494593c15f48b6",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.16",
+    "torch": "2.10.0+cu128",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_total_gib": 5.997,
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "offload_cpu": true,
+  "checkpoint": "checkpoints/sam3.pt",
+  "checkpoint_sha256": "9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E",
+  "manifest": "experiments/screening/dataset_manifest.csv",
+  "max_frames": 20,
+  "variants_requested": [
+    "M000_baseline",
+    "M100_cppc",
+    "M010_dhsms",
+    "M001_scamg",
+    "M110_cppc_dhsms",
+    "M101_cppc_scamg",
+    "M011_dhsms_scamg",
+    "M111_full"
+  ],
+  "prompts_requested": [
+    "surgical instrument"
+  ],
+  "seqs_requested": [
+    "cholec_v12_19500"
+  ],
+  "records": [
+    {
+      "variant": "M000_baseline",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.0,
+      "F": 0.0,
+      "J_and_F": 0.0,
+      "Dice": 0.0,
+      "visible_JF": 0.0,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 0,
+      "nonempty_pred_frames": 0,
+      "mean_mask_pixels": 0.0,
+      "elapsed_sec": 13.921,
+      "fps": 1.4367,
+      "peak_alloc_gib": 5.4476,
+      "peak_resv_gib": 5.8242,
+      "module_config": {
+        "cppc": {
+          "enabled": false,
+          "mode": "off",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": false,
+          "detector_mode": "off"
+        },
+        "dhsms": {
+          "enabled": false,
+          "mode": "off",
+          "sem_birth_promo_enable": false,
+          "sem_residual_spawn_enable": false,
+          "sem_mask_refine_enable": false,
+          "sem_drift_atten_enable": false,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": false
+        },
+        "scamg": {
+          "enabled": false,
+          "memory_gating_mode": "off",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": false,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": null,
+        "dhsms": {
+          "frames_processed": 0,
+          "birth_promoted": 0,
+          "masks_refined": 0,
+          "residual_spawned": 0,
+          "drift_attenuated_frames": 0,
+          "drift_pixels_flipped": 0
+        },
+        "scamg": {
+          "num_tracker_states": 0,
+          "tracked_non_cond_entries": 0,
+          "mem_admitted_count": 0,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 0
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M100_cppc",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.853035,
+      "F": 0.822301,
+      "J_and_F": 0.837668,
+      "Dice": 0.920665,
+      "visible_JF": 0.837668,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 1,
+      "nonempty_pred_frames": 20,
+      "mean_mask_pixels": 17424.1,
+      "elapsed_sec": 24.106,
+      "fps": 0.8297,
+      "peak_alloc_gib": 5.4779,
+      "peak_resv_gib": 5.875,
+      "module_config": {
+        "cppc": {
+          "enabled": true,
+          "mode": "cppc_lowpass_ema",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": true,
+          "detector_mode": "cppc"
+        },
+        "dhsms": {
+          "enabled": false,
+          "mode": "off",
+          "sem_birth_promo_enable": false,
+          "sem_residual_spawn_enable": false,
+          "sem_mask_refine_enable": false,
+          "sem_drift_atten_enable": false,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": false
+        },
+        "scamg": {
+          "enabled": false,
+          "memory_gating_mode": "off",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": false,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": {
+          "mode": "cppc_lowpass_ema",
+          "num_probes": 1,
+          "z_ref_history": [
+            [
+              0,
+              [
+                -6.25
+              ]
+            ]
+          ],
+          "shift_history": [
+            [
+              0,
+              [
+                3.450000047683716
+              ]
+            ]
+          ]
+        },
+        "dhsms": {
+          "frames_processed": 0,
+          "birth_promoted": 0,
+          "masks_refined": 0,
+          "residual_spawned": 0,
+          "drift_attenuated_frames": 0,
+          "drift_pixels_flipped": 0
+        },
+        "scamg": {
+          "num_tracker_states": 1,
+          "tracked_non_cond_entries": 19,
+          "mem_admitted_count": 0,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 0
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M010_dhsms",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.0,
+      "F": 0.0,
+      "J_and_F": 0.0,
+      "Dice": 0.0,
+      "visible_JF": 0.0,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 0,
+      "nonempty_pred_frames": 0,
+      "mean_mask_pixels": 0.0,
+      "elapsed_sec": 10.539,
+      "fps": 1.8977,
+      "peak_alloc_gib": 5.471,
+      "peak_resv_gib": 5.752,
+      "module_config": {
+        "cppc": {
+          "enabled": false,
+          "mode": "off",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": false,
+          "detector_mode": "off"
+        },
+        "dhsms": {
+          "enabled": true,
+          "mode": "dhsms_full",
+          "sem_birth_promo_enable": true,
+          "sem_residual_spawn_enable": true,
+          "sem_mask_refine_enable": true,
+          "sem_drift_atten_enable": true,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": true
+        },
+        "scamg": {
+          "enabled": false,
+          "memory_gating_mode": "off",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": false,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": null,
+        "dhsms": {
+          "frames_processed": 20,
+          "birth_promoted": 0,
+          "masks_refined": 0,
+          "residual_spawned": 0,
+          "drift_attenuated_frames": 0,
+          "drift_pixels_flipped": 0
+        },
+        "scamg": {
+          "num_tracker_states": 0,
+          "tracked_non_cond_entries": 0,
+          "mem_admitted_count": 0,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 0
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M001_scamg",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.0,
+      "F": 0.0,
+      "J_and_F": 0.0,
+      "Dice": 0.0,
+      "visible_JF": 0.0,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 0,
+      "nonempty_pred_frames": 0,
+      "mean_mask_pixels": 0.0,
+      "elapsed_sec": 10.741,
+      "fps": 1.862,
+      "peak_alloc_gib": 5.4708,
+      "peak_resv_gib": 5.75,
+      "module_config": {
+        "cppc": {
+          "enabled": false,
+          "mode": "off",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": false,
+          "detector_mode": "off"
+        },
+        "dhsms": {
+          "enabled": false,
+          "mode": "off",
+          "sem_birth_promo_enable": false,
+          "sem_residual_spawn_enable": false,
+          "sem_mask_refine_enable": false,
+          "sem_drift_atten_enable": false,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": false
+        },
+        "scamg": {
+          "enabled": true,
+          "memory_gating_mode": "adaptive",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": true,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": null,
+        "dhsms": {
+          "frames_processed": 0,
+          "birth_promoted": 0,
+          "masks_refined": 0,
+          "residual_spawned": 0,
+          "drift_attenuated_frames": 0,
+          "drift_pixels_flipped": 0
+        },
+        "scamg": {
+          "num_tracker_states": 0,
+          "tracked_non_cond_entries": 0,
+          "mem_admitted_count": 0,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 0
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M110_cppc_dhsms",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.929488,
+      "F": 0.964626,
+      "J_and_F": 0.947057,
+      "Dice": 0.963443,
+      "visible_JF": 0.947057,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 2,
+      "nonempty_pred_frames": 20,
+      "mean_mask_pixels": 19491.4,
+      "elapsed_sec": 15.064,
+      "fps": 1.3277,
+      "peak_alloc_gib": 5.4835,
+      "peak_resv_gib": 5.7949,
+      "module_config": {
+        "cppc": {
+          "enabled": true,
+          "mode": "cppc_lowpass_ema",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": true,
+          "detector_mode": "cppc"
+        },
+        "dhsms": {
+          "enabled": true,
+          "mode": "dhsms_full",
+          "sem_birth_promo_enable": true,
+          "sem_residual_spawn_enable": true,
+          "sem_mask_refine_enable": true,
+          "sem_drift_atten_enable": true,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": true
+        },
+        "scamg": {
+          "enabled": false,
+          "memory_gating_mode": "off",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": false,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": {
+          "mode": "cppc_lowpass_ema",
+          "num_probes": 1,
+          "z_ref_history": [
+            [
+              0,
+              [
+                -6.25
+              ]
+            ]
+          ],
+          "shift_history": [
+            [
+              0,
+              [
+                3.450000047683716
+              ]
+            ]
+          ]
+        },
+        "dhsms": {
+          "frames_processed": 20,
+          "birth_promoted": 19,
+          "masks_refined": 23,
+          "residual_spawned": 2,
+          "drift_attenuated_frames": 18,
+          "drift_pixels_flipped": 397
+        },
+        "scamg": {
+          "num_tracker_states": 2,
+          "tracked_non_cond_entries": 19,
+          "mem_admitted_count": 0,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 0
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M101_cppc_scamg",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.853035,
+      "F": 0.822301,
+      "J_and_F": 0.837668,
+      "Dice": 0.920665,
+      "visible_JF": 0.837668,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 1,
+      "nonempty_pred_frames": 20,
+      "mean_mask_pixels": 17424.1,
+      "elapsed_sec": 13.148,
+      "fps": 1.5212,
+      "peak_alloc_gib": 5.4789,
+      "peak_resv_gib": 5.7852,
+      "module_config": {
+        "cppc": {
+          "enabled": true,
+          "mode": "cppc_lowpass_ema",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": true,
+          "detector_mode": "cppc"
+        },
+        "dhsms": {
+          "enabled": false,
+          "mode": "off",
+          "sem_birth_promo_enable": false,
+          "sem_residual_spawn_enable": false,
+          "sem_mask_refine_enable": false,
+          "sem_drift_atten_enable": false,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": false
+        },
+        "scamg": {
+          "enabled": true,
+          "memory_gating_mode": "adaptive",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": true,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": {
+          "mode": "cppc_lowpass_ema",
+          "num_probes": 1,
+          "z_ref_history": [
+            [
+              0,
+              [
+                -6.25
+              ]
+            ]
+          ],
+          "shift_history": [
+            [
+              0,
+              [
+                3.450000047683716
+              ]
+            ]
+          ]
+        },
+        "dhsms": {
+          "frames_processed": 0,
+          "birth_promoted": 0,
+          "masks_refined": 0,
+          "residual_spawned": 0,
+          "drift_attenuated_frames": 0,
+          "drift_pixels_flipped": 0
+        },
+        "scamg": {
+          "num_tracker_states": 1,
+          "tracked_non_cond_entries": 19,
+          "mem_admitted_count": 19,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 19
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M011_dhsms_scamg",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.0,
+      "F": 0.0,
+      "J_and_F": 0.0,
+      "Dice": 0.0,
+      "visible_JF": 0.0,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 0,
+      "nonempty_pred_frames": 0,
+      "mean_mask_pixels": 0.0,
+      "elapsed_sec": 10.585,
+      "fps": 1.8895,
+      "peak_alloc_gib": 5.471,
+      "peak_resv_gib": 5.752,
+      "module_config": {
+        "cppc": {
+          "enabled": false,
+          "mode": "off",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": false,
+          "detector_mode": "off"
+        },
+        "dhsms": {
+          "enabled": true,
+          "mode": "dhsms_full",
+          "sem_birth_promo_enable": true,
+          "sem_residual_spawn_enable": true,
+          "sem_mask_refine_enable": true,
+          "sem_drift_atten_enable": true,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": true
+        },
+        "scamg": {
+          "enabled": true,
+          "memory_gating_mode": "adaptive",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": true,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": null,
+        "dhsms": {
+          "frames_processed": 20,
+          "birth_promoted": 0,
+          "masks_refined": 0,
+          "residual_spawned": 0,
+          "drift_attenuated_frames": 0,
+          "drift_pixels_flipped": 0
+        },
+        "scamg": {
+          "num_tracker_states": 0,
+          "tracked_non_cond_entries": 0,
+          "mem_admitted_count": 0,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 0
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    },
+    {
+      "variant": "M111_full",
+      "prompt": "surgical instrument",
+      "num_frames": 20,
+      "resolution": [
+        480,
+        854
+      ],
+      "J": 0.929488,
+      "F": 0.964626,
+      "J_and_F": 0.947057,
+      "Dice": 0.963443,
+      "visible_JF": 0.947057,
+      "absence_fp_rate": null,
+      "n_visible": 20,
+      "n_absence": 0,
+      "num_tracks": 2,
+      "nonempty_pred_frames": 20,
+      "mean_mask_pixels": 19491.4,
+      "elapsed_sec": 14.572,
+      "fps": 1.3725,
+      "peak_alloc_gib": 5.4835,
+      "peak_resv_gib": 5.7949,
+      "module_config": {
+        "cppc": {
+          "enabled": true,
+          "mode": "cppc_lowpass_ema",
+          "tau_ref": -2.8,
+          "max_shift": 6.5,
+          "fixed_bias": 0.0,
+          "refresh_every": 32,
+          "ema_alpha": 0.3,
+          "downscale_size": 16,
+          "blur_kernel_size": 31,
+          "blur_sigma": 8.0,
+          "record_stats": true,
+          "detector_mode": "cppc"
+        },
+        "dhsms": {
+          "enabled": true,
+          "mode": "dhsms_full",
+          "sem_birth_promo_enable": true,
+          "sem_residual_spawn_enable": true,
+          "sem_mask_refine_enable": true,
+          "sem_drift_atten_enable": true,
+          "sem_pres_thresh": 0.0,
+          "detector_include_semantic_seg_in_buffer": true
+        },
+        "scamg": {
+          "enabled": true,
+          "memory_gating_mode": "adaptive",
+          "memory_gating_force_recent": true,
+          "mf_threshold": 0.01,
+          "absence_suppress_enable": true,
+          "use_memory_selection": true
+        }
+      },
+      "telemetry": {
+        "cppc": {
+          "mode": "cppc_lowpass_ema",
+          "num_probes": 1,
+          "z_ref_history": [
+            [
+              0,
+              [
+                -6.25
+              ]
+            ]
+          ],
+          "shift_history": [
+            [
+              0,
+              [
+                3.450000047683716
+              ]
+            ]
+          ]
+        },
+        "dhsms": {
+          "frames_processed": 20,
+          "birth_promoted": 19,
+          "masks_refined": 23,
+          "residual_spawned": 2,
+          "drift_attenuated_frames": 18,
+          "drift_pixels_flipped": 397
+        },
+        "scamg": {
+          "num_tracker_states": 2,
+          "tracked_non_cond_entries": 19,
+          "mem_admitted_count": 19,
+          "mem_rejected_count": 0,
+          "absence_suppressed_count": 0,
+          "frame_filter_logged_steps": 19
+        }
+      },
+      "seq_id": "cholec_v12_19500",
+      "dataset": "CholecSeg8k",
+      "surgery_id": "video12"
+    }
+  ],
+  "summary": {
+    "surgical instrument": {
+      "M000_baseline": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.0,
+        "surg_mean_JF": 0.0,
+        "cholec_mean_JF": 0.0,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.4367,
+        "max_peak_alloc_gib": 5.4476,
+        "max_peak_resv_gib": 5.8242
+      },
+      "M001_scamg": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.0,
+        "surg_mean_JF": 0.0,
+        "cholec_mean_JF": 0.0,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.862,
+        "max_peak_alloc_gib": 5.4708,
+        "max_peak_resv_gib": 5.75
+      },
+      "M010_dhsms": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.0,
+        "surg_mean_JF": 0.0,
+        "cholec_mean_JF": 0.0,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.8977,
+        "max_peak_alloc_gib": 5.471,
+        "max_peak_resv_gib": 5.752
+      },
+      "M011_dhsms_scamg": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.0,
+        "surg_mean_JF": 0.0,
+        "cholec_mean_JF": 0.0,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.8895,
+        "max_peak_alloc_gib": 5.471,
+        "max_peak_resv_gib": 5.752
+      },
+      "M100_cppc": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.837668,
+        "surg_mean_JF": 0.837668,
+        "cholec_mean_JF": 0.837668,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 0.8297,
+        "max_peak_alloc_gib": 5.4779,
+        "max_peak_resv_gib": 5.875
+      },
+      "M101_cppc_scamg": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.837668,
+        "surg_mean_JF": 0.837668,
+        "cholec_mean_JF": 0.837668,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.5212,
+        "max_peak_alloc_gib": 5.4789,
+        "max_peak_resv_gib": 5.7852
+      },
+      "M110_cppc_dhsms": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.947057,
+        "surg_mean_JF": 0.947057,
+        "cholec_mean_JF": 0.947057,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.3277,
+        "max_peak_alloc_gib": 5.4835,
+        "max_peak_resv_gib": 5.7949
+      },
+      "M111_full": {
+        "num_videos": 1,
+        "num_surgeries": 1,
+        "seq_mean_JF": 0.947057,
+        "surg_mean_JF": 0.947057,
+        "cholec_mean_JF": 0.947057,
+        "sar_mean_JF": null,
+        "mean_absence_fp_rate": null,
+        "mean_fps": 1.3725,
+        "max_peak_alloc_gib": 5.4835,
+        "max_peak_resv_gib": 5.7949
+      }
+    }
+  }
+}

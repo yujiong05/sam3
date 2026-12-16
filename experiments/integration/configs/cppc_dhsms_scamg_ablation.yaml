@@ -1,0 +1,183 @@
+# Unified 2^3 Factorial Ablation Config for Integrated SAM 3.0
+# Modules:
+#   1) CPPC  (Round 4, bench/detector-presence-calibration): A3_cppc_lowpass_ema
+#   2) DH-SMS (Round 6, bench/detector-semantic-masklet-synergy): A6_dhsms_full
+#   3) SC-AMG (Round 2, bench/memory-quality-gating): A5_sc_amg_keep_recent
+#
+# All hyperparameters strictly frozen to each module's verified screening configuration.
+# Default core ablation runs the 8 factorial combinations M000..M111.
+
+experiment_name: integration_cppc_dhsms_scamg
+branch: integration/cppc-dhsms-scamg
+checkpoint: checkpoints/sam3.pt
+checkpoint_sha256: 9999E2341CEEF5E136DAA386EECB55CB414446A00AC2B55EB2DFD2F7C3CF8C9E
+manifest: experiments/screening/dataset_manifest.csv
+output_json: experiments/integration/results/cppc_dhsms_scamg_ablation.json
+
+# Inference & memory defaults (override via CLI flags for AutoDL high-VRAM GPUs)
+apply_temporal_disambiguation: true
+score_threshold_detection: 0.50
+new_det_thresh: 0.70
+det_nms_thresh: 0.10
+cholec_target_classes: [31, 32]
+sar_instrument_classes: [1, 2, 3, 4, 5, 6, 7, 8]
+seed: 42
+
+# Prompts for full AutoDL 2^3 ablation (positive union + clinical + fine-grained + hard negatives)
+prompts:
+  positive_union:
+    - "tool"
+    - "surgical instrument"
+    - "surgical tool"
+  fine_grained_grasper:
+    - "surgical grasper"
+  negative_concepts:
+    - "scissors"
+    - "cat"
+
+# Default prompt list when running full AutoDL ablation without --prompts override
+default_ablation_prompts:
+  - "tool"
+  - "surgical instrument"
+  - "surgical tool"
+  - "scissors"
+  - "cat"
+
+# Minimal local RTX 4050 smoke-test preset (invoked via `--smoke`)
+smoke_preset:
+  seqs:
+    - "cholec_v12_19500"
+    - "cholec_v26_01935"
+  prompts:
+    - "surgical instrument"
+  max_frames: 36
+  variants:
+    - "M000_baseline"
+    - "M100_cppc"
+    - "M010_dhsms"
+    - "M001_scamg"
+    - "M110_cppc_dhsms"
+    - "M101_cppc_scamg"
+    - "M011_dhsms_scamg"
+    - "M111_full"
+
+# Frozen module defaults (zero retuning)
+module_defaults:
+  cppc:
+    mode: "cppc_lowpass_ema"
+    tau_ref: -2.8
+    max_shift: 6.5
+    fixed_bias: 0.0
+    refresh_every: 32
+    ema_alpha: 0.3
+    downscale_size: 16
+    blur_kernel_size: 31
+    blur_sigma: 8.0
+    record_stats: true
+
+  dhsms:
+    mode: "dhsms_full"
+    sem_pres_thresh: 0.0
+    sem_promo_logit_thresh: 1.5
+    sem_spawn_pix_logit: 1.5
+    sem_spawn_mean_logit: 2.5
+    sem_spawn_min_area: 64
+    sem_spawn_max_area_frac: 0.35
+    sem_spawn_max_overlap_frac: 0.20
+    sem_spawn_max_per_frame: 2
+    sem_spawn_anchor_mode: "pres_and_active"
+    sem_refine_pix_logit: 0.5
+    sem_refine_add_weight: 0.5
+    sem_refine_neg_weight: 0.25
+    sem_refine_max_area_ratio: 3.0
+    sem_drift_bg_thresh: 2.0
+    sem_drift_gamma: 0.5
+    sem_drift_max_pen: 6.0
+
+  scamg:
+    mode: "adaptive"
+    mf_threshold: 0.01
+    force_recent: true
+    min_score: 0.25
+    ema_ratio: 0.55
+    ema_momentum: 0.15
+    min_iou: 0.50
+    area_max_ratio: 3.5
+    area_high_conf_bypass: 0.75
+    absence_suppress_enable: true
+    absence_logit_thresh: 1.8
+    absence_iou_thresh: 0.55
+    absence_eff_iou_thresh: 0.35
+    record_stats: true
+
+# Core 2^3 = 8 factorial ablation matrix
+variants:
+  M000_baseline:
+    enable_cppc: false
+    enable_dhsms: false
+    enable_scamg: false
+    description: "Official SAM 3.0 baseline (all 3 modules OFF)"
+
+  M100_cppc:
+    enable_cppc: true
+    enable_dhsms: false
+    enable_scamg: false
+    description: "+CPPC only (A3_cppc_lowpass_ema)"
+
+  M010_dhsms:
+    enable_cppc: false
+    enable_dhsms: true
+    enable_scamg: false
+    description: "+DH-SMS only (A6_dhsms_full)"
+
+  M001_scamg:
+    enable_cppc: false
+    enable_dhsms: false
+    enable_scamg: true
+    description: "+SC-AMG only (A5_sc_amg_keep_recent)"
+
+  M110_cppc_dhsms:
+    enable_cppc: true
+    enable_dhsms: true
+    enable_scamg: false
+    description: "+CPPC +DH-SMS"
+
+  M101_cppc_scamg:
+    enable_cppc: true
+    enable_dhsms: false
+    enable_scamg: true
+    description: "+CPPC +SC-AMG"
+
+  M011_dhsms_scamg:
+    enable_cppc: false
+    enable_dhsms: true
+    enable_scamg: true
+    description: "+DH-SMS +SC-AMG"
+
+  M111_full:
+    enable_cppc: true
+    enable_dhsms: true
+    enable_scamg: true
+    description: "Full 3-module integration (+CPPC +DH-SMS +SC-AMG)"
+
+# Optional diagnostic variants (not included in default 8-group run; pass via --variants)
+optional_variants:
+  M111_full_dhsmsA5:
+    enable_cppc: true
+    enable_dhsms: true
+    enable_scamg: true
+    dhsms_override:
+      mode: "custom"
+      sem_birth_promo_enable: true
+      sem_residual_spawn_enable: true
+      sem_mask_refine_enable: true
+      sem_drift_atten_enable: false
+    description: "Full integration with DH-SMS A5 (no A4 drift attenuation; robotic-safe reference)"
+
+  M111_full_cppcA2:
+    enable_cppc: true
+    enable_dhsms: true
+    enable_scamg: true
+    cppc_override:
+      mode: "cppc_lowpass"
+    description: "Full integration with 1-probe CPPC A2 (no periodic EMA refresh)"
